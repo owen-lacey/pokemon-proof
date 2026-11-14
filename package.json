@@ -1,0 +1,21 @@
+{
+  "name": "pokemon-proof",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Data analysis of Pokémon type effectiveness",
+  "type": "module",
+  "scripts": {
+    "lab": "post-lab --port 4873"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.18.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.18.0",
+  "devDependencies": {
+    "post-lab": "link:../post-lab"
+  }
+}
