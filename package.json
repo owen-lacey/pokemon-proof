@@ -16,6 +16,6 @@
   },
   "packageManager": "pnpm@12.18.0",
   "devDependencies": {
-    "post-lab": "link:../post-lab"
+    "post-lab": "^1.0.0"
   }
 }

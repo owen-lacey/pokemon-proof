@@ -19,9 +19,9 @@ A data analysis project, written up later as a blog post, that asks which Pokém
 
 ## post-lab board
 
-Exploration and visualisations go on the post-lab board in `.post-lab/`, not in loose scripts or notebooks. post-lab is linked from the sibling repo (`link:../post-lab`).
+Exploration and visualisations go on the post-lab board in `.post-lab/`, not in loose scripts or notebooks. post-lab is an npm dev dependency.
 
 - Run the board with `pnpm lab`, which serves http://127.0.0.1:4873. The port is pinned because other repos use the default port. Use `pnpm lab`, not `npx post-lab`: the repo pins pnpm through `devEngines`, so npx fails.
-- To pick up post-lab changes, run `pnpm build` in `../post-lab` and restart `pnpm lab`.
+- To pick up a new post-lab release, run `pnpm update post-lab` and restart `pnpm lab`.
 - Before touching the board, read `.post-lab/README.md`. It is regenerated on every launch and is the source of truth for the item file format. The `post-lab` skill in `.claude/skills/` points to it.
 - Code cells run a shell command from the repo root and write their output to `$POST_LAB_OUT`, which is `.post-lab/outputs/<cell-id>/`. Output is committed to git. Output renders by file extension: `.vl.json` as a Vega-Lite chart, `.csv` and `.json` as tables, plus images, `.html` and `.md`.

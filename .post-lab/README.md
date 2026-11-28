@@ -74,10 +74,12 @@ shows
 | `.csv` | table, first line as the header |
 | `.json` | table; must be an array of objects |
 | `.vl.json` | Vega-Lite chart; a relative `data.url` is read from the same folder |
-| `.html` | interactive page (e.g. Plotly) in a sandboxed frame |
+| `.html` | interactive page (e.g. Plotly) in a sandboxed frame, 384 pixels tall unless the page sets its height |
 | `.md` | rendered markdown (GitHub flavoured); relative links point into the same folder |
 | `stdout.txt` | text |
 | anything else | a link to the file |
+
+- An `.html` page sets its frame's height by posting its content height to the parent whenever it changes, e.g. `new ResizeObserver(() => parent.postMessage({ type: "post-lab:height", height: document.documentElement.getBoundingClientRect().height }, "*")).observe(document.documentElement)`. Report the content's height, not the window's: a page sized to 100% of its frame would grow without end.
 
 ## Data tables
 
