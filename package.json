@@ -8,6 +8,11 @@
     "lab": "post-lab --port 4873"
   },
   "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^24.15.0",
+      "onFail": "download"
+    },
     "packageManager": {
       "name": "pnpm",
       "version": "12.18.0",
