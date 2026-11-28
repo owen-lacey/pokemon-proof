@@ -228,13 +228,13 @@
    }
   ]
  },
- "width": 480,
+ "width": 380,
  "height": {
-  "step": 22
+  "step": 15
  },
  "mark": {
   "type": "bar",
-  "cornerRadiusEnd": 4
+  "cornerRadiusEnd": 3
  },
  "encoding": {
   "y": {
