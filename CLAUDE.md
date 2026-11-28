@@ -16,6 +16,7 @@ A data analysis project, written up later as a blog post, that asks which Pokém
 - **Data source**: PokéAPI (Pokémon, types, stats, moves).
 - **Workflow**: get the data first, explore it on the board, and only then write.
 - **Audience**: an intelligent reader who isn't into maths. Findings must be explainable without heavy notation.
+- **Game mechanics**: `docs/mechanics/` is an [OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/main/SPEC.md) knowledge bundle of the game rules and open modelling decisions, one concept per file. Start from `docs/mechanics/index.md` before modelling a mechanic. New concepts follow the existing frontmatter pattern, cite sources as `[^id]` footnotes, and get a `log.md` entry.
 
 ## post-lab board
 
