@@ -66,25 +66,38 @@ def main():
               f"beat {r['opponents_beaten']:,} opponents")
 
     extra = [{"field": c} for c in ("best4_rank", "best4_ability", "all_abilities") if c in top[0]]
+    # Dot plot, zoomed to the top 20's range: the win rates are close
+    # together, and bars from an arbitrary baseline would distort them.
+    rates = [r["win_rate"] for r in top[:20]]
+    lo = int(min(rates) * 100) / 100
+    hi = (int(max(rates) * 100) + 1) / 100
     spec = {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
         "title": {"text": "Best Pokémon at level 50: top 20 by battle win rate",
-                  "subtitle": f"Best ability per Pokémon, {movesets}. Bar colour: first type."},
+                  "subtitle": f"Best ability per Pokémon, {movesets}. Dot colour: first type."},
         "data": {"values": top[:20]},
-        "width": 380, "height": {"step": 15},
-        "mark": {"type": "bar", "cornerRadiusEnd": 3},
+        "width": 320, "height": {"step": 16},
         "encoding": {
-            "y": {"field": "pokemon", "type": "nominal", "sort": None, "title": None},
+            "y": {"field": "pokemon", "type": "nominal", "sort": None, "title": None,
+                  "axis": {"grid": True, "gridColor": "#f0f0f0"}},
             "x": {"field": "win_rate", "type": "quantitative", "title": "Win rate",
-                  "scale": {"domain": [0.8, 1]},
-                  "axis": {"format": ".0%", "gridColor": "#e7e7e7"}},
-            "color": {"field": "type1", "legend": None,
-                      "scale": {"domain": list(COLOURS), "range": list(COLOURS.values())}},
-            "tooltip": [{"field": "rank"}, {"field": "pokemon"}, {"field": "types"},
-                        {"field": "best_ability"},
-                        {"field": "win_rate", "format": ".1%"},
-                        {"field": "opponents_beaten"}] + extra,
+                  "scale": {"domain": [lo, hi], "zero": False, "nice": False},
+                  "axis": {"format": ".0%", "gridColor": "#e7e7e7", "tickCount": 5}},
         },
+        "layer": [
+            {"mark": {"type": "circle", "size": 80, "opacity": 1,
+                      "stroke": "#ffffff", "strokeWidth": 1.5},
+             "encoding": {
+                 "color": {"field": "type1", "legend": None,
+                           "scale": {"domain": list(COLOURS), "range": list(COLOURS.values())}},
+                 "tooltip": [{"field": "rank"}, {"field": "pokemon"}, {"field": "types"},
+                             {"field": "best_ability"},
+                             {"field": "win_rate", "format": ".1%"},
+                             {"field": "opponents_beaten"}] + extra}},
+            {"mark": {"type": "text", "align": "left", "dx": 8, "fontSize": 10,
+                      "color": "#666666"},
+             "encoding": {"text": {"field": "win_rate", "format": ".1%"}}},
+        ],
         "config": {"view": {"stroke": None}, "axis": {"labelColor": "#666666",
                                                      "titleColor": "#666666",
                                                      "domainColor": "#c2c2c2"}},
