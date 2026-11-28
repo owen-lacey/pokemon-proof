@@ -553,6 +553,35 @@ def run(con, battles, max_turns, seed, chunk_battles=1_000_000, progress=None):
     time remaining. It advances after each chunk of about a million battles.
     """
     E, consts = load(con)
+    ii, jj, a_wins, b_wins, draws = round_robin(E, consts, battles, max_turns, seed,
+                                                chunk_battles, progress)
+
+    cols = [r[0] for r in con.execute(
+        "SELECT column_name FROM information_schema.columns WHERE table_name = 'battle_results'"
+    ).fetchall()]
+    if cols and "entrant_a" not in cols:      # results from before abilities
+        con.execute("DROP TABLE battle_results")
+    con.execute("CREATE TABLE IF NOT EXISTS battle_results (rule VARCHAR, entrant_a BIGINT, "
+                "entrant_b BIGINT, a_wins BIGINT, b_wins BIGINT, draws BIGINT)")
+    con.execute("DELETE FROM battle_results")  # also clears old 'last4' results
+    results = {"entrant_a": E["entrant_id"][ii], "entrant_b": E["entrant_id"][jj],
+               "a_wins": a_wins, "b_wins": b_wins, "draws": draws}
+    con.register("results_np", results)
+    con.execute("INSERT INTO battle_results SELECT ?, * FROM results_np", [RULE])
+    con.unregister("results_np")
+
+
+def subset(E, mask):
+    """The entrants where `mask` is True, with every per-entrant array cut to match."""
+    return {k: v[mask] for k, v in E.items()}
+
+
+def round_robin(E, consts, battles, max_turns, seed, chunk_battles=1_000_000, progress=None):
+    """Battle every pair of entrants in E `battles` times.
+
+    Returns (ii, jj, a_wins, b_wins, draws): pair p is entrant ii[p] vs
+    jj[p], as row positions in E.
+    """
     n = len(E["entrant_id"])
     ii, jj = np.triu_indices(n, k=1)
     rng = np.random.default_rng(seed)
@@ -581,20 +610,7 @@ def run(con, battles, max_turns, seed, chunk_battles=1_000_000, progress=None):
             bar.close()
     print(f"{n:,} entrants, {len(ii):,} pairings x {battles} battles "
           f"= {total:,} battles simulated in {time.time() - t0:.0f}s")
-
-    cols = [r[0] for r in con.execute(
-        "SELECT column_name FROM information_schema.columns WHERE table_name = 'battle_results'"
-    ).fetchall()]
-    if cols and "entrant_a" not in cols:      # results from before abilities
-        con.execute("DROP TABLE battle_results")
-    con.execute("CREATE TABLE IF NOT EXISTS battle_results (rule VARCHAR, entrant_a BIGINT, "
-                "entrant_b BIGINT, a_wins BIGINT, b_wins BIGINT, draws BIGINT)")
-    con.execute("DELETE FROM battle_results")  # also clears old 'last4' results
-    results = {"entrant_a": E["entrant_id"][ii], "entrant_b": E["entrant_id"][jj],
-               "a_wins": a_wins, "b_wins": b_wins, "draws": draws}
-    con.register("results_np", results)
-    con.execute("INSERT INTO battle_results SELECT ?, * FROM results_np", [RULE])
-    con.unregister("results_np")
+    return ii, jj, a_wins, b_wins, draws
 
 
 LEADERBOARD_SQL = """

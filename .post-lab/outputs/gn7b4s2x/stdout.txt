@@ -1,9 +1,18 @@
-gen 1: 87 contenders vs a pool of 87, best dragonite (90.3%)
-gen 2: 61 contenders vs a pool of 144, best espeon (78.0%)
-gen 3: 80 contenders vs a pool of 224, best slaking (94.5%)
-gen 4: 62 contenders vs a pool of 269, best garchomp (90.7%)
-gen 5: 73 contenders vs a pool of 342, best haxorus (91.9%)
-gen 6: 40 contenders vs a pool of 382, best florges (77.6%)
-gen 7: 40 contenders vs a pool of 422, best vikavolt (80.4%)
-gen 8: 55 contenders vs a pool of 477, best dragapult (85.3%)
-gen 9: 57 contenders vs a pool of 530, best baxcalibur (89.1%)
+233 entrants, 27,028 pairings x 50 battles = 1,351,400 battles simulated in 2s
+gen 1: 87 contenders vs a pool of 87 (233 with abilities), best dragonite (multiscale, 95.2%)
+386 entrants, 74,305 pairings x 50 battles = 3,715,250 battles simulated in 6s
+gen 2: 61 contenders vs a pool of 144 (386 with abilities), best scizor (technician, 78.3%)
+573 entrants, 163,878 pairings x 50 battles = 8,193,900 battles simulated in 13s
+gen 3: 80 contenders vs a pool of 224 (573 with abilities), best salamence (intimidate, 86.2%)
+679 entrants, 230,181 pairings x 50 battles = 11,509,050 battles simulated in 19s
+gen 4: 62 contenders vs a pool of 269 (679 with abilities), best garchomp (rough-skin, 90.5%)
+874 entrants, 381,501 pairings x 50 battles = 19,075,050 battles simulated in 31s
+gen 5: 73 contenders vs a pool of 342 (874 with abilities), best haxorus (mold-breaker, 90.9%)
+970 entrants, 469,965 pairings x 50 battles = 23,498,250 battles simulated in 39s
+gen 6: 40 contenders vs a pool of 382 (970 with abilities), best clawitzer (mega-launcher, 77.8%)
+1,058 entrants, 559,153 pairings x 50 battles = 27,957,650 battles simulated in 45s
+gen 7: 40 contenders vs a pool of 422 (1058 with abilities), best bewear (fluffy, 82.7%)
+1,198 entrants, 717,003 pairings x 50 battles = 35,850,150 battles simulated in 58s
+gen 8: 55 contenders vs a pool of 477 (1198 with abilities), best basculegion-male (adaptability, 85.1%)
+1,323 entrants, 874,503 pairings x 50 battles = 43,725,150 battles simulated in 71s
+gen 9: 57 contenders vs a pool of 530 (1323 with abilities), best archaludon (stamina, 88.6%)
