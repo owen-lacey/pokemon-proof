@@ -67,10 +67,42 @@ SELECT
         WHEN m.effect_id = 81 THEN 'recharge'                   -- hit, then lose a turn
         ELSE 'normal'
     END                          AS kind,
-    m.effect_id = 420            AS costs_half_hp              -- Mind Blown, Steel Beam
+    m.effect_id = 420            AS costs_half_hp,             -- Mind Blown, Steel Beam
+    -- Move flags that abilities react to (from PokéAPI's move_flag_map)
+    coalesce(f.contact, false)    AS is_contact,               -- Tough Claws, Rough Skin, Fluffy...
+    coalesce(f.punch, false)      AS is_punch,                 -- Iron Fist
+    coalesce(f.bite, false)       AS is_bite,                  -- Strong Jaw
+    coalesce(f.pulse, false)      AS is_pulse,                 -- Mega Launcher
+    coalesce(f.sound, false)      AS is_sound,                 -- Punk Rock, Soundproof, Liquid Voice
+    coalesce(f.ballistics, false) AS is_ballistic,             -- Bulletproof
+    -- PokéAPI has no slicing or wind flags; these lists follow the games.
+    m.identifier IN ('aerial-ace', 'air-cutter', 'air-slash', 'aqua-cutter',
+        'behemoth-blade', 'bitter-blade', 'ceaseless-edge', 'cross-poison', 'cut',
+        'fury-cutter', 'kowtow-cleave', 'leaf-blade', 'mighty-cleave', 'night-slash',
+        'population-bomb', 'psyblade', 'psycho-cut', 'razor-leaf', 'razor-shell',
+        'sacred-sword', 'secret-sword', 'slash', 'solar-blade', 'stone-axe',
+        'tachyon-cutter', 'x-scissor')                   AS is_slicing,   -- Sharpness
+    m.identifier IN ('aeroblast', 'air-cutter', 'bleakwind-storm', 'blizzard',
+        'fairy-wind', 'gust', 'heat-wave', 'hurricane', 'icy-wind', 'petal-blizzard',
+        'sandsear-storm', 'springtide-storm', 'twister', 'wildbolt-storm')
+                                                         AS is_wind,      -- Wind Rider
+    -- Has a chance of a side effect on the target: Sheer Force boosts these.
+    coalesce(mm.ailment_chance > 0 OR mm.flinch_chance > 0
+             OR (mm.stat_chance > 0 AND mm.stat_chance < 100), false) AS has_secondary
 FROM moves m
 JOIN move_damage_classes dc ON dc.id = m.damage_class_id
-LEFT JOIN move_meta mm ON mm.move_id = m.id;
+LEFT JOIN move_meta mm ON mm.move_id = m.id
+LEFT JOIN (
+    SELECT fm.move_id,
+           bool_or(fl.identifier = 'contact')    AS contact,
+           bool_or(fl.identifier = 'punch')      AS punch,
+           bool_or(fl.identifier = 'bite')       AS bite,
+           bool_or(fl.identifier = 'pulse')      AS pulse,
+           bool_or(fl.identifier = 'sound')      AS sound,
+           bool_or(fl.identifier = 'ballistics') AS ballistics
+    FROM move_flag_map fm JOIN move_flags fl ON fl.id = fm.move_flag_id
+    GROUP BY fm.move_id
+) f ON f.move_id = m.id;
 
 ------------------------------------------------------------------------
 -- Roster: eligible Pokémon, the game their moveset comes from, stats
@@ -154,22 +186,23 @@ WHERE pm.pokemon_move_method_id = 1 AND pm.level <= 50
 GROUP BY ALL;
 
 ------------------------------------------------------------------------
--- Movesets, two rules
+-- Movesets
 ------------------------------------------------------------------------
--- 'last4': the game's rule. A Pokémon at level 50 knows the last four
---          level-up moves it learned (status moves included).
 -- 'best4': the four strongest usable damaging moves it could have learned
 --          by level 50, scored by expected damage per turn:
 --          power x accuracy x hits x same-type bonus x attacking stat,
 --          halved for moves that take two turns.
+--          Type variety: each extra move of a type the Pokémon already
+--          has scores half as much again (x1, x0.5, x0.25, ...). The
+--          simulator always uses the strongest move against each foe, so
+--          a second move of the same type is rarely used; a move of a new
+--          type can be used whenever it hits harder. Ranking by
+--          score x 0.5^(rank within its type - 1) picks the same four as
+--          choosing one move at a time and penalising repeats.
+--          (`rule` is kept as a column so result files stay named
+--          leaderboard_best4*.csv.)
 CREATE OR REPLACE TABLE moveset AS
-WITH last4 AS (
-    SELECT 'last4' AS rule, pokemon_id, move_id,
-           row_number() OVER (PARTITION BY pokemon_id
-                              ORDER BY level DESC, ord DESC, move_id DESC) AS slot
-    FROM learnset_l50
-),
-scored AS (
+WITH scored AS (
     SELECT l.pokemon_id, l.move_id,
            mi.power * least(mi.accuracy, 100) / 100.0 * mi.hit_mult
              * CASE WHEN mi.type_id IN (r.type1_id, r.type2_id) THEN 1.5 ELSE 1 END
@@ -183,12 +216,45 @@ scored AS (
 best4 AS (
     SELECT 'best4' AS rule, pokemon_id, move_id,
            row_number() OVER (PARTITION BY pokemon_id
-                              ORDER BY score DESC, move_id) AS slot
-    FROM scored
+                              ORDER BY score * pow(0.5, type_rank - 1) DESC,
+                                       move_id) AS slot
+    FROM (
+        SELECT s.*,
+               row_number() OVER (PARTITION BY s.pokemon_id, mi.type_id
+                                  ORDER BY s.score DESC, s.move_id) AS type_rank
+        FROM scored s JOIN move_info mi USING (move_id)
+    )
 )
-SELECT * FROM last4 WHERE slot <= 4
-UNION ALL
 SELECT * FROM best4 WHERE slot <= 4;
+
+------------------------------------------------------------------------
+-- Entrants: one per Pokémon per ability it can have (hidden included)
+------------------------------------------------------------------------
+CREATE OR REPLACE TABLE entrant AS
+SELECT row_number() OVER (ORDER BY r.pokemon_id, pa.slot) AS entrant_id,
+       r.pokemon_id, r.name, pa.ability_id, a.identifier AS ability,
+       pa.is_hidden, pa.slot AS ability_slot
+FROM roster r
+JOIN pokemon_abilities pa USING (pokemon_id)
+JOIN abilities a ON a.id = pa.ability_id;
+
+------------------------------------------------------------------------
+-- Form-change abilities: level-50 stats of the form they switch to
+--   Stance Change (Aegislash): Blade Forme when attacking
+--   Schooling (Wishiwashi): School Form while above 1/4 HP
+------------------------------------------------------------------------
+CREATE OR REPLACE TABLE alt_form_stats AS
+SELECT base.id AS pokemon_id, p.identifier AS form,
+       ((2 * max(ps.base_stat) FILTER (WHERE ps.stat_id = 2) + 31) * 50) // 100 + 5 AS atk,
+       ((2 * max(ps.base_stat) FILTER (WHERE ps.stat_id = 3) + 31) * 50) // 100 + 5 AS def,
+       ((2 * max(ps.base_stat) FILTER (WHERE ps.stat_id = 4) + 31) * 50) // 100 + 5 AS spa,
+       ((2 * max(ps.base_stat) FILTER (WHERE ps.stat_id = 5) + 31) * 50) // 100 + 5 AS spd,
+       ((2 * max(ps.base_stat) FILTER (WHERE ps.stat_id = 6) + 31) * 50) // 100 + 5 AS spe
+FROM pokemon p
+JOIN pokemon_stats ps ON ps.pokemon_id = p.id
+JOIN pokemon base ON base.species_id = p.species_id AND base.is_default
+WHERE p.identifier IN ('aegislash-blade', 'wishiwashi-school')
+GROUP BY base.id, p.identifier;
 
 ------------------------------------------------------------------------
 -- Type chart as a multiplier (2, 1, 0.5, 0)
