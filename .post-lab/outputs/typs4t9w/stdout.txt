@@ -1,0 +1,9 @@
+900 Pokémon; average stat total 406
+Highest average total: dragon 454, steel 450, fighting 437
+Lowest average total:  normal 394, fairy 388, bug 366
+  best HP: ice (79 vs 67 overall)
+  best Attack: fighting (100 vs 74 overall)
+  best Defense: steel (104 vs 69 overall)
+  best Sp. Atk: psychic (82 vs 66 overall)
+  best Sp. Def: fairy (78 vs 67 overall)
+  best Speed: flying (80 vs 63 overall)

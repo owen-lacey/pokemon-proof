@@ -1,0 +1,259 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "title": {
+  "text": "Average battle win rate of Pok\u00e9mon of each type",
+  "subtitle": "Level-50 battles with abilities (best ability per Pok\u00e9mon). Dual types count for both types."
+ },
+ "data": {
+  "values": [
+   {
+    "type": "steel",
+    "pokemon": 50,
+    "mean_win_rate": 0.6546,
+    "battle_rank": 1,
+    "matrix_rank": 1,
+    "monte_carlo_rank": 1
+   },
+   {
+    "type": "fighting",
+    "pokemon": 57,
+    "mean_win_rate": 0.636,
+    "battle_rank": 2,
+    "matrix_rank": 13,
+    "monte_carlo_rank": 8
+   },
+   {
+    "type": "dragon",
+    "pokemon": 50,
+    "mean_win_rate": 0.6203,
+    "battle_rank": 3,
+    "matrix_rank": 10,
+    "monte_carlo_rank": 6
+   },
+   {
+    "type": "dark",
+    "pokemon": 57,
+    "mean_win_rate": 0.5667,
+    "battle_rank": 4,
+    "matrix_rank": 8,
+    "monte_carlo_rank": 14
+   },
+   {
+    "type": "fire",
+    "pokemon": 70,
+    "mean_win_rate": 0.558,
+    "battle_rank": 5,
+    "matrix_rank": 2,
+    "monte_carlo_rank": 5
+   },
+   {
+    "type": "ground",
+    "pokemon": 68,
+    "mean_win_rate": 0.5489,
+    "battle_rank": 6,
+    "matrix_rank": 5,
+    "monte_carlo_rank": 8
+   },
+   {
+    "type": "ghost",
+    "pokemon": 57,
+    "mean_win_rate": 0.5481,
+    "battle_rank": 7,
+    "matrix_rank": 2,
+    "monte_carlo_rank": 2
+   },
+   {
+    "type": "rock",
+    "pokemon": 67,
+    "mean_win_rate": 0.5398,
+    "battle_rank": 8,
+    "matrix_rank": 8,
+    "monte_carlo_rank": 4
+   },
+   {
+    "type": "ice",
+    "pokemon": 42,
+    "mean_win_rate": 0.5305,
+    "battle_rank": 9,
+    "matrix_rank": 14,
+    "monte_carlo_rank": 12
+   },
+   {
+    "type": "flying",
+    "pokemon": 96,
+    "mean_win_rate": 0.5281,
+    "battle_rank": 10,
+    "matrix_rank": 5,
+    "monte_carlo_rank": 10
+   },
+   {
+    "type": "electric",
+    "pokemon": 56,
+    "mean_win_rate": 0.5211,
+    "battle_rank": 11,
+    "matrix_rank": 10,
+    "monte_carlo_rank": 11
+   },
+   {
+    "type": "water",
+    "pokemon": 144,
+    "mean_win_rate": 0.5198,
+    "battle_rank": 12,
+    "matrix_rank": 5,
+    "monte_carlo_rank": 3
+   },
+   {
+    "type": "psychic",
+    "pokemon": 75,
+    "mean_win_rate": 0.5147,
+    "battle_rank": 13,
+    "matrix_rank": 14,
+    "monte_carlo_rank": 15
+   },
+   {
+    "type": "fairy",
+    "pokemon": 51,
+    "mean_win_rate": 0.5082,
+    "battle_rank": 14,
+    "matrix_rank": 2,
+    "monte_carlo_rank": 6
+   },
+   {
+    "type": "poison",
+    "pokemon": 74,
+    "mean_win_rate": 0.4891,
+    "battle_rank": 15,
+    "matrix_rank": 10,
+    "monte_carlo_rank": 12
+   },
+   {
+    "type": "grass",
+    "pokemon": 116,
+    "mean_win_rate": 0.4825,
+    "battle_rank": 16,
+    "matrix_rank": 18,
+    "monte_carlo_rank": 16
+   },
+   {
+    "type": "normal",
+    "pokemon": 125,
+    "mean_win_rate": 0.4747,
+    "battle_rank": 17,
+    "matrix_rank": 14,
+    "monte_carlo_rank": 18
+   },
+   {
+    "type": "bug",
+    "pokemon": 88,
+    "mean_win_rate": 0.4153,
+    "battle_rank": 18,
+    "matrix_rank": 17,
+    "monte_carlo_rank": 16
+   }
+  ]
+ },
+ "width": 520,
+ "height": {
+  "step": 20
+ },
+ "mark": {
+  "type": "bar",
+  "cornerRadiusEnd": 4
+ },
+ "encoding": {
+  "y": {
+   "field": "type",
+   "type": "nominal",
+   "sort": null,
+   "title": null
+  },
+  "x": {
+   "field": "mean_win_rate",
+   "type": "quantitative",
+   "title": "Average win rate",
+   "axis": {
+    "format": ".0%",
+    "gridColor": "#e7e7e7"
+   }
+  },
+  "color": {
+   "field": "type",
+   "legend": null,
+   "scale": {
+    "domain": [
+     "normal",
+     "fire",
+     "water",
+     "electric",
+     "grass",
+     "ice",
+     "fighting",
+     "poison",
+     "ground",
+     "flying",
+     "psychic",
+     "bug",
+     "rock",
+     "ghost",
+     "dragon",
+     "dark",
+     "steel",
+     "fairy"
+    ],
+    "range": [
+     "#A8A77A",
+     "#EE8130",
+     "#6390F0",
+     "#F7D02C",
+     "#7AC74C",
+     "#96D9D6",
+     "#C22E28",
+     "#A33EA1",
+     "#E2BF65",
+     "#A98FF3",
+     "#F95587",
+     "#A6B91A",
+     "#B6A136",
+     "#735797",
+     "#6F35FC",
+     "#705746",
+     "#B7B7CE",
+     "#D685AD"
+    ]
+   }
+  },
+  "tooltip": [
+   {
+    "field": "type"
+   },
+   {
+    "field": "pokemon",
+    "title": "Pok\u00e9mon"
+   },
+   {
+    "field": "mean_win_rate",
+    "title": "average win rate",
+    "format": ".1%"
+   },
+   {
+    "field": "battle_rank"
+   },
+   {
+    "field": "matrix_rank"
+   },
+   {
+    "field": "monte_carlo_rank"
+   }
+  ]
+ },
+ "config": {
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "titleColor": "#666666",
+   "domainColor": "#c2c2c2"
+  }
+ }
+}

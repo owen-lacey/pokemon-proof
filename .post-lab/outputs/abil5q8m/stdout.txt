@@ -1,0 +1,8 @@
+829 Pokémon have more than one ability
+  ditto: imposter 34.7% vs limber 0.0%
+  diggersby: huge-power 75.9% vs cheek-pouch 51.0%
+  meditite: pure-power 51.2% vs telepathy 27.9%
+  durant: hustle 81.7% vs truant 59.1%
+  cinccino: skill-link 77.0% vs cute-charm 54.6%
+Abilities that help most (vs the same Pokémon's other abilities): huge-power +14.4%, download +8.9%, sharpness +7.3%, fluffy +6.7%, skill-link +6.6%
+Abilities that hurt most: trace -4.0%, liquid-voice -4.2%, cheek-pouch -4.2%

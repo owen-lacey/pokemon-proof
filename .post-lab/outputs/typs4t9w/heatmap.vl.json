@@ -1,0 +1,876 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "title": {
+  "text": "Average base stats per type",
+  "subtitle": "Blue: above the average of all these Pok\u00e9mon; red: below. Rows sorted by average stat total (in brackets)."
+ },
+ "data": {
+  "values": [
+   {
+    "type": "dragon (454)",
+    "stat": "HP",
+    "mean": 71.5,
+    "vs_average": 4.6,
+    "pokemon": 50
+   },
+   {
+    "type": "dragon (454)",
+    "stat": "Attack",
+    "mean": 88.6,
+    "vs_average": 14.7,
+    "pokemon": 50
+   },
+   {
+    "type": "dragon (454)",
+    "stat": "Defense",
+    "mean": 78.4,
+    "vs_average": 9.2,
+    "pokemon": 50
+   },
+   {
+    "type": "dragon (454)",
+    "stat": "Sp. Atk",
+    "mean": 75.2,
+    "vs_average": 9.6,
+    "pokemon": 50
+   },
+   {
+    "type": "dragon (454)",
+    "stat": "Sp. Def",
+    "mean": 71.0,
+    "vs_average": 4.3,
+    "pokemon": 50
+   },
+   {
+    "type": "dragon (454)",
+    "stat": "Speed",
+    "mean": 69.4,
+    "vs_average": 6.0,
+    "pokemon": 50
+   },
+   {
+    "type": "steel (450)",
+    "stat": "HP",
+    "mean": 65.7,
+    "vs_average": -1.2,
+    "pokemon": 50
+   },
+   {
+    "type": "steel (450)",
+    "stat": "Attack",
+    "mean": 85.3,
+    "vs_average": 11.4,
+    "pokemon": 50
+   },
+   {
+    "type": "steel (450)",
+    "stat": "Defense",
+    "mean": 104.3,
+    "vs_average": 35.1,
+    "pokemon": 50
+   },
+   {
+    "type": "steel (450)",
+    "stat": "Sp. Atk",
+    "mean": 63.3,
+    "vs_average": -2.3,
+    "pokemon": 50
+   },
+   {
+    "type": "steel (450)",
+    "stat": "Sp. Def",
+    "mean": 75.8,
+    "vs_average": 9.1,
+    "pokemon": 50
+   },
+   {
+    "type": "steel (450)",
+    "stat": "Speed",
+    "mean": 55.4,
+    "vs_average": -8.0,
+    "pokemon": 50
+   },
+   {
+    "type": "fighting (437)",
+    "stat": "HP",
+    "mean": 73.3,
+    "vs_average": 6.4,
+    "pokemon": 57
+   },
+   {
+    "type": "fighting (437)",
+    "stat": "Attack",
+    "mean": 99.9,
+    "vs_average": 26.0,
+    "pokemon": 57
+   },
+   {
+    "type": "fighting (437)",
+    "stat": "Defense",
+    "mean": 70.6,
+    "vs_average": 1.4,
+    "pokemon": 57
+   },
+   {
+    "type": "fighting (437)",
+    "stat": "Sp. Atk",
+    "mean": 58.5,
+    "vs_average": -7.1,
+    "pokemon": 57
+   },
+   {
+    "type": "fighting (437)",
+    "stat": "Sp. Def",
+    "mean": 67.2,
+    "vs_average": 0.5,
+    "pokemon": 57
+   },
+   {
+    "type": "fighting (437)",
+    "stat": "Speed",
+    "mean": 67.7,
+    "vs_average": 4.3,
+    "pokemon": 57
+   },
+   {
+    "type": "ice (434)",
+    "stat": "HP",
+    "mean": 78.9,
+    "vs_average": 12.0,
+    "pokemon": 42
+   },
+   {
+    "type": "ice (434)",
+    "stat": "Attack",
+    "mean": 79.5,
+    "vs_average": 5.6,
+    "pokemon": 42
+   },
+   {
+    "type": "ice (434)",
+    "stat": "Defense",
+    "mean": 71.9,
+    "vs_average": 2.7,
+    "pokemon": 42
+   },
+   {
+    "type": "ice (434)",
+    "stat": "Sp. Atk",
+    "mean": 71.3,
+    "vs_average": 5.7,
+    "pokemon": 42
+   },
+   {
+    "type": "ice (434)",
+    "stat": "Sp. Def",
+    "mean": 70.5,
+    "vs_average": 3.8,
+    "pokemon": 42
+   },
+   {
+    "type": "ice (434)",
+    "stat": "Speed",
+    "mean": 62.1,
+    "vs_average": -1.3,
+    "pokemon": 42
+   },
+   {
+    "type": "dark (433)",
+    "stat": "HP",
+    "mean": 69.4,
+    "vs_average": 2.5,
+    "pokemon": 57
+   },
+   {
+    "type": "dark (433)",
+    "stat": "Attack",
+    "mean": 90.3,
+    "vs_average": 16.4,
+    "pokemon": 57
+   },
+   {
+    "type": "dark (433)",
+    "stat": "Defense",
+    "mean": 67.4,
+    "vs_average": -1.8,
+    "pokemon": 57
+   },
+   {
+    "type": "dark (433)",
+    "stat": "Sp. Atk",
+    "mean": 68.2,
+    "vs_average": 2.6,
+    "pokemon": 57
+   },
+   {
+    "type": "dark (433)",
+    "stat": "Sp. Def",
+    "mean": 64.5,
+    "vs_average": -2.2,
+    "pokemon": 57
+   },
+   {
+    "type": "dark (433)",
+    "stat": "Speed",
+    "mean": 73.6,
+    "vs_average": 10.2,
+    "pokemon": 57
+   },
+   {
+    "type": "rock (428)",
+    "stat": "HP",
+    "mean": 67.4,
+    "vs_average": 0.5,
+    "pokemon": 67
+   },
+   {
+    "type": "rock (428)",
+    "stat": "Attack",
+    "mean": 84.8,
+    "vs_average": 10.9,
+    "pokemon": 67
+   },
+   {
+    "type": "rock (428)",
+    "stat": "Defense",
+    "mean": 101.1,
+    "vs_average": 31.9,
+    "pokemon": 67
+   },
+   {
+    "type": "rock (428)",
+    "stat": "Sp. Atk",
+    "mean": 56.6,
+    "vs_average": -9.0,
+    "pokemon": 67
+   },
+   {
+    "type": "rock (428)",
+    "stat": "Sp. Def",
+    "mean": 68.4,
+    "vs_average": 1.7,
+    "pokemon": 67
+   },
+   {
+    "type": "rock (428)",
+    "stat": "Speed",
+    "mean": 49.4,
+    "vs_average": -14.0,
+    "pokemon": 67
+   },
+   {
+    "type": "fire (426)",
+    "stat": "HP",
+    "mean": 67.0,
+    "vs_average": 0.1,
+    "pokemon": 70
+   },
+   {
+    "type": "fire (426)",
+    "stat": "Attack",
+    "mean": 76.7,
+    "vs_average": 2.8,
+    "pokemon": 70
+   },
+   {
+    "type": "fire (426)",
+    "stat": "Defense",
+    "mean": 63.8,
+    "vs_average": -5.4,
+    "pokemon": 70
+   },
+   {
+    "type": "fire (426)",
+    "stat": "Sp. Atk",
+    "mean": 80.9,
+    "vs_average": 15.3,
+    "pokemon": 70
+   },
+   {
+    "type": "fire (426)",
+    "stat": "Sp. Def",
+    "mean": 66.0,
+    "vs_average": -0.7,
+    "pokemon": 70
+   },
+   {
+    "type": "fire (426)",
+    "stat": "Speed",
+    "mean": 71.1,
+    "vs_average": 7.7,
+    "pokemon": 70
+   },
+   {
+    "type": "ghost (425)",
+    "stat": "HP",
+    "mean": 61.7,
+    "vs_average": -5.2,
+    "pokemon": 57
+   },
+   {
+    "type": "ghost (425)",
+    "stat": "Attack",
+    "mean": 74.5,
+    "vs_average": 0.6,
+    "pokemon": 57
+   },
+   {
+    "type": "ghost (425)",
+    "stat": "Defense",
+    "mean": 76.5,
+    "vs_average": 7.3,
+    "pokemon": 57
+   },
+   {
+    "type": "ghost (425)",
+    "stat": "Sp. Atk",
+    "mean": 75.6,
+    "vs_average": 10.0,
+    "pokemon": 57
+   },
+   {
+    "type": "ghost (425)",
+    "stat": "Sp. Def",
+    "mean": 75.6,
+    "vs_average": 8.9,
+    "pokemon": 57
+   },
+   {
+    "type": "ghost (425)",
+    "stat": "Speed",
+    "mean": 60.7,
+    "vs_average": -2.7,
+    "pokemon": 57
+   },
+   {
+    "type": "ground (415)",
+    "stat": "HP",
+    "mean": 74.1,
+    "vs_average": 7.2,
+    "pokemon": 68
+   },
+   {
+    "type": "ground (415)",
+    "stat": "Attack",
+    "mean": 85.6,
+    "vs_average": 11.7,
+    "pokemon": 68
+   },
+   {
+    "type": "ground (415)",
+    "stat": "Defense",
+    "mean": 82.1,
+    "vs_average": 12.9,
+    "pokemon": 68
+   },
+   {
+    "type": "ground (415)",
+    "stat": "Sp. Atk",
+    "mean": 54.6,
+    "vs_average": -11.0,
+    "pokemon": 68
+   },
+   {
+    "type": "ground (415)",
+    "stat": "Sp. Def",
+    "mean": 63.3,
+    "vs_average": -3.4,
+    "pokemon": 68
+   },
+   {
+    "type": "ground (415)",
+    "stat": "Speed",
+    "mean": 55.3,
+    "vs_average": -8.1,
+    "pokemon": 68
+   },
+   {
+    "type": "psychic (414)",
+    "stat": "HP",
+    "mean": 67.6,
+    "vs_average": 0.7,
+    "pokemon": 75
+   },
+   {
+    "type": "psychic (414)",
+    "stat": "Attack",
+    "mean": 57.9,
+    "vs_average": -16.0,
+    "pokemon": 75
+   },
+   {
+    "type": "psychic (414)",
+    "stat": "Defense",
+    "mean": 66.2,
+    "vs_average": -3.0,
+    "pokemon": 75
+   },
+   {
+    "type": "psychic (414)",
+    "stat": "Sp. Atk",
+    "mean": 82.5,
+    "vs_average": 16.9,
+    "pokemon": 75
+   },
+   {
+    "type": "psychic (414)",
+    "stat": "Sp. Def",
+    "mean": 77.3,
+    "vs_average": 10.6,
+    "pokemon": 75
+   },
+   {
+    "type": "psychic (414)",
+    "stat": "Speed",
+    "mean": 62.6,
+    "vs_average": -0.8,
+    "pokemon": 75
+   },
+   {
+    "type": "flying (411)",
+    "stat": "HP",
+    "mean": 67.1,
+    "vs_average": 0.2,
+    "pokemon": 96
+   },
+   {
+    "type": "flying (411)",
+    "stat": "Attack",
+    "mean": 72.2,
+    "vs_average": -1.7,
+    "pokemon": 96
+   },
+   {
+    "type": "flying (411)",
+    "stat": "Defense",
+    "mean": 62.2,
+    "vs_average": -7.0,
+    "pokemon": 96
+   },
+   {
+    "type": "flying (411)",
+    "stat": "Sp. Atk",
+    "mean": 65.1,
+    "vs_average": -0.5,
+    "pokemon": 96
+   },
+   {
+    "type": "flying (411)",
+    "stat": "Sp. Def",
+    "mean": 64.3,
+    "vs_average": -2.4,
+    "pokemon": 96
+   },
+   {
+    "type": "flying (411)",
+    "stat": "Speed",
+    "mean": 80.4,
+    "vs_average": 17.0,
+    "pokemon": 96
+   },
+   {
+    "type": "electric (407)",
+    "stat": "HP",
+    "mean": 62.4,
+    "vs_average": -4.5,
+    "pokemon": 56
+   },
+   {
+    "type": "electric (407)",
+    "stat": "Attack",
+    "mean": 67.8,
+    "vs_average": -6.1,
+    "pokemon": 56
+   },
+   {
+    "type": "electric (407)",
+    "stat": "Defense",
+    "mean": 59.6,
+    "vs_average": -9.6,
+    "pokemon": 56
+   },
+   {
+    "type": "electric (407)",
+    "stat": "Sp. Atk",
+    "mean": 77.6,
+    "vs_average": 12.0,
+    "pokemon": 56
+   },
+   {
+    "type": "electric (407)",
+    "stat": "Sp. Def",
+    "mean": 64.0,
+    "vs_average": -2.7,
+    "pokemon": 56
+   },
+   {
+    "type": "electric (407)",
+    "stat": "Speed",
+    "mean": 75.8,
+    "vs_average": 12.4,
+    "pokemon": 56
+   },
+   {
+    "type": "water (407)",
+    "stat": "HP",
+    "mean": 68.4,
+    "vs_average": 1.5,
+    "pokemon": 144
+   },
+   {
+    "type": "water (407)",
+    "stat": "Attack",
+    "mean": 70.9,
+    "vs_average": -3.0,
+    "pokemon": 144
+   },
+   {
+    "type": "water (407)",
+    "stat": "Defense",
+    "mean": 70.2,
+    "vs_average": 1.0,
+    "pokemon": 144
+   },
+   {
+    "type": "water (407)",
+    "stat": "Sp. Atk",
+    "mean": 67.8,
+    "vs_average": 2.2,
+    "pokemon": 144
+   },
+   {
+    "type": "water (407)",
+    "stat": "Sp. Def",
+    "mean": 66.4,
+    "vs_average": -0.3,
+    "pokemon": 144
+   },
+   {
+    "type": "water (407)",
+    "stat": "Speed",
+    "mean": 63.4,
+    "vs_average": 0.0,
+    "pokemon": 144
+   },
+   {
+    "type": "grass (401)",
+    "stat": "HP",
+    "mean": 63.9,
+    "vs_average": -3.0,
+    "pokemon": 116
+   },
+   {
+    "type": "grass (401)",
+    "stat": "Attack",
+    "mean": 71.0,
+    "vs_average": -2.9,
+    "pokemon": 116
+   },
+   {
+    "type": "grass (401)",
+    "stat": "Defense",
+    "mean": 69.2,
+    "vs_average": 0.0,
+    "pokemon": 116
+   },
+   {
+    "type": "grass (401)",
+    "stat": "Sp. Atk",
+    "mean": 70.8,
+    "vs_average": 5.2,
+    "pokemon": 116
+   },
+   {
+    "type": "grass (401)",
+    "stat": "Sp. Def",
+    "mean": 69.4,
+    "vs_average": 2.7,
+    "pokemon": 116
+   },
+   {
+    "type": "grass (401)",
+    "stat": "Speed",
+    "mean": 56.6,
+    "vs_average": -6.8,
+    "pokemon": 116
+   },
+   {
+    "type": "poison (395)",
+    "stat": "HP",
+    "mean": 63.0,
+    "vs_average": -3.9,
+    "pokemon": 74
+   },
+   {
+    "type": "poison (395)",
+    "stat": "Attack",
+    "mean": 70.3,
+    "vs_average": -3.6,
+    "pokemon": 74
+   },
+   {
+    "type": "poison (395)",
+    "stat": "Defense",
+    "mean": 64.0,
+    "vs_average": -5.2,
+    "pokemon": 74
+   },
+   {
+    "type": "poison (395)",
+    "stat": "Sp. Atk",
+    "mean": 66.7,
+    "vs_average": 1.1,
+    "pokemon": 74
+   },
+   {
+    "type": "poison (395)",
+    "stat": "Sp. Def",
+    "mean": 66.2,
+    "vs_average": -0.5,
+    "pokemon": 74
+   },
+   {
+    "type": "poison (395)",
+    "stat": "Speed",
+    "mean": 64.5,
+    "vs_average": 1.1,
+    "pokemon": 74
+   },
+   {
+    "type": "normal (394)",
+    "stat": "HP",
+    "mean": 75.4,
+    "vs_average": 8.5,
+    "pokemon": 125
+   },
+   {
+    "type": "normal (394)",
+    "stat": "Attack",
+    "mean": 72.7,
+    "vs_average": -1.2,
+    "pokemon": 125
+   },
+   {
+    "type": "normal (394)",
+    "stat": "Defense",
+    "mean": 58.5,
+    "vs_average": -10.7,
+    "pokemon": 125
+   },
+   {
+    "type": "normal (394)",
+    "stat": "Sp. Atk",
+    "mean": 57.3,
+    "vs_average": -8.3,
+    "pokemon": 125
+   },
+   {
+    "type": "normal (394)",
+    "stat": "Sp. Def",
+    "mean": 61.9,
+    "vs_average": -4.8,
+    "pokemon": 125
+   },
+   {
+    "type": "normal (394)",
+    "stat": "Speed",
+    "mean": 68.0,
+    "vs_average": 4.6,
+    "pokemon": 125
+   },
+   {
+    "type": "fairy (388)",
+    "stat": "HP",
+    "mean": 64.1,
+    "vs_average": -2.8,
+    "pokemon": 51
+   },
+   {
+    "type": "fairy (388)",
+    "stat": "Attack",
+    "mean": 55.5,
+    "vs_average": -18.4,
+    "pokemon": 51
+   },
+   {
+    "type": "fairy (388)",
+    "stat": "Defense",
+    "mean": 63.3,
+    "vs_average": -5.9,
+    "pokemon": 51
+   },
+   {
+    "type": "fairy (388)",
+    "stat": "Sp. Atk",
+    "mean": 70.1,
+    "vs_average": 4.5,
+    "pokemon": 51
+   },
+   {
+    "type": "fairy (388)",
+    "stat": "Sp. Def",
+    "mean": 77.7,
+    "vs_average": 11.0,
+    "pokemon": 51
+   },
+   {
+    "type": "fairy (388)",
+    "stat": "Speed",
+    "mean": 56.9,
+    "vs_average": -6.5,
+    "pokemon": 51
+   },
+   {
+    "type": "bug (366)",
+    "stat": "HP",
+    "mean": 55.4,
+    "vs_average": -11.5,
+    "pokemon": 88
+   },
+   {
+    "type": "bug (366)",
+    "stat": "Attack",
+    "mean": 65.1,
+    "vs_average": -8.8,
+    "pokemon": 88
+   },
+   {
+    "type": "bug (366)",
+    "stat": "Defense",
+    "mean": 68.3,
+    "vs_average": -0.9,
+    "pokemon": 88
+   },
+   {
+    "type": "bug (366)",
+    "stat": "Sp. Atk",
+    "mean": 54.9,
+    "vs_average": -10.7,
+    "pokemon": 88
+   },
+   {
+    "type": "bug (366)",
+    "stat": "Sp. Def",
+    "mean": 63.8,
+    "vs_average": -2.9,
+    "pokemon": 88
+   },
+   {
+    "type": "bug (366)",
+    "stat": "Speed",
+    "mean": 58.2,
+    "vs_average": -5.2,
+    "pokemon": 88
+   }
+  ]
+ },
+ "width": {
+  "step": 64
+ },
+ "height": {
+  "step": 24
+ },
+ "encoding": {
+  "y": {
+   "field": "type",
+   "type": "nominal",
+   "sort": null,
+   "title": null
+  },
+  "x": {
+   "field": "stat",
+   "type": "nominal",
+   "sort": [
+    "HP",
+    "Attack",
+    "Defense",
+    "Sp. Atk",
+    "Sp. Def",
+    "Speed"
+   ],
+   "title": null,
+   "axis": {
+    "orient": "top",
+    "labelAngle": 0
+   }
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "rect",
+    "cornerRadius": 2,
+    "stroke": "#ffffff",
+    "strokeWidth": 2
+   },
+   "encoding": {
+    "color": {
+     "field": "vs_average",
+     "type": "quantitative",
+     "title": "vs average",
+     "scale": {
+      "domain": [
+       -36.0,
+       0,
+       36.0
+      ],
+      "range": [
+       "#ec4647",
+       "#efefef",
+       "#2370cd"
+      ]
+     }
+    },
+    "tooltip": [
+     {
+      "field": "type"
+     },
+     {
+      "field": "stat"
+     },
+     {
+      "field": "mean",
+      "title": "average"
+     },
+     {
+      "field": "vs_average",
+      "title": "vs all Pok\u00e9mon"
+     },
+     {
+      "field": "pokemon",
+      "title": "Pok\u00e9mon of this type"
+     }
+    ]
+   }
+  },
+  {
+   "mark": {
+    "type": "text",
+    "fontSize": 11
+   },
+   "encoding": {
+    "text": {
+     "field": "mean",
+     "format": ".0f"
+    },
+    "color": {
+     "condition": {
+      "test": "abs(datum.vs_average) > 21.599999999999998",
+      "value": "#ffffff"
+     },
+     "value": "#191919"
+    }
+   }
+  }
+ ],
+ "config": {
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "domain": false,
+   "ticks": false
+  }
+ }
+}

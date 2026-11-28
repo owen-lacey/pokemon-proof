@@ -1,0 +1,342 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "title": {
+  "text": "Best Pok\u00e9mon at level 50: top 20 by battle win rate",
+  "subtitle": "Best ability per Pok\u00e9mon, best-4 movesets. Bar colour: first type."
+ },
+ "data": {
+  "values": [
+   {
+    "rank": 1,
+    "pokemon": "dragonite",
+    "best_ability": "multiscale",
+    "types": "dragon/flying",
+    "type1": "dragon",
+    "win_rate": 0.9545,
+    "opponents_beaten": 2162,
+    "level50_stat_total": 775,
+    "all_abilities": "multiscale 0.9545, inner-focus 0.9111"
+   },
+   {
+    "rank": 2,
+    "pokemon": "annihilape",
+    "best_ability": "defiant",
+    "types": "fighting/ghost",
+    "type1": "fighting",
+    "win_rate": 0.9298,
+    "opponents_beaten": 2099,
+    "level50_stat_total": 710,
+    "all_abilities": "defiant 0.9298, inner-focus 0.9291, vital-spirit 0.9275"
+   },
+   {
+    "rank": 3,
+    "pokemon": "archaludon",
+    "best_ability": "stamina",
+    "types": "steel/dragon",
+    "type1": "steel",
+    "win_rate": 0.9281,
+    "opponents_beaten": 2100,
+    "level50_stat_total": 775,
+    "all_abilities": "stamina 0.9281, sturdy 0.9145, stalwart 0.912"
+   },
+   {
+    "rank": 4,
+    "pokemon": "haxorus",
+    "best_ability": "mold-breaker",
+    "types": "dragon",
+    "type1": "dragon",
+    "win_rate": 0.924,
+    "opponents_beaten": 2093,
+    "level50_stat_total": 715,
+    "all_abilities": "mold-breaker 0.924, unnerve 0.9219, rivalry 0.9218"
+   },
+   {
+    "rank": 5,
+    "pokemon": "garchomp",
+    "best_ability": "rough-skin",
+    "types": "dragon/ground",
+    "type1": "dragon",
+    "win_rate": 0.9239,
+    "opponents_beaten": 2105,
+    "level50_stat_total": 775,
+    "all_abilities": "rough-skin 0.9239, sand-veil 0.9072"
+   },
+   {
+    "rank": 6,
+    "pokemon": "baxcalibur",
+    "best_ability": "thermal-exchange",
+    "types": "dragon/ice",
+    "type1": "dragon",
+    "win_rate": 0.923,
+    "opponents_beaten": 2089,
+    "level50_stat_total": 775,
+    "all_abilities": "thermal-exchange 0.923, ice-body 0.9214"
+   },
+   {
+    "rank": 7,
+    "pokemon": "gallade",
+    "best_ability": "sharpness",
+    "types": "psychic/fighting",
+    "type1": "psychic",
+    "win_rate": 0.9052,
+    "opponents_beaten": 2046,
+    "level50_stat_total": 693,
+    "all_abilities": "sharpness 0.9052, justified 0.8315, steadfast 0.8286"
+   },
+   {
+    "rank": 8,
+    "pokemon": "basculegion-male",
+    "best_ability": "adaptability",
+    "types": "water/ghost",
+    "type1": "water",
+    "win_rate": 0.9001,
+    "opponents_beaten": 2041,
+    "level50_stat_total": 705,
+    "all_abilities": "adaptability 0.9001, mold-breaker 0.8591, swift-swim 0.8568"
+   },
+   {
+    "rank": 9,
+    "pokemon": "gyarados",
+    "best_ability": "intimidate",
+    "types": "water/flying",
+    "type1": "water",
+    "win_rate": 0.9,
+    "opponents_beaten": 2085,
+    "level50_stat_total": 715,
+    "all_abilities": "intimidate 0.9, moxie 0.8622"
+   },
+   {
+    "rank": 10,
+    "pokemon": "staraptor",
+    "best_ability": "intimidate",
+    "types": "normal/flying",
+    "type1": "normal",
+    "win_rate": 0.8981,
+    "opponents_beaten": 2057,
+    "level50_stat_total": 660,
+    "all_abilities": "intimidate 0.8981, reckless 0.8915"
+   },
+   {
+    "rank": 11,
+    "pokemon": "porygon-z",
+    "best_ability": "download",
+    "types": "normal",
+    "type1": "normal",
+    "win_rate": 0.8973,
+    "opponents_beaten": 2046,
+    "level50_stat_total": 710,
+    "all_abilities": "download 0.8973, adaptability 0.8546, analytic 0.8113"
+   },
+   {
+    "rank": 12,
+    "pokemon": "salamence",
+    "best_ability": "intimidate",
+    "types": "dragon/flying",
+    "type1": "dragon",
+    "win_rate": 0.8935,
+    "opponents_beaten": 2036,
+    "level50_stat_total": 775,
+    "all_abilities": "intimidate 0.8935, moxie 0.8594"
+   },
+   {
+    "rank": 13,
+    "pokemon": "tauros",
+    "best_ability": "intimidate",
+    "types": "normal",
+    "type1": "normal",
+    "win_rate": 0.8907,
+    "opponents_beaten": 2030,
+    "level50_stat_total": 665,
+    "all_abilities": "intimidate 0.8907, anger-point 0.8567, sheer-force 0.8447"
+   },
+   {
+    "rank": 14,
+    "pokemon": "ursaluna",
+    "best_ability": "bulletproof",
+    "types": "ground/normal",
+    "type1": "ground",
+    "win_rate": 0.8843,
+    "opponents_beaten": 1992,
+    "level50_stat_total": 725,
+    "all_abilities": "bulletproof 0.8843, unnerve 0.8758, guts 0.8746"
+   },
+   {
+    "rank": 15,
+    "pokemon": "bewear",
+    "best_ability": "fluffy",
+    "types": "normal/fighting",
+    "type1": "normal",
+    "win_rate": 0.8841,
+    "opponents_beaten": 2016,
+    "level50_stat_total": 675,
+    "all_abilities": "fluffy 0.8841, klutz 0.8482, unnerve 0.8463"
+   },
+   {
+    "rank": 16,
+    "pokemon": "dragapult",
+    "best_ability": "clear-body",
+    "types": "dragon/ghost",
+    "type1": "dragon",
+    "win_rate": 0.8835,
+    "opponents_beaten": 1997,
+    "level50_stat_total": 775,
+    "all_abilities": "clear-body 0.8835, cursed-body 0.8812, infiltrator 0.8804"
+   },
+   {
+    "rank": 17,
+    "pokemon": "braviary",
+    "best_ability": "sheer-force",
+    "types": "normal/flying",
+    "type1": "normal",
+    "win_rate": 0.8777,
+    "opponents_beaten": 2043,
+    "level50_stat_total": 685,
+    "all_abilities": "sheer-force 0.8777, defiant 0.8537, keen-eye 0.8491"
+   },
+   {
+    "rank": 18,
+    "pokemon": "gardevoir",
+    "best_ability": "trace",
+    "types": "psychic/fairy",
+    "type1": "psychic",
+    "win_rate": 0.8741,
+    "opponents_beaten": 1976,
+    "level50_stat_total": 693,
+    "all_abilities": "trace 0.8741, synchronize 0.873, telepathy 0.8724"
+   },
+   {
+    "rank": 19,
+    "pokemon": "gholdengo",
+    "best_ability": "good-as-gold",
+    "types": "steel/ghost",
+    "type1": "steel",
+    "win_rate": 0.8724,
+    "opponents_beaten": 1972,
+    "level50_stat_total": 725,
+    "all_abilities": "good-as-gold 0.8724"
+   },
+   {
+    "rank": 20,
+    "pokemon": "nidoqueen",
+    "best_ability": "sheer-force",
+    "types": "poison/ground",
+    "type1": "poison",
+    "win_rate": 0.8721,
+    "opponents_beaten": 1975,
+    "level50_stat_total": 680,
+    "all_abilities": "sheer-force 0.8721, rivalry 0.8169, poison-point 0.8158"
+   }
+  ]
+ },
+ "width": 480,
+ "height": {
+  "step": 22
+ },
+ "mark": {
+  "type": "bar",
+  "cornerRadiusEnd": 4
+ },
+ "encoding": {
+  "y": {
+   "field": "pokemon",
+   "type": "nominal",
+   "sort": null,
+   "title": null
+  },
+  "x": {
+   "field": "win_rate",
+   "type": "quantitative",
+   "title": "Win rate",
+   "scale": {
+    "domain": [
+     0.8,
+     1
+    ]
+   },
+   "axis": {
+    "format": ".0%",
+    "gridColor": "#e7e7e7"
+   }
+  },
+  "color": {
+   "field": "type1",
+   "legend": null,
+   "scale": {
+    "domain": [
+     "normal",
+     "fire",
+     "water",
+     "electric",
+     "grass",
+     "ice",
+     "fighting",
+     "poison",
+     "ground",
+     "flying",
+     "psychic",
+     "bug",
+     "rock",
+     "ghost",
+     "dragon",
+     "dark",
+     "steel",
+     "fairy"
+    ],
+    "range": [
+     "#A8A77A",
+     "#EE8130",
+     "#6390F0",
+     "#F7D02C",
+     "#7AC74C",
+     "#96D9D6",
+     "#C22E28",
+     "#A33EA1",
+     "#E2BF65",
+     "#A98FF3",
+     "#F95587",
+     "#A6B91A",
+     "#B6A136",
+     "#735797",
+     "#6F35FC",
+     "#705746",
+     "#B7B7CE",
+     "#D685AD"
+    ]
+   }
+  },
+  "tooltip": [
+   {
+    "field": "rank"
+   },
+   {
+    "field": "pokemon"
+   },
+   {
+    "field": "types"
+   },
+   {
+    "field": "best_ability"
+   },
+   {
+    "field": "win_rate",
+    "format": ".1%"
+   },
+   {
+    "field": "opponents_beaten"
+   },
+   {
+    "field": "all_abilities"
+   }
+  ]
+ },
+ "config": {
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "titleColor": "#666666",
+   "domainColor": "#c2c2c2"
+  }
+ }
+}

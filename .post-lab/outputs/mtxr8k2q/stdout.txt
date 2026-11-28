@@ -1,0 +1,6 @@
+Matrix top 3: steel, fairy, fire
+Rank correlation with the Monte Carlo round robin: 0.81
+9 of 18 types are within 2 places of their Monte Carlo rank
+  biggest gap: dark (matrix 8, Monte Carlo 14)
+  biggest gap: flying (matrix 5, Monte Carlo 10)
+  biggest gap: fighting (matrix 13, Monte Carlo 8)

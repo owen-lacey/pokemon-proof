@@ -1,0 +1,464 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "title": {
+  "text": "Do the two methods agree? Single-type ranks",
+  "subtitle": "Rank correlation 0.81. Lines that stay flat agree; steep lines are types the methods disagree on."
+ },
+ "width": 420,
+ "height": 460,
+ "data": {
+  "values": [
+   {
+    "type": "steel",
+    "method": "Matrix",
+    "rank": 1,
+    "score": 8
+   },
+   {
+    "type": "fairy",
+    "method": "Matrix",
+    "rank": 2,
+    "score": 3
+   },
+   {
+    "type": "fire",
+    "method": "Matrix",
+    "rank": 2,
+    "score": 3
+   },
+   {
+    "type": "ghost",
+    "method": "Matrix",
+    "rank": 2,
+    "score": 3
+   },
+   {
+    "type": "flying",
+    "method": "Matrix",
+    "rank": 5,
+    "score": 2
+   },
+   {
+    "type": "ground",
+    "method": "Matrix",
+    "rank": 5,
+    "score": 2
+   },
+   {
+    "type": "water",
+    "method": "Matrix",
+    "rank": 5,
+    "score": 2
+   },
+   {
+    "type": "dark",
+    "method": "Matrix",
+    "rank": 8,
+    "score": 0
+   },
+   {
+    "type": "rock",
+    "method": "Matrix",
+    "rank": 8,
+    "score": 0
+   },
+   {
+    "type": "dragon",
+    "method": "Matrix",
+    "rank": 10,
+    "score": -1
+   },
+   {
+    "type": "electric",
+    "method": "Matrix",
+    "rank": 10,
+    "score": -1
+   },
+   {
+    "type": "poison",
+    "method": "Matrix",
+    "rank": 10,
+    "score": -1
+   },
+   {
+    "type": "fighting",
+    "method": "Matrix",
+    "rank": 13,
+    "score": -2
+   },
+   {
+    "type": "ice",
+    "method": "Matrix",
+    "rank": 14,
+    "score": -3
+   },
+   {
+    "type": "normal",
+    "method": "Matrix",
+    "rank": 14,
+    "score": -3
+   },
+   {
+    "type": "psychic",
+    "method": "Matrix",
+    "rank": 14,
+    "score": -3
+   },
+   {
+    "type": "bug",
+    "method": "Matrix",
+    "rank": 17,
+    "score": -4
+   },
+   {
+    "type": "grass",
+    "method": "Matrix",
+    "rank": 18,
+    "score": -5
+   },
+   {
+    "type": "steel",
+    "method": "Monte Carlo",
+    "rank": 1,
+    "score": 8
+   },
+   {
+    "type": "fairy",
+    "method": "Monte Carlo",
+    "rank": 6,
+    "score": 3
+   },
+   {
+    "type": "fire",
+    "method": "Monte Carlo",
+    "rank": 5,
+    "score": 3
+   },
+   {
+    "type": "ghost",
+    "method": "Monte Carlo",
+    "rank": 2,
+    "score": 3
+   },
+   {
+    "type": "flying",
+    "method": "Monte Carlo",
+    "rank": 10,
+    "score": 2
+   },
+   {
+    "type": "ground",
+    "method": "Monte Carlo",
+    "rank": 8,
+    "score": 2
+   },
+   {
+    "type": "water",
+    "method": "Monte Carlo",
+    "rank": 3,
+    "score": 2
+   },
+   {
+    "type": "dark",
+    "method": "Monte Carlo",
+    "rank": 14,
+    "score": 0
+   },
+   {
+    "type": "rock",
+    "method": "Monte Carlo",
+    "rank": 4,
+    "score": 0
+   },
+   {
+    "type": "dragon",
+    "method": "Monte Carlo",
+    "rank": 6,
+    "score": -1
+   },
+   {
+    "type": "electric",
+    "method": "Monte Carlo",
+    "rank": 11,
+    "score": -1
+   },
+   {
+    "type": "poison",
+    "method": "Monte Carlo",
+    "rank": 12,
+    "score": -1
+   },
+   {
+    "type": "fighting",
+    "method": "Monte Carlo",
+    "rank": 8,
+    "score": -2
+   },
+   {
+    "type": "ice",
+    "method": "Monte Carlo",
+    "rank": 12,
+    "score": -3
+   },
+   {
+    "type": "normal",
+    "method": "Monte Carlo",
+    "rank": 18,
+    "score": -3
+   },
+   {
+    "type": "psychic",
+    "method": "Monte Carlo",
+    "rank": 15,
+    "score": -3
+   },
+   {
+    "type": "bug",
+    "method": "Monte Carlo",
+    "rank": 16,
+    "score": -4
+   },
+   {
+    "type": "grass",
+    "method": "Monte Carlo",
+    "rank": 16,
+    "score": -5
+   }
+  ]
+ },
+ "encoding": {
+  "x": {
+   "field": "method",
+   "type": "nominal",
+   "title": null,
+   "sort": [
+    "Matrix",
+    "Monte Carlo"
+   ],
+   "scale": {
+    "padding": 1.6
+   },
+   "axis": {
+    "labelAngle": 0,
+    "labelFontSize": 12,
+    "orient": "top"
+   }
+  },
+  "y": {
+   "field": "rank",
+   "type": "quantitative",
+   "title": "Rank (1 = best)",
+   "scale": {
+    "domain": [
+     18.5,
+     0.5
+    ],
+    "nice": false
+   },
+   "axis": {
+    "values": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18
+    ],
+    "grid": false
+   }
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "line",
+    "strokeWidth": 2
+   },
+   "encoding": {
+    "detail": {
+     "field": "type"
+    },
+    "color": {
+     "field": "type",
+     "type": "nominal",
+     "legend": null,
+     "scale": {
+      "domain": [
+       "normal",
+       "fire",
+       "water",
+       "electric",
+       "grass",
+       "ice",
+       "fighting",
+       "poison",
+       "ground",
+       "flying",
+       "psychic",
+       "bug",
+       "rock",
+       "ghost",
+       "dragon",
+       "dark",
+       "steel",
+       "fairy"
+      ],
+      "range": [
+       "#A8A77A",
+       "#EE8130",
+       "#6390F0",
+       "#F7D02C",
+       "#7AC74C",
+       "#96D9D6",
+       "#C22E28",
+       "#A33EA1",
+       "#E2BF65",
+       "#A98FF3",
+       "#F95587",
+       "#A6B91A",
+       "#B6A136",
+       "#735797",
+       "#6F35FC",
+       "#705746",
+       "#B7B7CE",
+       "#D685AD"
+      ]
+     }
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "circle",
+    "size": 90,
+    "opacity": 1,
+    "stroke": "#ffffff",
+    "strokeWidth": 2
+   },
+   "encoding": {
+    "color": {
+     "field": "type",
+     "type": "nominal",
+     "legend": null,
+     "scale": {
+      "domain": [
+       "normal",
+       "fire",
+       "water",
+       "electric",
+       "grass",
+       "ice",
+       "fighting",
+       "poison",
+       "ground",
+       "flying",
+       "psychic",
+       "bug",
+       "rock",
+       "ghost",
+       "dragon",
+       "dark",
+       "steel",
+       "fairy"
+      ],
+      "range": [
+       "#A8A77A",
+       "#EE8130",
+       "#6390F0",
+       "#F7D02C",
+       "#7AC74C",
+       "#96D9D6",
+       "#C22E28",
+       "#A33EA1",
+       "#E2BF65",
+       "#A98FF3",
+       "#F95587",
+       "#A6B91A",
+       "#B6A136",
+       "#735797",
+       "#6F35FC",
+       "#705746",
+       "#B7B7CE",
+       "#D685AD"
+      ]
+     }
+    },
+    "tooltip": [
+     {
+      "field": "type"
+     },
+     {
+      "field": "method"
+     },
+     {
+      "field": "rank"
+     },
+     {
+      "field": "score",
+      "title": "matrix score"
+     }
+    ]
+   }
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum.method == 'Matrix'"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "right",
+    "dx": -10,
+    "fontSize": 11,
+    "color": "#191919"
+   },
+   "encoding": {
+    "text": {
+     "field": "type"
+    }
+   }
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum.method == 'Monte Carlo'"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "dx": 10,
+    "fontSize": 11,
+    "color": "#191919"
+   },
+   "encoding": {
+    "text": {
+     "field": "type"
+    }
+   }
+  }
+ ],
+ "config": {
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "titleColor": "#666666",
+   "domainColor": "#c2c2c2"
+  }
+ }
+}
