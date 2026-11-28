@@ -248,13 +248,13 @@
    }
   ]
  },
- "width": 480,
+ "width": 380,
  "height": {
-  "step": 22
+  "step": 15
  },
  "mark": {
   "type": "bar",
-  "cornerRadiusEnd": 4
+  "cornerRadiusEnd": 3
  },
  "encoding": {
   "y": {
@@ -277,6 +277,9 @@
     "format": ".0%",
     "gridColor": "#e7e7e7"
    }
+  },
+  "x2": {
+   "datum": 0.8
   },
   "color": {
    "field": "type1",

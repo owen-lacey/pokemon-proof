@@ -78,6 +78,8 @@ def main():
             "x": {"field": "win_rate", "type": "quantitative", "title": "Win rate",
                   "scale": {"domain": [0.8, 1]},
                   "axis": {"format": ".0%", "gridColor": "#e7e7e7"}},
+            # the axis starts at 80%; bars left at their default 0 base spill off the plot
+            "x2": {"datum": 0.8},
             "color": {"field": "type1", "legend": None,
                       "scale": {"domain": list(COLOURS), "range": list(COLOURS.values())}},
             "tooltip": [{"field": "rank"}, {"field": "pokemon"}, {"field": "types"},

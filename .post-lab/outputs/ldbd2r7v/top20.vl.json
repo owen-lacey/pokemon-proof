@@ -258,6 +258,9 @@
     "gridColor": "#e7e7e7"
    }
   },
+  "x2": {
+   "datum": 0.8
+  },
   "color": {
    "field": "type1",
    "legend": null,
