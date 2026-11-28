@@ -1,0 +1,365 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "title": {
+  "text": "Best Pok\u00e9mon at level 50: top 20 by battle win rate",
+  "subtitle": "Best ability per Pok\u00e9mon, stats only: one 80-power move per type, no real movesets. Bar colour: first type."
+ },
+ "data": {
+  "values": [
+   {
+    "rank": 1,
+    "pokemon": "garchomp",
+    "best_ability": "sand-veil",
+    "types": "dragon/ground",
+    "type1": "dragon",
+    "win_rate": 0.9438,
+    "opponents_beaten": 2131,
+    "level50_stat_total": 775,
+    "best4_rank": "5",
+    "best4_ability": "rough-skin"
+   },
+   {
+    "rank": 2,
+    "pokemon": "archaludon",
+    "best_ability": "stamina",
+    "types": "steel/dragon",
+    "type1": "steel",
+    "win_rate": 0.9333,
+    "opponents_beaten": 2115,
+    "level50_stat_total": 775,
+    "best4_rank": "3",
+    "best4_ability": "stamina"
+   },
+   {
+    "rank": 3,
+    "pokemon": "gyarados",
+    "best_ability": "intimidate",
+    "types": "water/flying",
+    "type1": "water",
+    "win_rate": 0.9302,
+    "opponents_beaten": 2110,
+    "level50_stat_total": 715,
+    "best4_rank": "9",
+    "best4_ability": "intimidate"
+   },
+   {
+    "rank": 4,
+    "pokemon": "dragonite",
+    "best_ability": "multiscale",
+    "types": "dragon/flying",
+    "type1": "dragon",
+    "win_rate": 0.9176,
+    "opponents_beaten": 2067,
+    "level50_stat_total": 775,
+    "best4_rank": "1",
+    "best4_ability": "multiscale"
+   },
+   {
+    "rank": 5,
+    "pokemon": "gholdengo",
+    "best_ability": "good-as-gold",
+    "types": "steel/ghost",
+    "type1": "steel",
+    "win_rate": 0.9111,
+    "opponents_beaten": 2054,
+    "level50_stat_total": 725,
+    "best4_rank": "19",
+    "best4_ability": "good-as-gold"
+   },
+   {
+    "rank": 6,
+    "pokemon": "dragapult",
+    "best_ability": "infiltrator",
+    "types": "dragon/ghost",
+    "type1": "dragon",
+    "win_rate": 0.9106,
+    "opponents_beaten": 2071,
+    "level50_stat_total": 775,
+    "best4_rank": "16",
+    "best4_ability": "clear-body"
+   },
+   {
+    "rank": 7,
+    "pokemon": "salamence",
+    "best_ability": "intimidate",
+    "types": "dragon/flying",
+    "type1": "dragon",
+    "win_rate": 0.9068,
+    "opponents_beaten": 2051,
+    "level50_stat_total": 775,
+    "best4_rank": "12",
+    "best4_ability": "intimidate"
+   },
+   {
+    "rank": 8,
+    "pokemon": "basculegion-male",
+    "best_ability": "adaptability",
+    "types": "water/ghost",
+    "type1": "water",
+    "win_rate": 0.9048,
+    "opponents_beaten": 2050,
+    "level50_stat_total": 705,
+    "best4_rank": "8",
+    "best4_ability": "adaptability"
+   },
+   {
+    "rank": 9,
+    "pokemon": "annihilape",
+    "best_ability": "defiant",
+    "types": "fighting/ghost",
+    "type1": "fighting",
+    "win_rate": 0.9001,
+    "opponents_beaten": 2030,
+    "level50_stat_total": 710,
+    "best4_rank": "2",
+    "best4_ability": "defiant"
+   },
+   {
+    "rank": 10,
+    "pokemon": "baxcalibur",
+    "best_ability": "ice-body",
+    "types": "dragon/ice",
+    "type1": "dragon",
+    "win_rate": 0.8981,
+    "opponents_beaten": 2021,
+    "level50_stat_total": 775,
+    "best4_rank": "6",
+    "best4_ability": "thermal-exchange"
+   },
+   {
+    "rank": 11,
+    "pokemon": "overqwil",
+    "best_ability": "intimidate",
+    "types": "dark/poison",
+    "type1": "dark",
+    "win_rate": 0.8854,
+    "opponents_beaten": 2011,
+    "level50_stat_total": 685,
+    "best4_rank": "23",
+    "best4_ability": "intimidate"
+   },
+   {
+    "rank": 12,
+    "pokemon": "empoleon",
+    "best_ability": "torrent",
+    "types": "water/steel",
+    "type1": "water",
+    "win_rate": 0.8822,
+    "opponents_beaten": 2001,
+    "level50_stat_total": 705,
+    "best4_rank": "166",
+    "best4_ability": "torrent"
+   },
+   {
+    "rank": 13,
+    "pokemon": "mimikyu-disguised",
+    "best_ability": "disguise",
+    "types": "ghost/fairy",
+    "type1": "ghost",
+    "win_rate": 0.8737,
+    "opponents_beaten": 1976,
+    "level50_stat_total": 651,
+    "best4_rank": "105",
+    "best4_ability": "disguise"
+   },
+   {
+    "rank": 14,
+    "pokemon": "magnezone",
+    "best_ability": "analytic",
+    "types": "electric/steel",
+    "type1": "electric",
+    "win_rate": 0.8723,
+    "opponents_beaten": 1969,
+    "level50_stat_total": 710,
+    "best4_rank": "29",
+    "best4_ability": "analytic"
+   },
+   {
+    "rank": 15,
+    "pokemon": "kingdra",
+    "best_ability": "sniper",
+    "types": "water/dragon",
+    "type1": "water",
+    "win_rate": 0.8711,
+    "opponents_beaten": 1962,
+    "level50_stat_total": 715,
+    "best4_rank": "80",
+    "best4_ability": "sniper"
+   },
+   {
+    "rank": 16,
+    "pokemon": "metagross",
+    "best_ability": "clear-body",
+    "types": "steel/psychic",
+    "type1": "steel",
+    "win_rate": 0.8681,
+    "opponents_beaten": 1960,
+    "level50_stat_total": 775,
+    "best4_rank": "21",
+    "best4_ability": "clear-body"
+   },
+   {
+    "rank": 17,
+    "pokemon": "hydreigon",
+    "best_ability": "levitate",
+    "types": "dark/dragon",
+    "type1": "dark",
+    "win_rate": 0.8679,
+    "opponents_beaten": 1967,
+    "level50_stat_total": 775,
+    "best4_rank": "40",
+    "best4_ability": "levitate"
+   },
+   {
+    "rank": 18,
+    "pokemon": "porygon-z",
+    "best_ability": "download",
+    "types": "normal",
+    "type1": "normal",
+    "win_rate": 0.8661,
+    "opponents_beaten": 1970,
+    "level50_stat_total": 710,
+    "best4_rank": "11",
+    "best4_ability": "download"
+   },
+   {
+    "rank": 19,
+    "pokemon": "kingambit",
+    "best_ability": "defiant",
+    "types": "dark/steel",
+    "type1": "dark",
+    "win_rate": 0.8642,
+    "opponents_beaten": 1959,
+    "level50_stat_total": 725,
+    "best4_rank": "56",
+    "best4_ability": "defiant"
+   },
+   {
+    "rank": 20,
+    "pokemon": "excadrill",
+    "best_ability": "mold-breaker",
+    "types": "ground/steel",
+    "type1": "ground",
+    "win_rate": 0.863,
+    "opponents_beaten": 1946,
+    "level50_stat_total": 683,
+    "best4_rank": "77",
+    "best4_ability": "mold-breaker"
+   }
+  ]
+ },
+ "width": 480,
+ "height": {
+  "step": 22
+ },
+ "mark": {
+  "type": "bar",
+  "cornerRadiusEnd": 4
+ },
+ "encoding": {
+  "y": {
+   "field": "pokemon",
+   "type": "nominal",
+   "sort": null,
+   "title": null
+  },
+  "x": {
+   "field": "win_rate",
+   "type": "quantitative",
+   "title": "Win rate",
+   "scale": {
+    "domain": [
+     0.8,
+     1
+    ]
+   },
+   "axis": {
+    "format": ".0%",
+    "gridColor": "#e7e7e7"
+   }
+  },
+  "color": {
+   "field": "type1",
+   "legend": null,
+   "scale": {
+    "domain": [
+     "normal",
+     "fire",
+     "water",
+     "electric",
+     "grass",
+     "ice",
+     "fighting",
+     "poison",
+     "ground",
+     "flying",
+     "psychic",
+     "bug",
+     "rock",
+     "ghost",
+     "dragon",
+     "dark",
+     "steel",
+     "fairy"
+    ],
+    "range": [
+     "#A8A77A",
+     "#EE8130",
+     "#6390F0",
+     "#F7D02C",
+     "#7AC74C",
+     "#96D9D6",
+     "#C22E28",
+     "#A33EA1",
+     "#E2BF65",
+     "#A98FF3",
+     "#F95587",
+     "#A6B91A",
+     "#B6A136",
+     "#735797",
+     "#6F35FC",
+     "#705746",
+     "#B7B7CE",
+     "#D685AD"
+    ]
+   }
+  },
+  "tooltip": [
+   {
+    "field": "rank"
+   },
+   {
+    "field": "pokemon"
+   },
+   {
+    "field": "types"
+   },
+   {
+    "field": "best_ability"
+   },
+   {
+    "field": "win_rate",
+    "format": ".1%"
+   },
+   {
+    "field": "opponents_beaten"
+   },
+   {
+    "field": "best4_rank"
+   },
+   {
+    "field": "best4_ability"
+   }
+  ]
+ },
+ "config": {
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "titleColor": "#666666",
+   "domainColor": "#c2c2c2"
+  }
+ }
+}

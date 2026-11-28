@@ -1,9 +1,11 @@
-"""Top of the level-50 battle leaderboard (best ability per Pokémon).
+"""Top of a level-50 battle leaderboard (best ability per Pokémon).
 
-Reads data/results/leaderboard_best4.csv, written by notebooks/battles.ipynb.
+    .venv/bin/python analysis/leaderboard.py             # best-4 movesets
+    .venv/bin/python analysis/leaderboard.py stats-only  # one 80-power move per type
+
+best4 reads data/results/leaderboard_best4.csv (notebooks/battles.ipynb);
+stats-only reads the stats-only cell's ranking.csv (src/stats_only.py).
 Writes top25.csv and top20.vl.json to $POST_LAB_OUT.
-
-    .venv/bin/python analysis/leaderboard.py
 """
 import csv
 import json
@@ -12,8 +14,12 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LEADERBOARD = ROOT / "data" / "results" / "leaderboard_best4.csv"
 OUT = Path(os.environ["POST_LAB_OUT"])
+SOURCES = {
+    "best4": (ROOT / "data" / "results" / "leaderboard_best4.csv", "best-4 movesets"),
+    "stats-only": (ROOT / ".post-lab" / "outputs" / "st8k3v6p" / "ranking.csv",
+                   "stats only: one 80-power move per type, no real movesets"),
+}
 
 COLOURS = {
     "normal": "#A8A77A", "fire": "#EE8130", "water": "#6390F0", "electric": "#F7D02C",
@@ -24,40 +30,46 @@ COLOURS = {
 }
 
 
+def top_row(r):
+    row = {"rank": int(r["rank"]), "pokemon": r["name"], "best_ability": r["best_ability"],
+           "types": r["type1"] + (f"/{r['type2']}" if r["type2"] else ""),
+           "type1": r["type1"], "win_rate": float(r["win_rate"]),
+           "opponents_beaten": int(r["opponents_beaten"]),
+           "level50_stat_total": sum(int(r[s]) for s in ("hp", "atk", "def", "spa", "spd", "spe"))}
+    # best4 lists every ability's win rate; stats-only carries the best4 result to compare
+    for col in ("all_abilities", "best4_rank", "best4_ability"):
+        if col in r:
+            row[col] = r[col]
+    return row
+
+
 def main():
-    with open(LEADERBOARD, newline="") as f:
+    source = sys.argv[1] if len(sys.argv) > 1 else "best4"
+    path, movesets = SOURCES[source]
+    with open(path, newline="") as f:
         board = list(csv.DictReader(f))
     if not board or "best_ability" not in board[0]:
-        sys.exit(f"{LEADERBOARD.relative_to(ROOT)} is from before abilities were modelled; "
-                 "run notebooks/battles.ipynb first")
+        sys.exit(f"{path.relative_to(ROOT)} is from before abilities were modelled; rerun its source")
 
-    battles = int(board[0]["wins"]) + int(board[0]["losses"]) + int(board[0]["draws"])
-    opponents = int(board[0]["opponents"])
-    top = []
-    for r in board[:25]:
-        stat_total = sum(int(r[s]) for s in ("hp", "atk", "def", "spa", "spd", "spe"))
-        top.append({"rank": int(r["rank"]), "pokemon": r["name"], "best_ability": r["best_ability"],
-                    "types": r["type1"] + (f"/{r['type2']}" if r["type2"] else ""),
-                    "type1": r["type1"], "win_rate": float(r["win_rate"]),
-                    "opponents_beaten": int(r["opponents_beaten"]),
-                    "level50_stat_total": stat_total, "all_abilities": r["all_abilities"]})
-
+    top = [top_row(r) for r in board[:25]]
     with open(OUT / "top25.csv", "w", newline="") as f:
-        cols = [c for c in top[0] if c != "type1"]
-        w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
+        w = csv.DictWriter(f, fieldnames=[c for c in top[0] if c != "type1"], extrasaction="ignore")
         w.writeheader()
         w.writerows(top)
 
-    print(f"{len(board)} Pokémon, each with every ability it can have; "
-          f"{battles:,} battles per entrant against {opponents:,} opponents")
+    print(f"{len(board)} Pokémon, each with every ability it can have ({movesets})")
+    if "opponents" in board[0]:  # only the best4 leaderboard keeps battle counts
+        battles = sum(int(board[0][c]) for c in ("wins", "losses", "draws"))
+        print(f"{battles:,} battles per entrant against {int(board[0]['opponents']):,} opponents")
     for r in top[:5]:
         print(f"  {r['rank']}. {r['pokemon']} ({r['best_ability']}): {r['win_rate']:.1%}, "
-              f"beat {r['opponents_beaten']:,} of {opponents:,} opponents")
+              f"beat {r['opponents_beaten']:,} opponents")
 
+    extra = [{"field": c} for c in ("best4_rank", "best4_ability", "all_abilities") if c in top[0]]
     spec = {
         "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
         "title": {"text": "Best Pokémon at level 50: top 20 by battle win rate",
-                  "subtitle": "Best ability per Pokémon, best-4 movesets. Bar colour: first type."},
+                  "subtitle": f"Best ability per Pokémon, {movesets}. Bar colour: first type."},
         "data": {"values": top[:20]},
         "width": 480, "height": {"step": 22},
         "mark": {"type": "bar", "cornerRadiusEnd": 4},
@@ -71,7 +83,7 @@ def main():
             "tooltip": [{"field": "rank"}, {"field": "pokemon"}, {"field": "types"},
                         {"field": "best_ability"},
                         {"field": "win_rate", "format": ".1%"},
-                        {"field": "opponents_beaten"}, {"field": "all_abilities"}],
+                        {"field": "opponents_beaten"}] + extra,
         },
         "config": {"view": {"stroke": None}, "axis": {"labelColor": "#666666",
                                                      "titleColor": "#666666",

@@ -1,0 +1,6 @@
+900 Pokémon, each with every ability it can have (stats only: one 80-power move per type, no real movesets)
+  1. garchomp (sand-veil): 94.4%, beat 2,131 opponents
+  2. archaludon (stamina): 93.3%, beat 2,115 opponents
+  3. gyarados (intimidate): 93.0%, beat 2,110 opponents
+  4. dragonite (multiscale): 91.8%, beat 2,067 opponents
+  5. gholdengo (good-as-gold): 91.1%, beat 2,054 opponents
