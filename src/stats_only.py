@@ -11,6 +11,7 @@ Writes to $POST_LAB_OUT:
   * ranking.csv      every Pokémon vs every other (by best ability), with its
                      best4 rank and best ability alongside
   * best-by-gen.csv  top 10 per generation (src/best_by_gen.py rules)
+  * compare.csv      each generation's winner, full movesets vs stats only
 
     .venv/bin/python src/stats_only.py
 """
@@ -19,11 +20,14 @@ from pathlib import Path
 
 import duckdb
 import numpy as np
+import pandas as pd
 
 import best_by_gen as bbg
 import simulate as sim
 
 POWER = 80
+# the best-by-gen cell's output; rerun that cell first when the battle rules change
+BEST4_BY_GEN = sim.ROOT / ".post-lab" / "outputs" / "gn7b4s2x" / "best-by-gen.csv"
 
 
 def type_moves(E, none):
@@ -65,6 +69,18 @@ def main() -> None:
 
     by_gen = bbg.rank_by_gen(con, entrants, E, consts).merge(best4, on="name", validate="1:1")
     by_gen[bbg.COLS + ["best4_rank"]].to_csv(out / "best-by-gen.csv", index=False)
+    compare(by_gen).to_csv(out / "compare.csv", index=False)
+
+
+def compare(by_gen):
+    """Each generation's winner with full movesets (the best-by-gen cell) and stats only."""
+    full = pd.read_csv(BEST4_BY_GEN)
+    winner = lambda df: df[df["rank"] == 1].groupby("gen").agg(
+        name=("name", " / ".join), ability=("best_ability", " / ".join),
+        win_rate=("win_rate", "first"))
+    both = winner(full).join(winner(by_gen), lsuffix="_full_movesets", rsuffix="_stats_only")
+    both["same"] = np.where(both["name_full_movesets"] == both["name_stats_only"], "yes", "no")
+    return both.reset_index()
 
 
 if __name__ == "__main__":
