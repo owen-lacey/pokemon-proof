@@ -1,0 +1,6 @@
+Stable after 36,000 round robins (every standard error < 0.01 wins) in 0.1s.
+steel: 11 wins (top in 51.1% of runs)
+ghost: 10 wins (top in 30.2% of runs)
+water: 9.5 wins (top in 16.8% of runs)
+rock: 8.99 wins (top in 6.3% of runs)
+fire: 9.01 wins (top in 8.5% of runs)
