@@ -1,0 +1,292 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Mean wins in a single-type round robin (36,000 runs, 17 matches each)",
+  "width": 520,
+  "height": {
+    "step": 20
+  },
+  "data": {
+    "values": [
+      {
+        "rank": "1",
+        "type": "steel",
+        "decisiveWins": 10,
+        "coinFlips": 2,
+        "decisiveLosses": 5,
+        "meanWins": 11,
+        "winPct": 64.7,
+        "topPct": 51.1
+      },
+      {
+        "rank": "2",
+        "type": "ghost",
+        "decisiveWins": 4,
+        "coinFlips": 12,
+        "decisiveLosses": 1,
+        "meanWins": 10,
+        "winPct": 58.8,
+        "topPct": 30.2
+      },
+      {
+        "rank": "3",
+        "type": "water",
+        "decisiveWins": 5,
+        "coinFlips": 9,
+        "decisiveLosses": 3,
+        "meanWins": 9.5,
+        "winPct": 55.9,
+        "topPct": 16.8
+      },
+      {
+        "rank": "4",
+        "type": "rock",
+        "decisiveWins": 6,
+        "coinFlips": 6,
+        "decisiveLosses": 5,
+        "meanWins": 8.99,
+        "winPct": 52.9,
+        "topPct": 6.3
+      },
+      {
+        "rank": "5",
+        "type": "fire",
+        "decisiveWins": 5,
+        "coinFlips": 8,
+        "decisiveLosses": 4,
+        "meanWins": 9.01,
+        "winPct": 53,
+        "topPct": 8.5
+      },
+      {
+        "rank": "=6",
+        "type": "dragon",
+        "decisiveWins": 4,
+        "coinFlips": 10,
+        "decisiveLosses": 3,
+        "meanWins": 9,
+        "winPct": 52.9,
+        "topPct": 10.6
+      },
+      {
+        "rank": "=6",
+        "type": "fairy",
+        "decisiveWins": 4,
+        "coinFlips": 10,
+        "decisiveLosses": 3,
+        "meanWins": 9,
+        "winPct": 53,
+        "topPct": 10.9
+      },
+      {
+        "rank": "=8",
+        "type": "fighting",
+        "decisiveWins": 5,
+        "coinFlips": 7,
+        "decisiveLosses": 5,
+        "meanWins": 8.51,
+        "winPct": 50,
+        "topPct": 3.7
+      },
+      {
+        "rank": "=8",
+        "type": "ground",
+        "decisiveWins": 5,
+        "coinFlips": 7,
+        "decisiveLosses": 5,
+        "meanWins": 8.5,
+        "winPct": 50,
+        "topPct": 3.7
+      },
+      {
+        "rank": "10",
+        "type": "flying",
+        "decisiveWins": 4,
+        "coinFlips": 9,
+        "decisiveLosses": 4,
+        "meanWins": 8.5,
+        "winPct": 50,
+        "topPct": 5.4
+      },
+      {
+        "rank": "11",
+        "type": "electric",
+        "decisiveWins": 3,
+        "coinFlips": 11,
+        "decisiveLosses": 3,
+        "meanWins": 8.52,
+        "winPct": 50.1,
+        "topPct": 7.2
+      },
+      {
+        "rank": "=12",
+        "type": "poison",
+        "decisiveWins": 4,
+        "coinFlips": 8,
+        "decisiveLosses": 5,
+        "meanWins": 8,
+        "winPct": 47.1,
+        "topPct": 2.1
+      },
+      {
+        "rank": "=12",
+        "type": "ice",
+        "decisiveWins": 4,
+        "coinFlips": 8,
+        "decisiveLosses": 5,
+        "meanWins": 8,
+        "winPct": 47,
+        "topPct": 2
+      },
+      {
+        "rank": "14",
+        "type": "dark",
+        "decisiveWins": 2,
+        "coinFlips": 12,
+        "decisiveLosses": 3,
+        "meanWins": 7.98,
+        "winPct": 47,
+        "topPct": 5.1
+      },
+      {
+        "rank": "15",
+        "type": "psychic",
+        "decisiveWins": 2,
+        "coinFlips": 11,
+        "decisiveLosses": 4,
+        "meanWins": 7.49,
+        "winPct": 44.1,
+        "topPct": 2
+      },
+      {
+        "rank": "=16",
+        "type": "bug",
+        "decisiveWins": 4,
+        "coinFlips": 6,
+        "decisiveLosses": 7,
+        "meanWins": 7,
+        "winPct": 41.1,
+        "topPct": 0
+      },
+      {
+        "rank": "=16",
+        "type": "grass",
+        "decisiveWins": 4,
+        "coinFlips": 6,
+        "decisiveLosses": 7,
+        "meanWins": 7,
+        "winPct": 41.2,
+        "topPct": 0.1
+      },
+      {
+        "rank": "18",
+        "type": "normal",
+        "decisiveWins": 0,
+        "coinFlips": 14,
+        "decisiveLosses": 3,
+        "meanWins": 7,
+        "winPct": 41.2,
+        "topPct": 2
+      }
+    ]
+  },
+  "transform": [
+    {
+      "calculate": "indexof(datum.type, '/') < 0 ? datum.type : 'dual'",
+      "as": "colour"
+    }
+  ],
+  "mark": "bar",
+  "encoding": {
+    "y": {
+      "field": "type",
+      "type": "nominal",
+      "sort": null,
+      "title": null
+    },
+    "x": {
+      "field": "meanWins",
+      "type": "quantitative",
+      "title": "Mean wins",
+      "scale": {
+        "domain": [
+          0,
+          17
+        ]
+      }
+    },
+    "color": {
+      "field": "colour",
+      "scale": {
+        "domain": [
+          "normal",
+          "fighting",
+          "flying",
+          "poison",
+          "ground",
+          "rock",
+          "bug",
+          "ghost",
+          "steel",
+          "fire",
+          "water",
+          "grass",
+          "electric",
+          "psychic",
+          "ice",
+          "dragon",
+          "dark",
+          "fairy",
+          "dual"
+        ],
+        "range": [
+          "#A8A77A",
+          "#C22E28",
+          "#A98FF3",
+          "#A33EA1",
+          "#E2BF65",
+          "#B6A136",
+          "#A6B91A",
+          "#735797",
+          "#B7B7CE",
+          "#EE8130",
+          "#6390F0",
+          "#7AC74C",
+          "#F7D02C",
+          "#F95587",
+          "#96D9D6",
+          "#6F35FC",
+          "#705746",
+          "#D685AD",
+          "#6b6b6b"
+        ]
+      },
+      "legend": null
+    },
+    "tooltip": [
+      {
+        "field": "rank"
+      },
+      {
+        "field": "type"
+      },
+      {
+        "field": "decisiveWins"
+      },
+      {
+        "field": "coinFlips"
+      },
+      {
+        "field": "decisiveLosses"
+      },
+      {
+        "field": "meanWins"
+      },
+      {
+        "field": "winPct"
+      },
+      {
+        "field": "topPct"
+      }
+    ]
+  }
+}

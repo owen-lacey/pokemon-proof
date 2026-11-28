@@ -1,0 +1,1822 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": "Mean wins in a single + dual-type round robin (287,000 runs, 170 matches each)",
+  "width": 520,
+  "height": {
+    "step": 10
+  },
+  "data": {
+    "values": [
+      {
+        "rank": "1",
+        "type": "flying/steel",
+        "decisiveWins": 96,
+        "coinFlips": 39,
+        "decisiveLosses": 35,
+        "meanWins": 115.51,
+        "winPct": 67.9,
+        "topPct": 27.5
+      },
+      {
+        "rank": "=2",
+        "type": "flying/ground",
+        "decisiveWins": 91,
+        "coinFlips": 49,
+        "decisiveLosses": 30,
+        "meanWins": 115.5,
+        "winPct": 67.9,
+        "topPct": 29.2
+      },
+      {
+        "rank": "=2",
+        "type": "ground/fire",
+        "decisiveWins": 91,
+        "coinFlips": 49,
+        "decisiveLosses": 30,
+        "meanWins": 115.5,
+        "winPct": 67.9,
+        "topPct": 29.2
+      },
+      {
+        "rank": "4",
+        "type": "ground/water",
+        "decisiveWins": 79,
+        "coinFlips": 69,
+        "decisiveLosses": 22,
+        "meanWins": 113.51,
+        "winPct": 66.8,
+        "topPct": 16.8
+      },
+      {
+        "rank": "5",
+        "type": "steel/dragon",
+        "decisiveWins": 84,
+        "coinFlips": 56,
+        "decisiveLosses": 30,
+        "meanWins": 111.99,
+        "winPct": 65.9,
+        "topPct": 7.4
+      },
+      {
+        "rank": "6",
+        "type": "flying/water",
+        "decisiveWins": 71,
+        "coinFlips": 77,
+        "decisiveLosses": 22,
+        "meanWins": 109.5,
+        "winPct": 64.4,
+        "topPct": 3.5
+      },
+      {
+        "rank": "7",
+        "type": "steel/fairy",
+        "decisiveWins": 89,
+        "coinFlips": 40,
+        "decisiveLosses": 41,
+        "meanWins": 109,
+        "winPct": 64.1,
+        "topPct": 0.7
+      },
+      {
+        "rank": "8",
+        "type": "ground/steel",
+        "decisiveWins": 83,
+        "coinFlips": 52,
+        "decisiveLosses": 35,
+        "meanWins": 109,
+        "winPct": 64.1,
+        "topPct": 1.3
+      },
+      {
+        "rank": "9",
+        "type": "bug/steel",
+        "decisiveWins": 79,
+        "coinFlips": 59,
+        "decisiveLosses": 32,
+        "meanWins": 108.49,
+        "winPct": 63.8,
+        "topPct": 1.2
+      },
+      {
+        "rank": "10",
+        "type": "steel/water",
+        "decisiveWins": 80,
+        "coinFlips": 56,
+        "decisiveLosses": 34,
+        "meanWins": 108.01,
+        "winPct": 63.5,
+        "topPct": 0.8
+      },
+      {
+        "rank": "11",
+        "type": "steel/electric",
+        "decisiveWins": 88,
+        "coinFlips": 36,
+        "decisiveLosses": 46,
+        "meanWins": 106,
+        "winPct": 62.4,
+        "topPct": 0
+      },
+      {
+        "rank": "12",
+        "type": "steel/grass",
+        "decisiveWins": 78,
+        "coinFlips": 56,
+        "decisiveLosses": 36,
+        "meanWins": 106,
+        "winPct": 62.4,
+        "topPct": 0.2
+      },
+      {
+        "rank": "13",
+        "type": "ground/fairy",
+        "decisiveWins": 76,
+        "coinFlips": 58,
+        "decisiveLosses": 36,
+        "meanWins": 105.01,
+        "winPct": 61.8,
+        "topPct": 0.1
+      },
+      {
+        "rank": "14",
+        "type": "steel/dark",
+        "decisiveWins": 85,
+        "coinFlips": 39,
+        "decisiveLosses": 46,
+        "meanWins": 104.5,
+        "winPct": 61.5,
+        "topPct": 0
+      },
+      {
+        "rank": "15",
+        "type": "ground/ice",
+        "decisiveWins": 67,
+        "coinFlips": 74,
+        "decisiveLosses": 29,
+        "meanWins": 103.99,
+        "winPct": 61.2,
+        "topPct": 0.1
+      },
+      {
+        "rank": "16",
+        "type": "ghost/steel",
+        "decisiveWins": 80,
+        "coinFlips": 46,
+        "decisiveLosses": 44,
+        "meanWins": 103,
+        "winPct": 60.6,
+        "topPct": 0
+      },
+      {
+        "rank": "17",
+        "type": "water/fairy",
+        "decisiveWins": 76,
+        "coinFlips": 54,
+        "decisiveLosses": 40,
+        "meanWins": 103.01,
+        "winPct": 60.6,
+        "topPct": 0
+      },
+      {
+        "rank": "18",
+        "type": "ghost/fairy",
+        "decisiveWins": 55,
+        "coinFlips": 96,
+        "decisiveLosses": 19,
+        "meanWins": 103,
+        "winPct": 60.6,
+        "topPct": 0.2
+      },
+      {
+        "rank": "19",
+        "type": "poison/water",
+        "decisiveWins": 67,
+        "coinFlips": 70,
+        "decisiveLosses": 33,
+        "meanWins": 102.01,
+        "winPct": 60,
+        "topPct": 0
+      },
+      {
+        "rank": "20",
+        "type": "poison/dark",
+        "decisiveWins": 56,
+        "coinFlips": 92,
+        "decisiveLosses": 22,
+        "meanWins": 102.01,
+        "winPct": 60,
+        "topPct": 0.1
+      },
+      {
+        "rank": "21",
+        "type": "fighting/dark",
+        "decisiveWins": 74,
+        "coinFlips": 52,
+        "decisiveLosses": 44,
+        "meanWins": 100.01,
+        "winPct": 58.8,
+        "topPct": 0
+      },
+      {
+        "rank": "22",
+        "type": "electric/fairy",
+        "decisiveWins": 64,
+        "coinFlips": 72,
+        "decisiveLosses": 34,
+        "meanWins": 100,
+        "winPct": 58.8,
+        "topPct": 0
+      },
+      {
+        "rank": "23",
+        "type": "ghost/water",
+        "decisiveWins": 72,
+        "coinFlips": 55,
+        "decisiveLosses": 43,
+        "meanWins": 99.5,
+        "winPct": 58.5,
+        "topPct": 0
+      },
+      {
+        "rank": "24",
+        "type": "ground/bug",
+        "decisiveWins": 69,
+        "coinFlips": 61,
+        "decisiveLosses": 40,
+        "meanWins": 99.5,
+        "winPct": 58.5,
+        "topPct": 0
+      },
+      {
+        "rank": "25",
+        "type": "fighting/steel",
+        "decisiveWins": 73,
+        "coinFlips": 52,
+        "decisiveLosses": 45,
+        "meanWins": 99.01,
+        "winPct": 58.2,
+        "topPct": 0
+      },
+      {
+        "rank": "26",
+        "type": "steel/fire",
+        "decisiveWins": 81,
+        "coinFlips": 34,
+        "decisiveLosses": 55,
+        "meanWins": 97.99,
+        "winPct": 57.6,
+        "topPct": 0
+      },
+      {
+        "rank": "27",
+        "type": "poison/electric",
+        "decisiveWins": 63,
+        "coinFlips": 70,
+        "decisiveLosses": 37,
+        "meanWins": 97.99,
+        "winPct": 57.6,
+        "topPct": 0
+      },
+      {
+        "rank": "28",
+        "type": "fighting/ghost",
+        "decisiveWins": 61,
+        "coinFlips": 74,
+        "decisiveLosses": 35,
+        "meanWins": 98,
+        "winPct": 57.6,
+        "topPct": 0
+      },
+      {
+        "rank": "29",
+        "type": "rock/fairy",
+        "decisiveWins": 74,
+        "coinFlips": 47,
+        "decisiveLosses": 49,
+        "meanWins": 97.5,
+        "winPct": 57.4,
+        "topPct": 0
+      },
+      {
+        "rank": "30",
+        "type": "water/electric",
+        "decisiveWins": 57,
+        "coinFlips": 81,
+        "decisiveLosses": 32,
+        "meanWins": 97.49,
+        "winPct": 57.3,
+        "topPct": 0
+      },
+      {
+        "rank": "31",
+        "type": "water/dragon",
+        "decisiveWins": 42,
+        "coinFlips": 111,
+        "decisiveLosses": 17,
+        "meanWins": 97.49,
+        "winPct": 57.3,
+        "topPct": 0
+      },
+      {
+        "rank": "32",
+        "type": "flying/fire",
+        "decisiveWins": 68,
+        "coinFlips": 58,
+        "decisiveLosses": 44,
+        "meanWins": 97,
+        "winPct": 57.1,
+        "topPct": 0
+      },
+      {
+        "rank": "33",
+        "type": "poison/steel",
+        "decisiveWins": 67,
+        "coinFlips": 60,
+        "decisiveLosses": 43,
+        "meanWins": 97,
+        "winPct": 57.1,
+        "topPct": 0
+      },
+      {
+        "rank": "34",
+        "type": "flying/electric",
+        "decisiveWins": 64,
+        "coinFlips": 66,
+        "decisiveLosses": 40,
+        "meanWins": 97,
+        "winPct": 57.1,
+        "topPct": 0
+      },
+      {
+        "rank": "35",
+        "type": "rock/grass",
+        "decisiveWins": 57,
+        "coinFlips": 80,
+        "decisiveLosses": 33,
+        "meanWins": 96.99,
+        "winPct": 57.1,
+        "topPct": 0
+      },
+      {
+        "rank": "36",
+        "type": "poison/ground",
+        "decisiveWins": 68,
+        "coinFlips": 57,
+        "decisiveLosses": 45,
+        "meanWins": 96.49,
+        "winPct": 56.8,
+        "topPct": 0
+      },
+      {
+        "rank": "37",
+        "type": "ground/electric",
+        "decisiveWins": 64,
+        "coinFlips": 65,
+        "decisiveLosses": 41,
+        "meanWins": 96.5,
+        "winPct": 56.8,
+        "topPct": 0
+      },
+      {
+        "rank": "38",
+        "type": "fire/water",
+        "decisiveWins": 58,
+        "coinFlips": 77,
+        "decisiveLosses": 35,
+        "meanWins": 96.5,
+        "winPct": 56.8,
+        "topPct": 0
+      },
+      {
+        "rank": "39",
+        "type": "ghost/electric",
+        "decisiveWins": 57,
+        "coinFlips": 79,
+        "decisiveLosses": 34,
+        "meanWins": 96.49,
+        "winPct": 56.8,
+        "topPct": 0
+      },
+      {
+        "rank": "40",
+        "type": "fire/fairy",
+        "decisiveWins": 76,
+        "coinFlips": 40,
+        "decisiveLosses": 54,
+        "meanWins": 96,
+        "winPct": 56.5,
+        "topPct": 0
+      },
+      {
+        "rank": "41",
+        "type": "rock/steel",
+        "decisiveWins": 77,
+        "coinFlips": 37,
+        "decisiveLosses": 56,
+        "meanWins": 95.5,
+        "winPct": 56.2,
+        "topPct": 0
+      },
+      {
+        "rank": "42",
+        "type": "normal/ghost",
+        "decisiveWins": 41,
+        "coinFlips": 109,
+        "decisiveLosses": 20,
+        "meanWins": 95.5,
+        "winPct": 56.2,
+        "topPct": 0
+      },
+      {
+        "rank": "43",
+        "type": "fire/electric",
+        "decisiveWins": 66,
+        "coinFlips": 58,
+        "decisiveLosses": 46,
+        "meanWins": 95.01,
+        "winPct": 55.9,
+        "topPct": 0
+      },
+      {
+        "rank": "44",
+        "type": "bug/water",
+        "decisiveWins": 56,
+        "coinFlips": 78,
+        "decisiveLosses": 36,
+        "meanWins": 94.98,
+        "winPct": 55.9,
+        "topPct": 0
+      },
+      {
+        "rank": "45",
+        "type": "steel/ice",
+        "decisiveWins": 73,
+        "coinFlips": 43,
+        "decisiveLosses": 54,
+        "meanWins": 94.5,
+        "winPct": 55.6,
+        "topPct": 0
+      },
+      {
+        "rank": "46",
+        "type": "normal/steel",
+        "decisiveWins": 72,
+        "coinFlips": 45,
+        "decisiveLosses": 53,
+        "meanWins": 94.51,
+        "winPct": 55.6,
+        "topPct": 0
+      },
+      {
+        "rank": "47",
+        "type": "rock/bug",
+        "decisiveWins": 67,
+        "coinFlips": 55,
+        "decisiveLosses": 48,
+        "meanWins": 94.5,
+        "winPct": 55.6,
+        "topPct": 0
+      },
+      {
+        "rank": "48",
+        "type": "fire/dragon",
+        "decisiveWins": 52,
+        "coinFlips": 85,
+        "decisiveLosses": 33,
+        "meanWins": 94.5,
+        "winPct": 55.6,
+        "topPct": 0
+      },
+      {
+        "rank": "49",
+        "type": "ground/dragon",
+        "decisiveWins": 50,
+        "coinFlips": 89,
+        "decisiveLosses": 31,
+        "meanWins": 94.49,
+        "winPct": 55.6,
+        "topPct": 0
+      },
+      {
+        "rank": "50",
+        "type": "fighting/electric",
+        "decisiveWins": 68,
+        "coinFlips": 52,
+        "decisiveLosses": 50,
+        "meanWins": 94,
+        "winPct": 55.3,
+        "topPct": 0
+      },
+      {
+        "rank": "51",
+        "type": "dark/fairy",
+        "decisiveWins": 62,
+        "coinFlips": 64,
+        "decisiveLosses": 44,
+        "meanWins": 93.99,
+        "winPct": 55.3,
+        "topPct": 0
+      },
+      {
+        "rank": "52",
+        "type": "fighting/psychic",
+        "decisiveWins": 70,
+        "coinFlips": 47,
+        "decisiveLosses": 53,
+        "meanWins": 93.5,
+        "winPct": 55,
+        "topPct": 0
+      },
+      {
+        "rank": "53",
+        "type": "fire/grass",
+        "decisiveWins": 65,
+        "coinFlips": 56,
+        "decisiveLosses": 49,
+        "meanWins": 93.01,
+        "winPct": 54.7,
+        "topPct": 0
+      },
+      {
+        "rank": "54",
+        "type": "rock/fire",
+        "decisiveWins": 72,
+        "coinFlips": 40,
+        "decisiveLosses": 58,
+        "meanWins": 92,
+        "winPct": 54.1,
+        "topPct": 0
+      },
+      {
+        "rank": "55",
+        "type": "ground/ghost",
+        "decisiveWins": 61,
+        "coinFlips": 62,
+        "decisiveLosses": 47,
+        "meanWins": 92,
+        "winPct": 54.1,
+        "topPct": 0
+      },
+      {
+        "rank": "56",
+        "type": "rock/water",
+        "decisiveWins": 60,
+        "coinFlips": 64,
+        "decisiveLosses": 46,
+        "meanWins": 92,
+        "winPct": 54.1,
+        "topPct": 0
+      },
+      {
+        "rank": "57",
+        "type": "fighting/fire",
+        "decisiveWins": 66,
+        "coinFlips": 51,
+        "decisiveLosses": 53,
+        "meanWins": 91.5,
+        "winPct": 53.8,
+        "topPct": 0
+      },
+      {
+        "rank": "58",
+        "type": "fire/ice",
+        "decisiveWins": 65,
+        "coinFlips": 52,
+        "decisiveLosses": 53,
+        "meanWins": 91.01,
+        "winPct": 53.5,
+        "topPct": 0
+      },
+      {
+        "rank": "59",
+        "type": "bug/electric",
+        "decisiveWins": 54,
+        "coinFlips": 74,
+        "decisiveLosses": 42,
+        "meanWins": 91,
+        "winPct": 53.5,
+        "topPct": 0
+      },
+      {
+        "rank": "60",
+        "type": "steel/psychic",
+        "decisiveWins": 67,
+        "coinFlips": 47,
+        "decisiveLosses": 56,
+        "meanWins": 90.5,
+        "winPct": 53.2,
+        "topPct": 0
+      },
+      {
+        "rank": "61",
+        "type": "ghost/fire",
+        "decisiveWins": 65,
+        "coinFlips": 51,
+        "decisiveLosses": 54,
+        "meanWins": 90.49,
+        "winPct": 53.2,
+        "topPct": 0
+      },
+      {
+        "rank": "62",
+        "type": "flying/rock",
+        "decisiveWins": 64,
+        "coinFlips": 53,
+        "decisiveLosses": 53,
+        "meanWins": 90.49,
+        "winPct": 53.2,
+        "topPct": 0
+      },
+      {
+        "rank": "63",
+        "type": "water/ice",
+        "decisiveWins": 47,
+        "coinFlips": 87,
+        "decisiveLosses": 36,
+        "meanWins": 90.5,
+        "winPct": 53.2,
+        "topPct": 0
+      },
+      {
+        "rank": "64",
+        "type": "fighting/poison",
+        "decisiveWins": 71,
+        "coinFlips": 38,
+        "decisiveLosses": 61,
+        "meanWins": 90.01,
+        "winPct": 52.9,
+        "topPct": 0
+      },
+      {
+        "rank": "65",
+        "type": "ice/fairy",
+        "decisiveWins": 66,
+        "coinFlips": 48,
+        "decisiveLosses": 56,
+        "meanWins": 89.99,
+        "winPct": 52.9,
+        "topPct": 0
+      },
+      {
+        "rank": "66",
+        "type": "fighting/flying",
+        "decisiveWins": 65,
+        "coinFlips": 49,
+        "decisiveLosses": 56,
+        "meanWins": 89.51,
+        "winPct": 52.7,
+        "topPct": 0
+      },
+      {
+        "rank": "67",
+        "type": "fire/dark",
+        "decisiveWins": 64,
+        "coinFlips": 51,
+        "decisiveLosses": 55,
+        "meanWins": 89.5,
+        "winPct": 52.6,
+        "topPct": 0
+      },
+      {
+        "rank": "68",
+        "type": "normal/fairy",
+        "decisiveWins": 45,
+        "coinFlips": 88,
+        "decisiveLosses": 37,
+        "meanWins": 89,
+        "winPct": 52.4,
+        "topPct": 0
+      },
+      {
+        "rank": "69",
+        "type": "ghost/psychic",
+        "decisiveWins": 43,
+        "coinFlips": 92,
+        "decisiveLosses": 35,
+        "meanWins": 89,
+        "winPct": 52.4,
+        "topPct": 0
+      },
+      {
+        "rank": "70",
+        "type": "psychic/fairy",
+        "decisiveWins": 42,
+        "coinFlips": 94,
+        "decisiveLosses": 34,
+        "meanWins": 88.99,
+        "winPct": 52.3,
+        "topPct": 0
+      },
+      {
+        "rank": "71",
+        "type": "ground/rock",
+        "decisiveWins": 65,
+        "coinFlips": 47,
+        "decisiveLosses": 58,
+        "meanWins": 88.49,
+        "winPct": 52.1,
+        "topPct": 0
+      },
+      {
+        "rank": "72",
+        "type": "ghost/ice",
+        "decisiveWins": 61,
+        "coinFlips": 55,
+        "decisiveLosses": 54,
+        "meanWins": 88.5,
+        "winPct": 52.1,
+        "topPct": 0
+      },
+      {
+        "rank": "73",
+        "type": "poison/rock",
+        "decisiveWins": 63,
+        "coinFlips": 50,
+        "decisiveLosses": 57,
+        "meanWins": 88,
+        "winPct": 51.8,
+        "topPct": 0
+      },
+      {
+        "rank": "74",
+        "type": "ghost/dark",
+        "decisiveWins": 37,
+        "coinFlips": 102,
+        "decisiveLosses": 31,
+        "meanWins": 88,
+        "winPct": 51.8,
+        "topPct": 0
+      },
+      {
+        "rank": "75",
+        "type": "ground/grass",
+        "decisiveWins": 65,
+        "coinFlips": 45,
+        "decisiveLosses": 60,
+        "meanWins": 87.51,
+        "winPct": 51.5,
+        "topPct": 0
+      },
+      {
+        "rank": "76",
+        "type": "flying/dark",
+        "decisiveWins": 60,
+        "coinFlips": 55,
+        "decisiveLosses": 55,
+        "meanWins": 87.5,
+        "winPct": 51.5,
+        "topPct": 0
+      },
+      {
+        "rank": "77",
+        "type": "rock/electric",
+        "decisiveWins": 54,
+        "coinFlips": 67,
+        "decisiveLosses": 49,
+        "meanWins": 87.51,
+        "winPct": 51.5,
+        "topPct": 0
+      },
+      {
+        "rank": "78",
+        "type": "electric/ice",
+        "decisiveWins": 48,
+        "coinFlips": 79,
+        "decisiveLosses": 43,
+        "meanWins": 87.5,
+        "winPct": 51.5,
+        "topPct": 0
+      },
+      {
+        "rank": "79",
+        "type": "flying/ice",
+        "decisiveWins": 63,
+        "coinFlips": 48,
+        "decisiveLosses": 59,
+        "meanWins": 87,
+        "winPct": 51.2,
+        "topPct": 0
+      },
+      {
+        "rank": "80",
+        "type": "bug/fire",
+        "decisiveWins": 61,
+        "coinFlips": 52,
+        "decisiveLosses": 57,
+        "meanWins": 87,
+        "winPct": 51.2,
+        "topPct": 0
+      },
+      {
+        "rank": "81",
+        "type": "fighting/ice",
+        "decisiveWins": 58,
+        "coinFlips": 58,
+        "decisiveLosses": 54,
+        "meanWins": 87.01,
+        "winPct": 51.2,
+        "topPct": 0
+      },
+      {
+        "rank": "82",
+        "type": "psychic/dark",
+        "decisiveWins": 51,
+        "coinFlips": 72,
+        "decisiveLosses": 47,
+        "meanWins": 87,
+        "winPct": 51.2,
+        "topPct": 0
+      },
+      {
+        "rank": "83",
+        "type": "fighting/dragon",
+        "decisiveWins": 55,
+        "coinFlips": 62,
+        "decisiveLosses": 53,
+        "meanWins": 86.01,
+        "winPct": 50.6,
+        "topPct": 0
+      },
+      {
+        "rank": "84",
+        "type": "fire/psychic",
+        "decisiveWins": 62,
+        "coinFlips": 47,
+        "decisiveLosses": 61,
+        "meanWins": 85.51,
+        "winPct": 50.3,
+        "topPct": 0
+      },
+      {
+        "rank": "85",
+        "type": "rock/ice",
+        "decisiveWins": 58,
+        "coinFlips": 55,
+        "decisiveLosses": 57,
+        "meanWins": 85.5,
+        "winPct": 50.3,
+        "topPct": 0
+      },
+      {
+        "rank": "86",
+        "type": "ghost/dragon",
+        "decisiveWins": 49,
+        "coinFlips": 73,
+        "decisiveLosses": 48,
+        "meanWins": 85.5,
+        "winPct": 50.3,
+        "topPct": 0
+      },
+      {
+        "rank": "87",
+        "type": "fighting/fairy",
+        "decisiveWins": 61,
+        "coinFlips": 48,
+        "decisiveLosses": 61,
+        "meanWins": 84.99,
+        "winPct": 50,
+        "topPct": 0
+      },
+      {
+        "rank": "88",
+        "type": "fighting/ground",
+        "decisiveWins": 62,
+        "coinFlips": 45,
+        "decisiveLosses": 63,
+        "meanWins": 84.5,
+        "winPct": 49.7,
+        "topPct": 0
+      },
+      {
+        "rank": "89",
+        "type": "poison/fire",
+        "decisiveWins": 61,
+        "coinFlips": 47,
+        "decisiveLosses": 62,
+        "meanWins": 84.5,
+        "winPct": 49.7,
+        "topPct": 0
+      },
+      {
+        "rank": "90",
+        "type": "poison/fairy",
+        "decisiveWins": 54,
+        "coinFlips": 61,
+        "decisiveLosses": 55,
+        "meanWins": 84.49,
+        "winPct": 49.7,
+        "topPct": 0
+      },
+      {
+        "rank": "91",
+        "type": "poison/ghost",
+        "decisiveWins": 34,
+        "coinFlips": 101,
+        "decisiveLosses": 35,
+        "meanWins": 84.5,
+        "winPct": 49.7,
+        "topPct": 0
+      },
+      {
+        "rank": "92",
+        "type": "normal/water",
+        "decisiveWins": 45,
+        "coinFlips": 78,
+        "decisiveLosses": 47,
+        "meanWins": 83.99,
+        "winPct": 49.4,
+        "topPct": 0
+      },
+      {
+        "rank": "93",
+        "type": "fighting/water",
+        "decisiveWins": 60,
+        "coinFlips": 46,
+        "decisiveLosses": 64,
+        "meanWins": 83,
+        "winPct": 48.8,
+        "topPct": 0
+      },
+      {
+        "rank": "94",
+        "type": "water/dark",
+        "decisiveWins": 59,
+        "coinFlips": 48,
+        "decisiveLosses": 63,
+        "meanWins": 83,
+        "winPct": 48.8,
+        "topPct": 0
+      },
+      {
+        "rank": "95",
+        "type": "normal/ground",
+        "decisiveWins": 51,
+        "coinFlips": 64,
+        "decisiveLosses": 55,
+        "meanWins": 83,
+        "winPct": 48.8,
+        "topPct": 0
+      },
+      {
+        "rank": "96",
+        "type": "fighting/rock",
+        "decisiveWins": 58,
+        "coinFlips": 49,
+        "decisiveLosses": 63,
+        "meanWins": 82.49,
+        "winPct": 48.5,
+        "topPct": 0
+      },
+      {
+        "rank": "97",
+        "type": "dragon/fairy",
+        "decisiveWins": 54,
+        "coinFlips": 57,
+        "decisiveLosses": 59,
+        "meanWins": 82.49,
+        "winPct": 48.5,
+        "topPct": 0
+      },
+      {
+        "rank": "98",
+        "type": "fairy",
+        "decisiveWins": 43,
+        "coinFlips": 79,
+        "decisiveLosses": 48,
+        "meanWins": 82.51,
+        "winPct": 48.5,
+        "topPct": 0
+      },
+      {
+        "rank": "99",
+        "type": "steel",
+        "decisiveWins": 64,
+        "coinFlips": 36,
+        "decisiveLosses": 70,
+        "meanWins": 82,
+        "winPct": 48.2,
+        "topPct": 0
+      },
+      {
+        "rank": "100",
+        "type": "water/psychic",
+        "decisiveWins": 56,
+        "coinFlips": 52,
+        "decisiveLosses": 62,
+        "meanWins": 82,
+        "winPct": 48.2,
+        "topPct": 0
+      },
+      {
+        "rank": "101",
+        "type": "rock/ghost",
+        "decisiveWins": 55,
+        "coinFlips": 54,
+        "decisiveLosses": 61,
+        "meanWins": 82,
+        "winPct": 48.2,
+        "topPct": 0
+      },
+      {
+        "rank": "102",
+        "type": "ground/dark",
+        "decisiveWins": 59,
+        "coinFlips": 45,
+        "decisiveLosses": 66,
+        "meanWins": 81.5,
+        "winPct": 47.9,
+        "topPct": 0
+      },
+      {
+        "rank": "103",
+        "type": "flying/ghost",
+        "decisiveWins": 49,
+        "coinFlips": 65,
+        "decisiveLosses": 56,
+        "meanWins": 81.5,
+        "winPct": 47.9,
+        "topPct": 0
+      },
+      {
+        "rank": "104",
+        "type": "bug/ice",
+        "decisiveWins": 53,
+        "coinFlips": 56,
+        "decisiveLosses": 61,
+        "meanWins": 81,
+        "winPct": 47.6,
+        "topPct": 0
+      },
+      {
+        "rank": "105",
+        "type": "normal/fire",
+        "decisiveWins": 51,
+        "coinFlips": 60,
+        "decisiveLosses": 59,
+        "meanWins": 80.99,
+        "winPct": 47.6,
+        "topPct": 0
+      },
+      {
+        "rank": "106",
+        "type": "electric/dark",
+        "decisiveWins": 50,
+        "coinFlips": 62,
+        "decisiveLosses": 58,
+        "meanWins": 80.99,
+        "winPct": 47.6,
+        "topPct": 0
+      },
+      {
+        "rank": "107",
+        "type": "grass/fairy",
+        "decisiveWins": 62,
+        "coinFlips": 37,
+        "decisiveLosses": 71,
+        "meanWins": 80.51,
+        "winPct": 47.4,
+        "topPct": 0
+      },
+      {
+        "rank": "108",
+        "type": "fighting/bug",
+        "decisiveWins": 60,
+        "coinFlips": 41,
+        "decisiveLosses": 69,
+        "meanWins": 80.51,
+        "winPct": 47.4,
+        "topPct": 0
+      },
+      {
+        "rank": "109",
+        "type": "ground",
+        "decisiveWins": 55,
+        "coinFlips": 50,
+        "decisiveLosses": 65,
+        "meanWins": 80,
+        "winPct": 47.1,
+        "topPct": 0
+      },
+      {
+        "rank": "110",
+        "type": "normal/electric",
+        "decisiveWins": 30,
+        "coinFlips": 100,
+        "decisiveLosses": 40,
+        "meanWins": 79.99,
+        "winPct": 47.1,
+        "topPct": 0
+      },
+      {
+        "rank": "111",
+        "type": "poison/ice",
+        "decisiveWins": 49,
+        "coinFlips": 61,
+        "decisiveLosses": 60,
+        "meanWins": 79.5,
+        "winPct": 46.8,
+        "topPct": 0
+      },
+      {
+        "rank": "112",
+        "type": "electric/psychic",
+        "decisiveWins": 47,
+        "coinFlips": 65,
+        "decisiveLosses": 58,
+        "meanWins": 79.51,
+        "winPct": 46.8,
+        "topPct": 0
+      },
+      {
+        "rank": "113",
+        "type": "water",
+        "decisiveWins": 43,
+        "coinFlips": 73,
+        "decisiveLosses": 54,
+        "meanWins": 79.49,
+        "winPct": 46.8,
+        "topPct": 0
+      },
+      {
+        "rank": "114",
+        "type": "bug/ghost",
+        "decisiveWins": 40,
+        "coinFlips": 79,
+        "decisiveLosses": 51,
+        "meanWins": 79.52,
+        "winPct": 46.8,
+        "topPct": 0
+      },
+      {
+        "rank": "115",
+        "type": "electric/dragon",
+        "decisiveWins": 35,
+        "coinFlips": 89,
+        "decisiveLosses": 46,
+        "meanWins": 79.5,
+        "winPct": 46.8,
+        "topPct": 0
+      },
+      {
+        "rank": "116",
+        "type": "ghost",
+        "decisiveWins": 22,
+        "coinFlips": 115,
+        "decisiveLosses": 33,
+        "meanWins": 79.5,
+        "winPct": 46.8,
+        "topPct": 0
+      },
+      {
+        "rank": "117",
+        "type": "flying/fairy",
+        "decisiveWins": 54,
+        "coinFlips": 50,
+        "decisiveLosses": 66,
+        "meanWins": 79.01,
+        "winPct": 46.5,
+        "topPct": 0
+      },
+      {
+        "rank": "118",
+        "type": "poison/psychic",
+        "decisiveWins": 46,
+        "coinFlips": 65,
+        "decisiveLosses": 59,
+        "meanWins": 78.49,
+        "winPct": 46.2,
+        "topPct": 0
+      },
+      {
+        "rank": "119",
+        "type": "ground/psychic",
+        "decisiveWins": 54,
+        "coinFlips": 48,
+        "decisiveLosses": 68,
+        "meanWins": 77.99,
+        "winPct": 45.9,
+        "topPct": 0
+      },
+      {
+        "rank": "120",
+        "type": "fire",
+        "decisiveWins": 51,
+        "coinFlips": 53,
+        "decisiveLosses": 66,
+        "meanWins": 77.5,
+        "winPct": 45.6,
+        "topPct": 0
+      },
+      {
+        "rank": "121",
+        "type": "water/grass",
+        "decisiveWins": 46,
+        "coinFlips": 61,
+        "decisiveLosses": 63,
+        "meanWins": 76.5,
+        "winPct": 45,
+        "topPct": 0
+      },
+      {
+        "rank": "122",
+        "type": "ghost/grass",
+        "decisiveWins": 42,
+        "coinFlips": 69,
+        "decisiveLosses": 59,
+        "meanWins": 76.52,
+        "winPct": 45,
+        "topPct": 0
+      },
+      {
+        "rank": "123",
+        "type": "bug/fairy",
+        "decisiveWins": 54,
+        "coinFlips": 44,
+        "decisiveLosses": 72,
+        "meanWins": 76,
+        "winPct": 44.7,
+        "topPct": 0
+      },
+      {
+        "rank": "=124",
+        "type": "normal/flying",
+        "decisiveWins": 42,
+        "coinFlips": 68,
+        "decisiveLosses": 60,
+        "meanWins": 76,
+        "winPct": 44.7,
+        "topPct": 0
+      },
+      {
+        "rank": "=124",
+        "type": "rock/dragon",
+        "decisiveWins": 42,
+        "coinFlips": 68,
+        "decisiveLosses": 60,
+        "meanWins": 76,
+        "winPct": 44.7,
+        "topPct": 0
+      },
+      {
+        "rank": "126",
+        "type": "poison/dragon",
+        "decisiveWins": 41,
+        "coinFlips": 70,
+        "decisiveLosses": 59,
+        "meanWins": 76,
+        "winPct": 44.7,
+        "topPct": 0
+      },
+      {
+        "rank": "127",
+        "type": "rock/dark",
+        "decisiveWins": 54,
+        "coinFlips": 43,
+        "decisiveLosses": 73,
+        "meanWins": 75.5,
+        "winPct": 44.4,
+        "topPct": 0
+      },
+      {
+        "rank": "128",
+        "type": "rock/psychic",
+        "decisiveWins": 50,
+        "coinFlips": 51,
+        "decisiveLosses": 69,
+        "meanWins": 75.51,
+        "winPct": 44.4,
+        "topPct": 0
+      },
+      {
+        "rank": "129",
+        "type": "flying/poison",
+        "decisiveWins": 48,
+        "coinFlips": 55,
+        "decisiveLosses": 67,
+        "meanWins": 75.5,
+        "winPct": 44.4,
+        "topPct": 0
+      },
+      {
+        "rank": "130",
+        "type": "normal/ice",
+        "decisiveWins": 44,
+        "coinFlips": 63,
+        "decisiveLosses": 63,
+        "meanWins": 75.48,
+        "winPct": 44.4,
+        "topPct": 0
+      },
+      {
+        "rank": "131",
+        "type": "normal/psychic",
+        "decisiveWins": 29,
+        "coinFlips": 93,
+        "decisiveLosses": 48,
+        "meanWins": 75.49,
+        "winPct": 44.4,
+        "topPct": 0
+      },
+      {
+        "rank": "132",
+        "type": "normal/rock",
+        "decisiveWins": 52,
+        "coinFlips": 46,
+        "decisiveLosses": 72,
+        "meanWins": 75.01,
+        "winPct": 44.1,
+        "topPct": 0
+      },
+      {
+        "rank": "133",
+        "type": "flying",
+        "decisiveWins": 40,
+        "coinFlips": 70,
+        "decisiveLosses": 60,
+        "meanWins": 75,
+        "winPct": 44.1,
+        "topPct": 0
+      },
+      {
+        "rank": "134",
+        "type": "flying/dragon",
+        "decisiveWins": 39,
+        "coinFlips": 72,
+        "decisiveLosses": 59,
+        "meanWins": 75,
+        "winPct": 44.1,
+        "topPct": 0
+      },
+      {
+        "rank": "135",
+        "type": "ice/dragon",
+        "decisiveWins": 34,
+        "coinFlips": 82,
+        "decisiveLosses": 54,
+        "meanWins": 74.99,
+        "winPct": 44.1,
+        "topPct": 0
+      },
+      {
+        "rank": "136",
+        "type": "psychic/ice",
+        "decisiveWins": 49,
+        "coinFlips": 51,
+        "decisiveLosses": 70,
+        "meanWins": 74.51,
+        "winPct": 43.8,
+        "topPct": 0
+      },
+      {
+        "rank": "137",
+        "type": "dragon/dark",
+        "decisiveWins": 40,
+        "coinFlips": 69,
+        "decisiveLosses": 61,
+        "meanWins": 74.5,
+        "winPct": 43.8,
+        "topPct": 0
+      },
+      {
+        "rank": "138",
+        "type": "normal/dark",
+        "decisiveWins": 30,
+        "coinFlips": 89,
+        "decisiveLosses": 51,
+        "meanWins": 74.51,
+        "winPct": 43.8,
+        "topPct": 0
+      },
+      {
+        "rank": "139",
+        "type": "ice/dark",
+        "decisiveWins": 51,
+        "coinFlips": 45,
+        "decisiveLosses": 74,
+        "meanWins": 73.51,
+        "winPct": 43.2,
+        "topPct": 0
+      },
+      {
+        "rank": "140",
+        "type": "rock",
+        "decisiveWins": 49,
+        "coinFlips": 49,
+        "decisiveLosses": 72,
+        "meanWins": 73.5,
+        "winPct": 43.2,
+        "topPct": 0
+      },
+      {
+        "rank": "141",
+        "type": "flying/grass",
+        "decisiveWins": 47,
+        "coinFlips": 53,
+        "decisiveLosses": 70,
+        "meanWins": 73.51,
+        "winPct": 43.2,
+        "topPct": 0
+      },
+      {
+        "rank": "142",
+        "type": "normal/fighting",
+        "decisiveWins": 48,
+        "coinFlips": 48,
+        "decisiveLosses": 74,
+        "meanWins": 72,
+        "winPct": 42.4,
+        "topPct": 0
+      },
+      {
+        "rank": "143",
+        "type": "fighting/grass",
+        "decisiveWins": 53,
+        "coinFlips": 37,
+        "decisiveLosses": 80,
+        "meanWins": 71.51,
+        "winPct": 42.1,
+        "topPct": 0
+      },
+      {
+        "rank": "144",
+        "type": "grass/ice",
+        "decisiveWins": 41,
+        "coinFlips": 61,
+        "decisiveLosses": 68,
+        "meanWins": 71.5,
+        "winPct": 42.1,
+        "topPct": 0
+      },
+      {
+        "rank": "145",
+        "type": "flying/bug",
+        "decisiveWins": 45,
+        "coinFlips": 51,
+        "decisiveLosses": 74,
+        "meanWins": 70.49,
+        "winPct": 41.5,
+        "topPct": 0
+      },
+      {
+        "rank": "146",
+        "type": "electric",
+        "decisiveWins": 29,
+        "coinFlips": 83,
+        "decisiveLosses": 58,
+        "meanWins": 70.48,
+        "winPct": 41.5,
+        "topPct": 0
+      },
+      {
+        "rank": "147",
+        "type": "fighting",
+        "decisiveWins": 52,
+        "coinFlips": 36,
+        "decisiveLosses": 82,
+        "meanWins": 70,
+        "winPct": 41.2,
+        "topPct": 0
+      },
+      {
+        "rank": "148",
+        "type": "flying/psychic",
+        "decisiveWins": 44,
+        "coinFlips": 52,
+        "decisiveLosses": 74,
+        "meanWins": 70,
+        "winPct": 41.2,
+        "topPct": 0
+      },
+      {
+        "rank": "149",
+        "type": "poison/grass",
+        "decisiveWins": 43,
+        "coinFlips": 54,
+        "decisiveLosses": 73,
+        "meanWins": 70,
+        "winPct": 41.2,
+        "topPct": 0
+      },
+      {
+        "rank": "150",
+        "type": "grass/electric",
+        "decisiveWins": 41,
+        "coinFlips": 57,
+        "decisiveLosses": 72,
+        "meanWins": 69.51,
+        "winPct": 40.9,
+        "topPct": 0
+      },
+      {
+        "rank": "151",
+        "type": "dark",
+        "decisiveWins": 29,
+        "coinFlips": 80,
+        "decisiveLosses": 61,
+        "meanWins": 69,
+        "winPct": 40.6,
+        "topPct": 0
+      },
+      {
+        "rank": "152",
+        "type": "ice",
+        "decisiveWins": 42,
+        "coinFlips": 52,
+        "decisiveLosses": 76,
+        "meanWins": 67.99,
+        "winPct": 40,
+        "topPct": 0
+      },
+      {
+        "rank": "153",
+        "type": "bug/dragon",
+        "decisiveWins": 32,
+        "coinFlips": 70,
+        "decisiveLosses": 68,
+        "meanWins": 67.01,
+        "winPct": 39.4,
+        "topPct": 0
+      },
+      {
+        "rank": "154",
+        "type": "bug/dark",
+        "decisiveWins": 39,
+        "coinFlips": 54,
+        "decisiveLosses": 77,
+        "meanWins": 65.99,
+        "winPct": 38.8,
+        "topPct": 0
+      },
+      {
+        "rank": "155",
+        "type": "bug/psychic",
+        "decisiveWins": 38,
+        "coinFlips": 56,
+        "decisiveLosses": 76,
+        "meanWins": 66,
+        "winPct": 38.8,
+        "topPct": 0
+      },
+      {
+        "rank": "156",
+        "type": "normal/bug",
+        "decisiveWins": 30,
+        "coinFlips": 71,
+        "decisiveLosses": 69,
+        "meanWins": 65.5,
+        "winPct": 38.5,
+        "topPct": 0
+      },
+      {
+        "rank": "157",
+        "type": "dragon",
+        "decisiveWins": 10,
+        "coinFlips": 110,
+        "decisiveLosses": 50,
+        "meanWins": 65,
+        "winPct": 38.2,
+        "topPct": 0
+      },
+      {
+        "rank": "158",
+        "type": "normal/poison",
+        "decisiveWins": 31,
+        "coinFlips": 67,
+        "decisiveLosses": 72,
+        "meanWins": 64.5,
+        "winPct": 37.9,
+        "topPct": 0
+      },
+      {
+        "rank": "159",
+        "type": "poison/bug",
+        "decisiveWins": 35,
+        "coinFlips": 58,
+        "decisiveLosses": 77,
+        "meanWins": 64,
+        "winPct": 37.6,
+        "topPct": 0
+      },
+      {
+        "rank": "160",
+        "type": "bug/grass",
+        "decisiveWins": 40,
+        "coinFlips": 47,
+        "decisiveLosses": 83,
+        "meanWins": 63.51,
+        "winPct": 37.4,
+        "topPct": 0
+      },
+      {
+        "rank": "161",
+        "type": "psychic/dragon",
+        "decisiveWins": 35,
+        "coinFlips": 56,
+        "decisiveLosses": 79,
+        "meanWins": 63,
+        "winPct": 37.1,
+        "topPct": 0
+      },
+      {
+        "rank": "162",
+        "type": "psychic",
+        "decisiveWins": 26,
+        "coinFlips": 73,
+        "decisiveLosses": 71,
+        "meanWins": 62.49,
+        "winPct": 36.8,
+        "topPct": 0
+      },
+      {
+        "rank": "163",
+        "type": "grass/dark",
+        "decisiveWins": 43,
+        "coinFlips": 37,
+        "decisiveLosses": 90,
+        "meanWins": 61.52,
+        "winPct": 36.2,
+        "topPct": 0
+      },
+      {
+        "rank": "164",
+        "type": "normal/dragon",
+        "decisiveWins": 15,
+        "coinFlips": 91,
+        "decisiveLosses": 64,
+        "meanWins": 60.49,
+        "winPct": 35.6,
+        "topPct": 0
+      },
+      {
+        "rank": "165",
+        "type": "grass/psychic",
+        "decisiveWins": 36,
+        "coinFlips": 48,
+        "decisiveLosses": 86,
+        "meanWins": 59.99,
+        "winPct": 35.3,
+        "topPct": 0
+      },
+      {
+        "rank": "166",
+        "type": "poison",
+        "decisiveWins": 28,
+        "coinFlips": 60,
+        "decisiveLosses": 82,
+        "meanWins": 58,
+        "winPct": 34.1,
+        "topPct": 0
+      },
+      {
+        "rank": "167",
+        "type": "grass/dragon",
+        "decisiveWins": 29,
+        "coinFlips": 57,
+        "decisiveLosses": 84,
+        "meanWins": 57.5,
+        "winPct": 33.8,
+        "topPct": 0
+      },
+      {
+        "rank": "168",
+        "type": "normal",
+        "decisiveWins": 0,
+        "coinFlips": 105,
+        "decisiveLosses": 65,
+        "meanWins": 52.5,
+        "winPct": 30.9,
+        "topPct": 0
+      },
+      {
+        "rank": "169",
+        "type": "normal/grass",
+        "decisiveWins": 31,
+        "coinFlips": 42,
+        "decisiveLosses": 97,
+        "meanWins": 52,
+        "winPct": 30.6,
+        "topPct": 0
+      },
+      {
+        "rank": "170",
+        "type": "bug",
+        "decisiveWins": 29,
+        "coinFlips": 45,
+        "decisiveLosses": 96,
+        "meanWins": 51.5,
+        "winPct": 30.3,
+        "topPct": 0
+      },
+      {
+        "rank": "171",
+        "type": "grass",
+        "decisiveWins": 30,
+        "coinFlips": 38,
+        "decisiveLosses": 102,
+        "meanWins": 49,
+        "winPct": 28.8,
+        "topPct": 0
+      }
+    ]
+  },
+  "transform": [
+    {
+      "calculate": "indexof(datum.type, '/') < 0 ? datum.type : 'dual'",
+      "as": "colour"
+    }
+  ],
+  "mark": "bar",
+  "encoding": {
+    "y": {
+      "field": "type",
+      "type": "nominal",
+      "sort": null,
+      "title": null
+    },
+    "x": {
+      "field": "meanWins",
+      "type": "quantitative",
+      "title": "Mean wins",
+      "scale": {
+        "domain": [
+          0,
+          170
+        ]
+      }
+    },
+    "color": {
+      "field": "colour",
+      "scale": {
+        "domain": [
+          "normal",
+          "fighting",
+          "flying",
+          "poison",
+          "ground",
+          "rock",
+          "bug",
+          "ghost",
+          "steel",
+          "fire",
+          "water",
+          "grass",
+          "electric",
+          "psychic",
+          "ice",
+          "dragon",
+          "dark",
+          "fairy",
+          "dual"
+        ],
+        "range": [
+          "#A8A77A",
+          "#C22E28",
+          "#A98FF3",
+          "#A33EA1",
+          "#E2BF65",
+          "#B6A136",
+          "#A6B91A",
+          "#735797",
+          "#B7B7CE",
+          "#EE8130",
+          "#6390F0",
+          "#7AC74C",
+          "#F7D02C",
+          "#F95587",
+          "#96D9D6",
+          "#6F35FC",
+          "#705746",
+          "#D685AD",
+          "#6b6b6b"
+        ]
+      },
+      "legend": null
+    },
+    "tooltip": [
+      {
+        "field": "rank"
+      },
+      {
+        "field": "type"
+      },
+      {
+        "field": "decisiveWins"
+      },
+      {
+        "field": "coinFlips"
+      },
+      {
+        "field": "decisiveLosses"
+      },
+      {
+        "field": "meanWins"
+      },
+      {
+        "field": "winPct"
+      },
+      {
+        "field": "topPct"
+      }
+    ]
+  }
+}
