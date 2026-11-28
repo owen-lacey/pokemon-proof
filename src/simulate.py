@@ -254,25 +254,19 @@ def simulate_chunk(rng, ii, jj, choice, stats, battles, max_turns):
     return a_wins, b_wins, draws
 
 
-def run_rule(con, rule, battles, max_turns, seed, chunk_battles=1_000_000, progress=None):
-    """Simulate every pairing for one move rule and store it in battle_results.
+def round_robin(choice, stats, battles, max_turns, seed, chunk_battles=1_000_000,
+                progress=None, desc="battles"):
+    """Battle every pair of Pokémon `battles` times.
 
-    `progress` is an optional progress-bar factory such as tqdm. It is
-    called as progress(total=<battles>, desc=..., unit=...) and the bar is
-    advanced by the number of battles in each finished chunk, so it shows
-    battles done, battles per second and time remaining.
+    Returns (ii, jj, a_wins, b_wins, draws): pair p is Pokémon ii[p] vs jj[p],
+    as positions in `stats`.
     """
-    pid, names, stats, t1, t2, chart, mv = load(con, rule)
-    choice = choose_moves(stats, t1, t2, chart, mv)
-    n = len(pid)
-    ii, jj = np.triu_indices(n, k=1)
+    ii, jj = np.triu_indices(len(stats["hp"]), k=1)
     rng = np.random.default_rng(seed)
-
     a_wins = np.zeros(len(ii), dtype=np.int64)
     b_wins, draws = a_wins.copy(), a_wins.copy()
     step = max(1, chunk_battles // battles)
-    t0 = time.time()
-    bar = (progress(total=len(ii) * battles, desc=f"{rule} battles", unit=" battles",
+    bar = (progress(total=len(ii) * battles, desc=desc, unit=" battles",
                     unit_scale=True, smoothing=0.1) if progress else None)
     try:
         for start in range(0, len(ii), step):
@@ -284,6 +278,22 @@ def run_rule(con, rule, battles, max_turns, seed, chunk_battles=1_000_000, progr
     finally:
         if bar is not None:
             bar.close()
+    return ii, jj, a_wins, b_wins, draws
+
+
+def run_rule(con, rule, battles, max_turns, seed, chunk_battles=1_000_000, progress=None):
+    """Simulate every pairing for one move rule and store it in battle_results.
+
+    `progress` is an optional progress-bar factory such as tqdm. It is
+    called as progress(total=<battles>, desc=..., unit=...) and the bar is
+    advanced by the number of battles in each finished chunk, so it shows
+    battles done, battles per second and time remaining.
+    """
+    pid, names, stats, t1, t2, chart, mv = load(con, rule)
+    choice = choose_moves(stats, t1, t2, chart, mv)
+    t0 = time.time()
+    ii, jj, a_wins, b_wins, draws = round_robin(
+        choice, stats, battles, max_turns, seed, chunk_battles, progress, desc=f"{rule} battles")
     print(f"[{rule}] {len(ii):,} pairings x {battles} battles "
           f"= {len(ii) * battles:,} battles in {time.time() - t0:.0f}s")
 
