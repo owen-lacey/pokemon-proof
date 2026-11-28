@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import assert from "node:assert/strict";
+import { EXCLUDED_SPECIES } from "./excluded-species.js";
 
 const CSV = "data/raw/pokeapi-csv";
 const BATCH = 1000;
@@ -139,10 +140,48 @@ writeFileSync(join(out, "ranking.vl.json"), JSON.stringify({
   },
 }, null, 2));
 
-if (DUAL) writeFileSync(join(out, "matrix.html"), matrixHtml());
+if (DUAL) {
+  writeFileSync(join(out, "matrix.html"), matrixHtml());
+  writeFileSync(join(out, "pokemon.csv"), pokemonCsv());
+}
 
 console.log(`Stable after ${runs.toLocaleString("en")} round robins (every standard error < ${MAX_SE} wins) in ${((performance.now() - started) / 1000).toFixed(1)}s.`);
 for (const r of ranking.slice(0, 5)) console.log(`${r.type}: ${r.meanWins} wins (top in ${r.topPct}% of runs)`);
+
+// Every dual type in ranking order, with the Pokémon that have it, minus legendaries, mythicals,
+// Ultra Beasts and Paradox Pokémon. Regional and other permanent forms count; battle-only forms
+// (Mega, Gigantamax, Castform weather) don't.
+function pokemonCsv() {
+  const english = (file) => rows(file).filter((r) => r[1] === "9");
+  const speciesName = Object.fromEntries(english("pokemon_species_names.csv").map(([id, , name]) => [id, name]));
+  const formName = Object.fromEntries(english("pokemon_form_names.csv").map(([id, , , name]) => [id, name]));
+  const species = rows("pokemon_species.csv");
+  const excluded = new Set(species.filter((r) => r[16] === "1" || r[17] === "1" || EXCLUDED_SPECIES.has(r[1])).map((r) => r[0]));
+  assert.equal(species.filter((r) => EXCLUDED_SPECIES.has(r[1])).length, EXCLUDED_SPECIES.size); // no typos in the list
+  const defaultForm = Object.fromEntries(rows("pokemon_forms.csv").filter((r) => r[5] === "1").map((r) => [r[3], r]));
+  const typesOf = {};
+  for (const [pokemon, type] of rows("pokemon_types.csv")) (typesOf[pokemon] ??= []).push(names[type]);
+
+  const byType = {};
+  for (const [id, identifier, species, , , , , isDefault] of rows("pokemon.csv")) {
+    const form = defaultForm[id];
+    // Totem Pokémon are boss copies of a species already listed.
+    if (excluded.has(species) || form[6] === "1" || identifier.includes("-totem") || typesOf[id].length !== 2) continue;
+    const key = [...typesOf[id]].sort().join("/");
+    (byType[key] ??= []).push(isDefault === "1" ? speciesName[species] : formName[form[0]]);
+  }
+  assert.ok(byType["flying/steel"].includes("Skarmory") && byType["fire/ghost"].includes("Alolan Marowak"));
+  assert.ok(!byType["flying/steel"].includes("Celesteela") && !byType["ground/steel"].includes("Iron Treads"));
+  assert.ok(!byType["dragon/flying"].includes("Mega Charizard X") && !byType["flying/psychic"]?.includes("Lugia"));
+
+  const duals = ranking.filter((r) => r.type.includes("/"));
+  const list = duals.map((r) => {
+    const mons = byType[r.type.split("/").sort().join("/")] ?? [];
+    assert.ok(mons.every((m) => !m.includes(",")), r.type);
+    return [r.rank, r.type, r.meanWins, mons.length, mons.join("; ")].join(",");
+  });
+  return `rank,type,mean wins,pokémon count,pokémon\n${list.join("\n")}\n`;
+}
 
 // Rows: the 18 single types. Columns: the best-ranked dual types. Cell: the row type's result.
 function matrixHtml() {

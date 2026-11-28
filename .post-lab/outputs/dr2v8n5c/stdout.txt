@@ -1,6 +1,6 @@
-Stable after 287,000 round robins (every standard error < 0.01 wins) in 13.6s.
-flying/steel: 115.51 wins (top in 27.5% of runs)
-flying/ground: 115.5 wins (top in 29.2% of runs)
+Stable after 288,000 round robins (every standard error < 0.01 wins) in 13.4s.
+flying/steel: 115.49 wins (top in 27.3% of runs)
+flying/ground: 115.5 wins (top in 29.3% of runs)
 ground/fire: 115.5 wins (top in 29.2% of runs)
-ground/water: 113.51 wins (top in 16.8% of runs)
-steel/dragon: 111.99 wins (top in 7.4% of runs)
+ground/water: 113.5 wins (top in 16.6% of runs)
+steel/dragon: 112 wins (top in 7.6% of runs)

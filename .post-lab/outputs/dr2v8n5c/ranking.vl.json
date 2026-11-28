@@ -1,6 +1,6 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "title": "Mean wins in a single + dual-type round robin (287,000 runs, 170 matches each)",
+  "title": "Mean wins in a single + dual-type round robin (288,000 runs, 170 matches each)",
   "width": 520,
   "height": {
     "step": 10
@@ -13,9 +13,9 @@
         "decisiveWins": 96,
         "coinFlips": 39,
         "decisiveLosses": 35,
-        "meanWins": 115.51,
+        "meanWins": 115.49,
         "winPct": 67.9,
-        "topPct": 27.5
+        "topPct": 27.3
       },
       {
         "rank": "=2",
@@ -25,7 +25,7 @@
         "decisiveLosses": 30,
         "meanWins": 115.5,
         "winPct": 67.9,
-        "topPct": 29.2
+        "topPct": 29.3
       },
       {
         "rank": "=2",
@@ -43,9 +43,9 @@
         "decisiveWins": 79,
         "coinFlips": 69,
         "decisiveLosses": 22,
-        "meanWins": 113.51,
+        "meanWins": 113.5,
         "winPct": 66.8,
-        "topPct": 16.8
+        "topPct": 16.6
       },
       {
         "rank": "5",
@@ -53,9 +53,9 @@
         "decisiveWins": 84,
         "coinFlips": 56,
         "decisiveLosses": 30,
-        "meanWins": 111.99,
+        "meanWins": 112,
         "winPct": 65.9,
-        "topPct": 7.4
+        "topPct": 7.6
       },
       {
         "rank": "6",
@@ -65,7 +65,7 @@
         "decisiveLosses": 22,
         "meanWins": 109.5,
         "winPct": 64.4,
-        "topPct": 3.5
+        "topPct": 3.6
       },
       {
         "rank": "7",
@@ -73,7 +73,7 @@
         "decisiveWins": 89,
         "coinFlips": 40,
         "decisiveLosses": 41,
-        "meanWins": 109,
+        "meanWins": 108.99,
         "winPct": 64.1,
         "topPct": 0.7
       },
@@ -83,7 +83,7 @@
         "decisiveWins": 83,
         "coinFlips": 52,
         "decisiveLosses": 35,
-        "meanWins": 109,
+        "meanWins": 108.99,
         "winPct": 64.1,
         "topPct": 1.3
       },
@@ -93,9 +93,9 @@
         "decisiveWins": 79,
         "coinFlips": 59,
         "decisiveLosses": 32,
-        "meanWins": 108.49,
+        "meanWins": 108.51,
         "winPct": 63.8,
-        "topPct": 1.2
+        "topPct": 1.3
       },
       {
         "rank": "10",
@@ -103,7 +103,7 @@
         "decisiveWins": 80,
         "coinFlips": 56,
         "decisiveLosses": 34,
-        "meanWins": 108.01,
+        "meanWins": 108,
         "winPct": 63.5,
         "topPct": 0.8
       },
@@ -123,8 +123,8 @@
         "decisiveWins": 78,
         "coinFlips": 56,
         "decisiveLosses": 36,
-        "meanWins": 106,
-        "winPct": 62.4,
+        "meanWins": 105.99,
+        "winPct": 62.3,
         "topPct": 0.2
       },
       {
@@ -133,7 +133,7 @@
         "decisiveWins": 76,
         "coinFlips": 58,
         "decisiveLosses": 36,
-        "meanWins": 105.01,
+        "meanWins": 104.99,
         "winPct": 61.8,
         "topPct": 0.1
       },
@@ -143,7 +143,7 @@
         "decisiveWins": 85,
         "coinFlips": 39,
         "decisiveLosses": 46,
-        "meanWins": 104.5,
+        "meanWins": 104.49,
         "winPct": 61.5,
         "topPct": 0
       },
@@ -163,7 +163,7 @@
         "decisiveWins": 80,
         "coinFlips": 46,
         "decisiveLosses": 44,
-        "meanWins": 103,
+        "meanWins": 103.01,
         "winPct": 60.6,
         "topPct": 0
       },
@@ -183,7 +183,7 @@
         "decisiveWins": 55,
         "coinFlips": 96,
         "decisiveLosses": 19,
-        "meanWins": 103,
+        "meanWins": 102.99,
         "winPct": 60.6,
         "topPct": 0.2
       },
@@ -203,7 +203,7 @@
         "decisiveWins": 56,
         "coinFlips": 92,
         "decisiveLosses": 22,
-        "meanWins": 102.01,
+        "meanWins": 101.99,
         "winPct": 60,
         "topPct": 0.1
       },
@@ -213,7 +213,7 @@
         "decisiveWins": 74,
         "coinFlips": 52,
         "decisiveLosses": 44,
-        "meanWins": 100.01,
+        "meanWins": 100,
         "winPct": 58.8,
         "topPct": 0
       },
@@ -223,7 +223,7 @@
         "decisiveWins": 64,
         "coinFlips": 72,
         "decisiveLosses": 34,
-        "meanWins": 100,
+        "meanWins": 100.01,
         "winPct": 58.8,
         "topPct": 0
       },
@@ -233,7 +233,7 @@
         "decisiveWins": 72,
         "coinFlips": 55,
         "decisiveLosses": 43,
-        "meanWins": 99.5,
+        "meanWins": 99.51,
         "winPct": 58.5,
         "topPct": 0
       },
@@ -243,7 +243,7 @@
         "decisiveWins": 69,
         "coinFlips": 61,
         "decisiveLosses": 40,
-        "meanWins": 99.5,
+        "meanWins": 99.49,
         "winPct": 58.5,
         "topPct": 0
       },
@@ -273,7 +273,7 @@
         "decisiveWins": 63,
         "coinFlips": 70,
         "decisiveLosses": 37,
-        "meanWins": 97.99,
+        "meanWins": 98,
         "winPct": 57.6,
         "topPct": 0
       },
@@ -303,8 +303,8 @@
         "decisiveWins": 57,
         "coinFlips": 81,
         "decisiveLosses": 32,
-        "meanWins": 97.49,
-        "winPct": 57.3,
+        "meanWins": 97.52,
+        "winPct": 57.4,
         "topPct": 0
       },
       {
@@ -313,8 +313,8 @@
         "decisiveWins": 42,
         "coinFlips": 111,
         "decisiveLosses": 17,
-        "meanWins": 97.49,
-        "winPct": 57.3,
+        "meanWins": 97.53,
+        "winPct": 57.4,
         "topPct": 0
       },
       {
@@ -323,7 +323,7 @@
         "decisiveWins": 68,
         "coinFlips": 58,
         "decisiveLosses": 44,
-        "meanWins": 97,
+        "meanWins": 97.01,
         "winPct": 57.1,
         "topPct": 0
       },
@@ -333,7 +333,7 @@
         "decisiveWins": 67,
         "coinFlips": 60,
         "decisiveLosses": 43,
-        "meanWins": 97,
+        "meanWins": 97.01,
         "winPct": 57.1,
         "topPct": 0
       },
@@ -343,7 +343,7 @@
         "decisiveWins": 64,
         "coinFlips": 66,
         "decisiveLosses": 40,
-        "meanWins": 97,
+        "meanWins": 97.02,
         "winPct": 57.1,
         "topPct": 0
       },
@@ -353,7 +353,7 @@
         "decisiveWins": 57,
         "coinFlips": 80,
         "decisiveLosses": 33,
-        "meanWins": 96.99,
+        "meanWins": 97,
         "winPct": 57.1,
         "topPct": 0
       },
@@ -383,7 +383,7 @@
         "decisiveWins": 58,
         "coinFlips": 77,
         "decisiveLosses": 35,
-        "meanWins": 96.5,
+        "meanWins": 96.49,
         "winPct": 56.8,
         "topPct": 0
       },
@@ -393,7 +393,7 @@
         "decisiveWins": 57,
         "coinFlips": 79,
         "decisiveLosses": 34,
-        "meanWins": 96.49,
+        "meanWins": 96.48,
         "winPct": 56.8,
         "topPct": 0
       },
@@ -413,7 +413,7 @@
         "decisiveWins": 77,
         "coinFlips": 37,
         "decisiveLosses": 56,
-        "meanWins": 95.5,
+        "meanWins": 95.49,
         "winPct": 56.2,
         "topPct": 0
       },
@@ -423,7 +423,7 @@
         "decisiveWins": 41,
         "coinFlips": 109,
         "decisiveLosses": 20,
-        "meanWins": 95.5,
+        "meanWins": 95.51,
         "winPct": 56.2,
         "topPct": 0
       },
@@ -433,7 +433,7 @@
         "decisiveWins": 66,
         "coinFlips": 58,
         "decisiveLosses": 46,
-        "meanWins": 95.01,
+        "meanWins": 94.99,
         "winPct": 55.9,
         "topPct": 0
       },
@@ -443,7 +443,7 @@
         "decisiveWins": 56,
         "coinFlips": 78,
         "decisiveLosses": 36,
-        "meanWins": 94.98,
+        "meanWins": 95,
         "winPct": 55.9,
         "topPct": 0
       },
@@ -463,7 +463,7 @@
         "decisiveWins": 72,
         "coinFlips": 45,
         "decisiveLosses": 53,
-        "meanWins": 94.51,
+        "meanWins": 94.5,
         "winPct": 55.6,
         "topPct": 0
       },
@@ -473,7 +473,7 @@
         "decisiveWins": 67,
         "coinFlips": 55,
         "decisiveLosses": 48,
-        "meanWins": 94.5,
+        "meanWins": 94.49,
         "winPct": 55.6,
         "topPct": 0
       },
@@ -483,7 +483,7 @@
         "decisiveWins": 52,
         "coinFlips": 85,
         "decisiveLosses": 33,
-        "meanWins": 94.5,
+        "meanWins": 94.51,
         "winPct": 55.6,
         "topPct": 0
       },
@@ -493,7 +493,7 @@
         "decisiveWins": 50,
         "coinFlips": 89,
         "decisiveLosses": 31,
-        "meanWins": 94.49,
+        "meanWins": 94.48,
         "winPct": 55.6,
         "topPct": 0
       },
@@ -503,7 +503,7 @@
         "decisiveWins": 68,
         "coinFlips": 52,
         "decisiveLosses": 50,
-        "meanWins": 94,
+        "meanWins": 94.01,
         "winPct": 55.3,
         "topPct": 0
       },
@@ -543,7 +543,7 @@
         "decisiveWins": 72,
         "coinFlips": 40,
         "decisiveLosses": 58,
-        "meanWins": 92,
+        "meanWins": 92.01,
         "winPct": 54.1,
         "topPct": 0
       },
@@ -563,7 +563,7 @@
         "decisiveWins": 60,
         "coinFlips": 64,
         "decisiveLosses": 46,
-        "meanWins": 92,
+        "meanWins": 92.01,
         "winPct": 54.1,
         "topPct": 0
       },
@@ -573,7 +573,7 @@
         "decisiveWins": 66,
         "coinFlips": 51,
         "decisiveLosses": 53,
-        "meanWins": 91.5,
+        "meanWins": 91.49,
         "winPct": 53.8,
         "topPct": 0
       },
@@ -593,7 +593,7 @@
         "decisiveWins": 54,
         "coinFlips": 74,
         "decisiveLosses": 42,
-        "meanWins": 91,
+        "meanWins": 91.01,
         "winPct": 53.5,
         "topPct": 0
       },
@@ -613,7 +613,7 @@
         "decisiveWins": 65,
         "coinFlips": 51,
         "decisiveLosses": 54,
-        "meanWins": 90.49,
+        "meanWins": 90.51,
         "winPct": 53.2,
         "topPct": 0
       },
@@ -623,7 +623,7 @@
         "decisiveWins": 64,
         "coinFlips": 53,
         "decisiveLosses": 53,
-        "meanWins": 90.49,
+        "meanWins": 90.5,
         "winPct": 53.2,
         "topPct": 0
       },
@@ -643,7 +643,7 @@
         "decisiveWins": 71,
         "coinFlips": 38,
         "decisiveLosses": 61,
-        "meanWins": 90.01,
+        "meanWins": 89.99,
         "winPct": 52.9,
         "topPct": 0
       },
@@ -653,7 +653,7 @@
         "decisiveWins": 66,
         "coinFlips": 48,
         "decisiveLosses": 56,
-        "meanWins": 89.99,
+        "meanWins": 90,
         "winPct": 52.9,
         "topPct": 0
       },
@@ -663,8 +663,8 @@
         "decisiveWins": 65,
         "coinFlips": 49,
         "decisiveLosses": 56,
-        "meanWins": 89.51,
-        "winPct": 52.7,
+        "meanWins": 89.5,
+        "winPct": 52.6,
         "topPct": 0
       },
       {
@@ -673,8 +673,8 @@
         "decisiveWins": 64,
         "coinFlips": 51,
         "decisiveLosses": 55,
-        "meanWins": 89.5,
-        "winPct": 52.6,
+        "meanWins": 89.51,
+        "winPct": 52.7,
         "topPct": 0
       },
       {
@@ -683,8 +683,8 @@
         "decisiveWins": 45,
         "coinFlips": 88,
         "decisiveLosses": 37,
-        "meanWins": 89,
-        "winPct": 52.4,
+        "meanWins": 88.99,
+        "winPct": 52.3,
         "topPct": 0
       },
       {
@@ -693,7 +693,7 @@
         "decisiveWins": 43,
         "coinFlips": 92,
         "decisiveLosses": 35,
-        "meanWins": 89,
+        "meanWins": 89.02,
         "winPct": 52.4,
         "topPct": 0
       },
@@ -703,8 +703,8 @@
         "decisiveWins": 42,
         "coinFlips": 94,
         "decisiveLosses": 34,
-        "meanWins": 88.99,
-        "winPct": 52.3,
+        "meanWins": 89.02,
+        "winPct": 52.4,
         "topPct": 0
       },
       {
@@ -713,7 +713,7 @@
         "decisiveWins": 65,
         "coinFlips": 47,
         "decisiveLosses": 58,
-        "meanWins": 88.49,
+        "meanWins": 88.5,
         "winPct": 52.1,
         "topPct": 0
       },
@@ -753,7 +753,7 @@
         "decisiveWins": 65,
         "coinFlips": 45,
         "decisiveLosses": 60,
-        "meanWins": 87.51,
+        "meanWins": 87.5,
         "winPct": 51.5,
         "topPct": 0
       },
@@ -763,7 +763,7 @@
         "decisiveWins": 60,
         "coinFlips": 55,
         "decisiveLosses": 55,
-        "meanWins": 87.5,
+        "meanWins": 87.51,
         "winPct": 51.5,
         "topPct": 0
       },
@@ -773,7 +773,7 @@
         "decisiveWins": 54,
         "coinFlips": 67,
         "decisiveLosses": 49,
-        "meanWins": 87.51,
+        "meanWins": 87.5,
         "winPct": 51.5,
         "topPct": 0
       },
@@ -813,7 +813,7 @@
         "decisiveWins": 58,
         "coinFlips": 58,
         "decisiveLosses": 54,
-        "meanWins": 87.01,
+        "meanWins": 86.99,
         "winPct": 51.2,
         "topPct": 0
       },
@@ -823,7 +823,7 @@
         "decisiveWins": 51,
         "coinFlips": 72,
         "decisiveLosses": 47,
-        "meanWins": 87,
+        "meanWins": 87.02,
         "winPct": 51.2,
         "topPct": 0
       },
@@ -833,7 +833,7 @@
         "decisiveWins": 55,
         "coinFlips": 62,
         "decisiveLosses": 53,
-        "meanWins": 86.01,
+        "meanWins": 86,
         "winPct": 50.6,
         "topPct": 0
       },
@@ -843,7 +843,7 @@
         "decisiveWins": 62,
         "coinFlips": 47,
         "decisiveLosses": 61,
-        "meanWins": 85.51,
+        "meanWins": 85.5,
         "winPct": 50.3,
         "topPct": 0
       },
@@ -863,7 +863,7 @@
         "decisiveWins": 49,
         "coinFlips": 73,
         "decisiveLosses": 48,
-        "meanWins": 85.5,
+        "meanWins": 85.49,
         "winPct": 50.3,
         "topPct": 0
       },
@@ -873,7 +873,7 @@
         "decisiveWins": 61,
         "coinFlips": 48,
         "decisiveLosses": 61,
-        "meanWins": 84.99,
+        "meanWins": 85,
         "winPct": 50,
         "topPct": 0
       },
@@ -883,7 +883,7 @@
         "decisiveWins": 62,
         "coinFlips": 45,
         "decisiveLosses": 63,
-        "meanWins": 84.5,
+        "meanWins": 84.49,
         "winPct": 49.7,
         "topPct": 0
       },
@@ -903,7 +903,7 @@
         "decisiveWins": 54,
         "coinFlips": 61,
         "decisiveLosses": 55,
-        "meanWins": 84.49,
+        "meanWins": 84.51,
         "winPct": 49.7,
         "topPct": 0
       },
@@ -943,7 +943,7 @@
         "decisiveWins": 59,
         "coinFlips": 48,
         "decisiveLosses": 63,
-        "meanWins": 83,
+        "meanWins": 83.01,
         "winPct": 48.8,
         "topPct": 0
       },
@@ -953,7 +953,7 @@
         "decisiveWins": 51,
         "coinFlips": 64,
         "decisiveLosses": 55,
-        "meanWins": 83,
+        "meanWins": 82.99,
         "winPct": 48.8,
         "topPct": 0
       },
@@ -963,7 +963,7 @@
         "decisiveWins": 58,
         "coinFlips": 49,
         "decisiveLosses": 63,
-        "meanWins": 82.49,
+        "meanWins": 82.5,
         "winPct": 48.5,
         "topPct": 0
       },
@@ -973,7 +973,7 @@
         "decisiveWins": 54,
         "coinFlips": 57,
         "decisiveLosses": 59,
-        "meanWins": 82.49,
+        "meanWins": 82.5,
         "winPct": 48.5,
         "topPct": 0
       },
@@ -983,7 +983,7 @@
         "decisiveWins": 43,
         "coinFlips": 79,
         "decisiveLosses": 48,
-        "meanWins": 82.51,
+        "meanWins": 82.5,
         "winPct": 48.5,
         "topPct": 0
       },
@@ -993,7 +993,7 @@
         "decisiveWins": 64,
         "coinFlips": 36,
         "decisiveLosses": 70,
-        "meanWins": 82,
+        "meanWins": 81.99,
         "winPct": 48.2,
         "topPct": 0
       },
@@ -1053,7 +1053,7 @@
         "decisiveWins": 51,
         "coinFlips": 60,
         "decisiveLosses": 59,
-        "meanWins": 80.99,
+        "meanWins": 81,
         "winPct": 47.6,
         "topPct": 0
       },
@@ -1073,8 +1073,8 @@
         "decisiveWins": 62,
         "coinFlips": 37,
         "decisiveLosses": 71,
-        "meanWins": 80.51,
-        "winPct": 47.4,
+        "meanWins": 80.49,
+        "winPct": 47.3,
         "topPct": 0
       },
       {
@@ -1083,8 +1083,8 @@
         "decisiveWins": 60,
         "coinFlips": 41,
         "decisiveLosses": 69,
-        "meanWins": 80.51,
-        "winPct": 47.4,
+        "meanWins": 80.49,
+        "winPct": 47.3,
         "topPct": 0
       },
       {
@@ -1103,7 +1103,7 @@
         "decisiveWins": 30,
         "coinFlips": 100,
         "decisiveLosses": 40,
-        "meanWins": 79.99,
+        "meanWins": 80,
         "winPct": 47.1,
         "topPct": 0
       },
@@ -1133,7 +1133,7 @@
         "decisiveWins": 43,
         "coinFlips": 73,
         "decisiveLosses": 54,
-        "meanWins": 79.49,
+        "meanWins": 79.5,
         "winPct": 46.8,
         "topPct": 0
       },
@@ -1143,7 +1143,7 @@
         "decisiveWins": 40,
         "coinFlips": 79,
         "decisiveLosses": 51,
-        "meanWins": 79.52,
+        "meanWins": 79.5,
         "winPct": 46.8,
         "topPct": 0
       },
@@ -1153,7 +1153,7 @@
         "decisiveWins": 35,
         "coinFlips": 89,
         "decisiveLosses": 46,
-        "meanWins": 79.5,
+        "meanWins": 79.49,
         "winPct": 46.8,
         "topPct": 0
       },
@@ -1173,7 +1173,7 @@
         "decisiveWins": 54,
         "coinFlips": 50,
         "decisiveLosses": 66,
-        "meanWins": 79.01,
+        "meanWins": 79,
         "winPct": 46.5,
         "topPct": 0
       },
@@ -1183,7 +1183,7 @@
         "decisiveWins": 46,
         "coinFlips": 65,
         "decisiveLosses": 59,
-        "meanWins": 78.49,
+        "meanWins": 78.51,
         "winPct": 46.2,
         "topPct": 0
       },
@@ -1213,7 +1213,7 @@
         "decisiveWins": 46,
         "coinFlips": 61,
         "decisiveLosses": 63,
-        "meanWins": 76.5,
+        "meanWins": 76.51,
         "winPct": 45,
         "topPct": 0
       },
@@ -1223,7 +1223,7 @@
         "decisiveWins": 42,
         "coinFlips": 69,
         "decisiveLosses": 59,
-        "meanWins": 76.52,
+        "meanWins": 76.49,
         "winPct": 45,
         "topPct": 0
       },
@@ -1233,7 +1233,7 @@
         "decisiveWins": 54,
         "coinFlips": 44,
         "decisiveLosses": 72,
-        "meanWins": 76,
+        "meanWins": 75.99,
         "winPct": 44.7,
         "topPct": 0
       },
@@ -1243,7 +1243,7 @@
         "decisiveWins": 42,
         "coinFlips": 68,
         "decisiveLosses": 60,
-        "meanWins": 76,
+        "meanWins": 75.99,
         "winPct": 44.7,
         "topPct": 0
       },
@@ -1253,7 +1253,7 @@
         "decisiveWins": 42,
         "coinFlips": 68,
         "decisiveLosses": 60,
-        "meanWins": 76,
+        "meanWins": 76.01,
         "winPct": 44.7,
         "topPct": 0
       },
@@ -1283,7 +1283,7 @@
         "decisiveWins": 50,
         "coinFlips": 51,
         "decisiveLosses": 69,
-        "meanWins": 75.51,
+        "meanWins": 75.49,
         "winPct": 44.4,
         "topPct": 0
       },
@@ -1303,7 +1303,7 @@
         "decisiveWins": 44,
         "coinFlips": 63,
         "decisiveLosses": 63,
-        "meanWins": 75.48,
+        "meanWins": 75.51,
         "winPct": 44.4,
         "topPct": 0
       },
@@ -1313,7 +1313,7 @@
         "decisiveWins": 29,
         "coinFlips": 93,
         "decisiveLosses": 48,
-        "meanWins": 75.49,
+        "meanWins": 75.5,
         "winPct": 44.4,
         "topPct": 0
       },
@@ -1323,7 +1323,7 @@
         "decisiveWins": 52,
         "coinFlips": 46,
         "decisiveLosses": 72,
-        "meanWins": 75.01,
+        "meanWins": 74.99,
         "winPct": 44.1,
         "topPct": 0
       },
@@ -1333,7 +1333,7 @@
         "decisiveWins": 40,
         "coinFlips": 70,
         "decisiveLosses": 60,
-        "meanWins": 75,
+        "meanWins": 74.99,
         "winPct": 44.1,
         "topPct": 0
       },
@@ -1343,7 +1343,7 @@
         "decisiveWins": 39,
         "coinFlips": 72,
         "decisiveLosses": 59,
-        "meanWins": 75,
+        "meanWins": 74.99,
         "winPct": 44.1,
         "topPct": 0
       },
@@ -1353,7 +1353,7 @@
         "decisiveWins": 34,
         "coinFlips": 82,
         "decisiveLosses": 54,
-        "meanWins": 74.99,
+        "meanWins": 75,
         "winPct": 44.1,
         "topPct": 0
       },
@@ -1363,7 +1363,7 @@
         "decisiveWins": 49,
         "coinFlips": 51,
         "decisiveLosses": 70,
-        "meanWins": 74.51,
+        "meanWins": 74.5,
         "winPct": 43.8,
         "topPct": 0
       },
@@ -1383,7 +1383,7 @@
         "decisiveWins": 30,
         "coinFlips": 89,
         "decisiveLosses": 51,
-        "meanWins": 74.51,
+        "meanWins": 74.5,
         "winPct": 43.8,
         "topPct": 0
       },
@@ -1393,7 +1393,7 @@
         "decisiveWins": 51,
         "coinFlips": 45,
         "decisiveLosses": 74,
-        "meanWins": 73.51,
+        "meanWins": 73.5,
         "winPct": 43.2,
         "topPct": 0
       },
@@ -1413,7 +1413,7 @@
         "decisiveWins": 47,
         "coinFlips": 53,
         "decisiveLosses": 70,
-        "meanWins": 73.51,
+        "meanWins": 73.49,
         "winPct": 43.2,
         "topPct": 0
       },
@@ -1423,8 +1423,8 @@
         "decisiveWins": 48,
         "coinFlips": 48,
         "decisiveLosses": 74,
-        "meanWins": 72,
-        "winPct": 42.4,
+        "meanWins": 71.99,
+        "winPct": 42.3,
         "topPct": 0
       },
       {
@@ -1433,7 +1433,7 @@
         "decisiveWins": 53,
         "coinFlips": 37,
         "decisiveLosses": 80,
-        "meanWins": 71.51,
+        "meanWins": 71.5,
         "winPct": 42.1,
         "topPct": 0
       },
@@ -1453,7 +1453,7 @@
         "decisiveWins": 45,
         "coinFlips": 51,
         "decisiveLosses": 74,
-        "meanWins": 70.49,
+        "meanWins": 70.5,
         "winPct": 41.5,
         "topPct": 0
       },
@@ -1463,7 +1463,7 @@
         "decisiveWins": 29,
         "coinFlips": 83,
         "decisiveLosses": 58,
-        "meanWins": 70.48,
+        "meanWins": 70.5,
         "winPct": 41.5,
         "topPct": 0
       },
@@ -1483,7 +1483,7 @@
         "decisiveWins": 44,
         "coinFlips": 52,
         "decisiveLosses": 74,
-        "meanWins": 70,
+        "meanWins": 70.01,
         "winPct": 41.2,
         "topPct": 0
       },
@@ -1513,7 +1513,7 @@
         "decisiveWins": 29,
         "coinFlips": 80,
         "decisiveLosses": 61,
-        "meanWins": 69,
+        "meanWins": 68.99,
         "winPct": 40.6,
         "topPct": 0
       },
@@ -1523,7 +1523,7 @@
         "decisiveWins": 42,
         "coinFlips": 52,
         "decisiveLosses": 76,
-        "meanWins": 67.99,
+        "meanWins": 68,
         "winPct": 40,
         "topPct": 0
       },
@@ -1563,7 +1563,7 @@
         "decisiveWins": 30,
         "coinFlips": 71,
         "decisiveLosses": 69,
-        "meanWins": 65.5,
+        "meanWins": 65.51,
         "winPct": 38.5,
         "topPct": 0
       },
@@ -1573,7 +1573,7 @@
         "decisiveWins": 10,
         "coinFlips": 110,
         "decisiveLosses": 50,
-        "meanWins": 65,
+        "meanWins": 65.02,
         "winPct": 38.2,
         "topPct": 0
       },
@@ -1593,8 +1593,8 @@
         "decisiveWins": 35,
         "coinFlips": 58,
         "decisiveLosses": 77,
-        "meanWins": 64,
-        "winPct": 37.6,
+        "meanWins": 64.01,
+        "winPct": 37.7,
         "topPct": 0
       },
       {
@@ -1633,7 +1633,7 @@
         "decisiveWins": 43,
         "coinFlips": 37,
         "decisiveLosses": 90,
-        "meanWins": 61.52,
+        "meanWins": 61.5,
         "winPct": 36.2,
         "topPct": 0
       },
@@ -1643,7 +1643,7 @@
         "decisiveWins": 15,
         "coinFlips": 91,
         "decisiveLosses": 64,
-        "meanWins": 60.49,
+        "meanWins": 60.5,
         "winPct": 35.6,
         "topPct": 0
       },
@@ -1653,7 +1653,7 @@
         "decisiveWins": 36,
         "coinFlips": 48,
         "decisiveLosses": 86,
-        "meanWins": 59.99,
+        "meanWins": 60,
         "winPct": 35.3,
         "topPct": 0
       },
@@ -1673,7 +1673,7 @@
         "decisiveWins": 29,
         "coinFlips": 57,
         "decisiveLosses": 84,
-        "meanWins": 57.5,
+        "meanWins": 57.52,
         "winPct": 33.8,
         "topPct": 0
       },
@@ -1703,7 +1703,7 @@
         "decisiveWins": 29,
         "coinFlips": 45,
         "decisiveLosses": 96,
-        "meanWins": 51.5,
+        "meanWins": 51.49,
         "winPct": 30.3,
         "topPct": 0
       },

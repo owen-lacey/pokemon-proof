@@ -3,7 +3,7 @@ type: Open Decision
 title: Legendary exclusion
 description: Whether excluding PokéAPI's is_legendary and is_mythical flags is enough, given Ultra Beasts and Paradox Pokémon carry neither.
 tags: [decision, exclusions]
-status: draft
+status: stable
 generated: { by: claude-code/claude-opus-5-5, at: "2026-11-28T18:40:36Z" }
 ---
 
@@ -15,3 +15,5 @@ generated: { by: claude-code/claude-opus-5-5, at: "2026-11-28T18:40:36Z" }
 
 1. Exclude only the two flags. Simple and reproducible from PokéAPI alone.
 2. Also exclude Ultra Beasts and Paradox Pokémon. Needs a hand-kept list.
+
+**Decision (2026-11-28):** option 2. Ultra Beasts and Paradox Pokémon have legendary-level stats and can't breed, so they are excluded with the flagged species. The hand-kept list is `analysis/excluded-species.js`: 11 Ultra Beasts and 20 Paradox Pokémon. Koraidon and Miraidon are Paradox Pokémon too, but already carry `is_legendary`.

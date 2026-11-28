@@ -1,0 +1,154 @@
+rank,type,mean wins,pokémon count,pokémon
+1,flying/steel,115.49,2,Skarmory; Corviknight
+=2,flying/ground,115.5,2,Gligar; Gliscor
+=2,ground/fire,115.5,2,Numel; Camerupt
+4,ground/water,113.5,9,Wooper; Quagsire; Marshtomp; Swampert; Barboach; Whiscash; Gastrodon; Palpitoad; Seismitoad
+5,steel/dragon,112,4,Duraludon; Archaludon; Hisuian Sliggoo; Hisuian Goodra
+6,flying/water,109.5,8,Gyarados; Mantine; Wingull; Pelipper; Mantyke; Ducklett; Swanna; Cramorant
+7,steel/fairy,108.99,5,Mawile; Klefki; Tinkatink; Tinkatuff; Tinkaton
+8,ground/steel,108.99,5,Steelix; Excadrill; Alolan Diglett; Alolan Dugtrio; Galarian Stunfisk
+9,bug/steel,108.51,5,Forretress; Scizor; Escavalier; Durant; Trash Wormadam
+10,steel/water,108,1,Empoleon
+11,steel/electric,106,4,Magnemite; Magneton; Magnezone; Togedemaru
+12,steel/grass,105.99,2,Ferroseed; Ferrothorn
+13,ground/fairy,104.99,0,
+14,steel/dark,104.49,3,Pawniard; Bisharp; Kingambit
+15,ground/ice,103.99,3,Swinub; Piloswine; Mamoswine
+16,ghost/steel,103.01,4,Honedge; Doublade; Aegislash; Gholdengo
+17,water/fairy,103.01,3,Marill; Azumarill; Primarina
+18,ghost/fairy,102.99,1,Mimikyu
+19,poison/water,102.01,6,Tentacool; Tentacruel; Qwilfish; Skrelp; Mareanie; Toxapex
+20,poison/dark,101.99,7,Stunky; Skuntank; Drapion; Overqwil; Alolan Grimer; Alolan Muk; Hisuian Qwilfish
+21,fighting/dark,100,3,Scraggy; Scrafty; Pangoro
+22,electric/fairy,100.01,1,Dedenne
+23,ghost/water,99.51,4,Frillish; Jellicent; Basculegion; Female Basculegion
+24,ground/bug,99.49,2,Nincada; Sandy Wormadam
+25,fighting/steel,99.01,1,Lucario
+26,steel/fire,97.99,0,
+27,poison/electric,98,3,Toxel; Toxtricity; Low Key Toxtricity
+28,fighting/ghost,98,1,Annihilape
+29,rock/fairy,97.5,1,Carbink
+30,water/electric,97.52,3,Chinchou; Lanturn; Wash Rotom
+31,water/dragon,97.53,5,Kingdra; Dracovish; Tatsugiri; Droopy Form Tatsugiri; Stretchy Form Tatsugiri
+32,flying/fire,97.01,4,Charizard; Fletchinder; Talonflame; Oricorio
+33,poison/steel,97.01,2,Varoom; Revavroom
+34,flying/electric,97.02,5,Emolga; Wattrel; Kilowattrel; Fan Rotom; Pom-pom Oricorio
+35,rock/grass,97,2,Lileep; Cradily
+36,poison/ground,96.49,4,Nidoqueen; Nidoking; Clodsire; Paldean Wooper
+37,ground/electric,96.5,1,Stunfisk
+38,fire/water,96.49,0,
+39,ghost/electric,96.48,1,Rotom
+40,fire/fairy,96,0,
+41,rock/steel,95.49,6,Aron; Lairon; Aggron; Shieldon; Bastiodon; Probopass
+42,normal/ghost,95.51,2,Hisuian Zorua; Hisuian Zoroark
+43,fire/electric,94.99,1,Heat Rotom
+44,bug/water,95,5,Surskit; Dewpider; Araquanid; Wimpod; Golisopod
+45,steel/ice,94.5,2,Alolan Sandshrew; Alolan Sandslash
+46,normal/steel,94.5,0,
+47,rock/bug,94.49,6,Shuckle; Anorith; Armaldo; Dwebble; Crustle; Kleavor
+48,fire/dragon,94.51,1,Turtonator
+49,ground/dragon,94.48,5,Vibrava; Flygon; Gible; Gabite; Garchomp
+50,fighting/electric,94.01,2,Pawmo; Pawmot
+51,dark/fairy,93.99,3,Impidimp; Morgrem; Grimmsnarl
+52,fighting/psychic,93.5,3,Meditite; Medicham; Gallade
+53,fire/grass,93.01,1,Scovillain
+54,rock/fire,92.01,5,Magcargo; Carkol; Coalossal; Hisuian Growlithe; Hisuian Arcanine
+55,ground/ghost,92,6,Golett; Golurk; Sandygast; Palossand; Runerigus; Galarian Yamask
+56,rock/water,92.01,11,Omanyte; Omastar; Kabuto; Kabutops; Corsola; Relicanth; Tirtouga; Carracosta; Binacle; Barbaracle; Drednaw
+57,fighting/fire,91.49,7,Combusken; Blaziken; Monferno; Infernape; Pignite; Emboar; Paldean Tauros (Blaze Breed)
+58,fire/ice,91.01,0,
+59,bug/electric,91.01,4,Joltik; Galvantula; Charjabug; Vikavolt
+60,steel/psychic,90.5,5,Beldum; Metang; Metagross; Bronzor; Bronzong
+61,ghost/fire,90.51,7,Litwick; Lampent; Chandelure; Skeledirge; Ceruledge; Alolan Marowak; Hisuian Typhlosion
+62,flying/rock,90.5,17,Aerodactyl; Archen; Archeops; Minior; Orange Meteor Minior; Yellow Meteor Minior; Green Meteor Minior; Blue Meteor Minior; Indigo Meteor Minior; Violet Meteor Minior; Red Core Minior; Orange Core Minior; Yellow Core Minior; Green Core Minior; Blue Core Minior; Indigo Core Minior; Violet Core Minior
+63,water/ice,90.5,7,Dewgong; Cloyster; Lapras; Spheal; Sealeo; Walrein; Arctovish
+64,fighting/poison,89.99,4,Croagunk; Toxicroak; Sneasler; Hisuian Sneasel
+65,ice/fairy,90,1,Alolan Ninetales
+66,fighting/flying,89.5,2,Hawlucha; Flamigo
+67,fire/dark,89.51,3,Houndour; Houndoom; Incineroar
+68,normal/fairy,88.99,4,Jigglypuff; Wigglytuff; Igglybuff; Azurill
+69,ghost/psychic,89.02,0,
+70,psychic/fairy,89.02,7,Mr. Mime; Ralts; Kirlia; Gardevoir; Mime Jr.; Hatterene; Galarian Rapidash
+71,ground/rock,88.5,9,Geodude; Graveler; Golem; Onix; Rhyhorn; Rhydon; Larvitar; Pupitar; Rhyperior
+72,ghost/ice,88.5,1,Froslass
+73,poison/rock,88,2,Glimmet; Glimmora
+74,ghost/dark,88,2,Sableye; Spiritomb
+75,ground/grass,87.5,3,Torterra; Toedscool; Toedscruel
+76,flying/dark,87.51,5,Murkrow; Honchkrow; Vullaby; Mandibuzz; Bombirdier
+77,rock/electric,87.5,3,Alolan Geodude; Alolan Graveler; Alolan Golem
+78,electric/ice,87.5,2,Arctozolt; Frost Rotom
+79,flying/ice,87,1,Delibird
+80,bug/fire,87,4,Larvesta; Volcarona; Sizzlipede; Centiskorch
+81,fighting/ice,86.99,1,Crabominable
+82,psychic/dark,87.02,2,Inkay; Malamar
+83,fighting/dragon,86,2,Hakamo-o; Kommo-o
+84,fire/psychic,85.5,2,Delphox; Armarouge
+85,rock/ice,85.5,3,Amaura; Aurorus; Hisuian Avalugg
+86,ghost/dragon,85.49,3,Dreepy; Drakloak; Dragapult
+87,fighting/fairy,85,0,
+88,fighting/ground,84.49,0,
+89,poison/fire,84.5,2,Salandit; Salazzle
+90,poison/fairy,84.51,1,Galarian Weezing
+91,poison/ghost,84.5,3,Gastly; Haunter; Gengar
+92,normal/water,83.99,1,Bibarel
+93,fighting/water,83,3,Poliwrath; Quaquaval; Paldean Tauros (Aqua Breed)
+94,water/dark,83.01,6,Carvanha; Sharpedo; Crawdaunt; Greninja; Battle Bond Greninja; Hisuian Samurott
+95,normal/ground,82.99,3,Diggersby; Ursaluna; Bloodmoon Ursaluna
+96,fighting/rock,82.5,0,
+97,dragon/fairy,82.5,0,
+100,water/psychic,82,6,Slowpoke; Slowbro; Starmie; Slowking; Bruxish; Veluza
+101,rock/ghost,82,0,
+102,ground/dark,81.5,3,Sandile; Krokorok; Krookodile
+103,flying/ghost,81.5,3,Drifloon; Drifblim; Sensu Oricorio
+104,bug/ice,81,2,Snom; Frosmoth
+105,normal/fire,81,2,Litleo; Pyroar
+106,electric/dark,80.99,1,Morpeko
+107,grass/fairy,80.49,4,Cottonee; Whimsicott; Morelull; Shiinotic
+108,fighting/bug,80.49,1,Heracross
+110,normal/electric,80,2,Helioptile; Heliolisk
+111,poison/ice,79.5,0,
+112,electric/psychic,79.51,1,Alolan Raichu
+114,bug/ghost,79.5,1,Shedinja
+115,electric/dragon,79.49,1,Dracozolt
+117,flying/fairy,79,2,Togetic; Togekiss
+118,poison/psychic,78.51,2,Galarian Slowbro; Galarian Slowking
+119,ground/psychic,77.99,2,Baltoy; Claydol
+121,water/grass,76.51,3,Lotad; Lombre; Ludicolo
+122,ghost/grass,76.49,16,Phantump; Trevenant; Pumpkaboo; Gourgeist; Decidueye; Dhelmise; Bramblin; Brambleghast; Poltchageist; Sinistcha; Small Pumpkaboo; Large Pumpkaboo; Super Pumpkaboo; Small Gourgeist; Large Gourgeist; Super Gourgeist
+123,bug/fairy,75.99,2,Cutiefly; Ribombee
+=124,normal/flying,75.99,30,Pidgey; Pidgeotto; Pidgeot; Spearow; Fearow; Farfetch’d; Doduo; Dodrio; Hoothoot; Noctowl; Taillow; Swellow; Swablu; Starly; Staravia; Staraptor; Chatot; Pidove; Tranquill; Unfezant; Rufflet; Braviary; Fletchling; Pikipek; Trumbeak; Toucannon; Squawkabilly; Blue Plumage Squawkabilly; Yellow Plumage Squawkabilly; White Plumage Squawkabilly
+=124,rock/dragon,76.01,2,Tyrunt; Tyrantrum
+126,poison/dragon,76,1,Dragalge
+127,rock/dark,75.5,1,Tyranitar
+128,rock/psychic,75.49,2,Lunatone; Solrock
+129,flying/poison,75.5,3,Zubat; Golbat; Crobat
+130,normal/ice,75.51,0,
+131,normal/psychic,75.5,6,Girafarig; Oranguru; Indeedee; Wyrdeer; Farigiraf; Female Indeedee
+132,normal/rock,74.99,0,
+134,flying/dragon,74.99,5,Dragonite; Altaria; Salamence; Noibat; Noivern
+135,ice/dragon,75,3,Frigibax; Arctibax; Baxcalibur
+136,psychic/ice,74.5,4,Jynx; Smoochum; Mr. Rime; Galarian Mr. Mime
+137,dragon/dark,74.5,3,Deino; Zweilous; Hydreigon
+138,normal/dark,74.5,5,Obstagoon; Alolan Rattata; Alolan Raticate; Galarian Zigzagoon; Galarian Linoone
+139,ice/dark,73.5,2,Sneasel; Weavile
+141,flying/grass,73.49,6,Hoppip; Skiploom; Jumpluff; Tropius; Rowlet; Dartrix
+142,normal/fighting,71.99,2,Stufful; Bewear
+143,fighting/grass,71.5,4,Breloom; Chesnaught; Hisuian Lilligant; Hisuian Decidueye
+144,grass/ice,71.5,2,Snover; Abomasnow
+145,flying/bug,70.5,13,Butterfree; Scyther; Ledyba; Ledian; Yanma; Beautifly; Masquerain; Ninjask; Mothim; Combee; Vespiquen; Yanmega; Vivillon
+148,flying/psychic,70.01,7,Natu; Xatu; Woobat; Swoobat; Sigilyph; Pa’u Oricorio; Hisuian Braviary
+149,poison/grass,70,14,Bulbasaur; Ivysaur; Venusaur; Oddish; Gloom; Vileplume; Bellsprout; Weepinbell; Victreebel; Roselia; Budew; Roserade; Foongus; Amoonguss
+150,grass/electric,69.51,3,Mow Rotom; Hisuian Voltorb; Hisuian Electrode
+153,bug/dragon,67.01,0,
+154,bug/dark,65.99,1,Lokix
+155,bug/psychic,66,3,Dottler; Orbeetle; Rabsca
+156,normal/bug,65.51,0,
+158,normal/poison,64.5,2,Shroodle; Grafaiai
+159,poison/bug,64.01,12,Weedle; Kakuna; Beedrill; Venonat; Venomoth; Spinarak; Ariados; Dustox; Skorupi; Venipede; Whirlipede; Scolipede
+160,bug/grass,63.51,6,Paras; Parasect; Wormadam; Sewaddle; Swadloon; Leavanny
+161,psychic/dragon,63,0,
+163,grass/dark,61.5,4,Nuzleaf; Shiftry; Cacturne; Meowscarada
+164,normal/dragon,60.5,2,Drampa; Cyclizar
+165,grass/psychic,60,2,Exeggcute; Exeggutor
+167,grass/dragon,57.52,6,Applin; Flapple; Appletun; Dipplin; Hydrapple; Alolan Exeggutor
+169,normal/grass,52,5,Deerling; Sawsbuck; Smoliv; Dolliv; Arboliva
