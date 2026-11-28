@@ -2,7 +2,8 @@
 -- Run with: .venv/bin/python src/build_roster.py
 --
 -- Assumptions (see README / write-up):
---   * Non-legendary, non-mythical species, default form only.
+--   * Non-legendary, non-mythical species, default form only. Ultra Beasts
+--     and Paradox Pokémon (data/excluded-species.csv) are excluded too.
 --   * Each Pokémon uses the level-up moveset from the most recent
 --     main-series game it appears in (spin-offs with different battle
 --     systems are skipped). If it only appears in a spin-off, that is used.
@@ -81,6 +82,7 @@ WITH eligible AS (
     FROM pokemon p
     JOIN pokemon_species s ON s.id = p.species_id
     WHERE p.is_default AND NOT s.is_legendary AND NOT s.is_mythical
+      AND s.identifier NOT IN (SELECT species FROM excluded_species)
 ),
 games_with_levelup AS (
     SELECT DISTINCT pm.pokemon_id, g.version_group_id, g.identifier,

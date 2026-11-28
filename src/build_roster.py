@@ -11,6 +11,7 @@ import duckdb
 ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "data" / "pokemon.duckdb"
 SQL = Path(__file__).with_name("build_roster.sql")
+EXCLUDED = ROOT / "data" / "excluded-species.csv"  # Ultra Beasts and Paradox Pokémon
 
 
 def build(con, progress=None) -> None:
@@ -19,6 +20,8 @@ def build(con, progress=None) -> None:
     `progress` optionally wraps the list of SQL statements (e.g. tqdm) so
     each table shows up as a step.
     """
+    con.execute("CREATE OR REPLACE TABLE excluded_species AS "
+                "SELECT * FROM read_csv(?, header=true)", [str(EXCLUDED)])
     statements = con.extract_statements(SQL.read_text())
     for stmt in (progress(statements, desc="building tables", unit="table")
                  if progress else statements):
