@@ -1,0 +1,176 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "title": {
+  "text": "Perfect-Pok\u00e9mon search: champion strength over time",
+  "subtitle": "Win rate against the real Pok\u00e9mon. Dashed line: the best real Pok\u00e9mon (dragonite, 95.5%)."
+ },
+ "width": 480,
+ "height": 260,
+ "layer": [
+  {
+   "data": {
+    "values": [
+     {
+      "candidate": 1,
+      "win_rate": 0.2432,
+      "champion": 1,
+      "types": "grass",
+      "ability": "iron-fist",
+      "moves": "glaciate; brick-break; eruption; shadow-ball",
+      "stats": "77 / 52 / 8 / 63 / 7 / 199"
+     },
+     {
+      "candidate": 2,
+      "win_rate": 0.5261,
+      "champion": 2,
+      "types": "water",
+      "ability": "hustle",
+      "moves": "stone-edge; luster-purge; feint; hydro-cannon",
+      "stats": "107 / 51 / 123 / 49 / 44 / 32"
+     },
+     {
+      "candidate": 31,
+      "win_rate": 0.5717,
+      "champion": 3,
+      "types": "psychic",
+      "ability": "thick-fat",
+      "moves": "origin-pulse; poison-sting; flamethrower; fly",
+      "stats": "62 / 25 / 102 / 130 / 80 / 7"
+     },
+     {
+      "candidate": 62,
+      "win_rate": 0.5881,
+      "champion": 4,
+      "types": "psychic",
+      "ability": "quick-draw",
+      "moves": "acid-spray; luster-purge; boomburst; fusion-bolt",
+      "stats": "33 / 43 / 52 / 161 / 93 / 24"
+     },
+     {
+      "candidate": 98,
+      "win_rate": 0.6202,
+      "champion": 5,
+      "types": "bug",
+      "ability": "huge-power",
+      "moves": "rock-slide; flame-wheel; zing-zap; bubble",
+      "stats": "17 / 59 / 84 / 14 / 100 / 132"
+     },
+     {
+      "candidate": 222,
+      "win_rate": 0.6445,
+      "champion": 6,
+      "types": "flying/ground",
+      "ability": "fur-coat",
+      "moves": "bubble-beam; dynamax-cannon; energy-ball; triple-kick",
+      "stats": "106 / 8 / 13 / 200 / 35 / 44"
+     },
+     {
+      "candidate": 984,
+      "win_rate": 0.7854,
+      "champion": 8,
+      "types": "ghost",
+      "ability": "teravolt",
+      "moves": "fire-pledge; throat-chop; astral-barrage; hyperspace-hole",
+      "stats": "102 / 8 / 72 / 84 / 60 / 80"
+     },
+     {
+      "candidate": 2159,
+      "win_rate": 0.8369,
+      "champion": 9,
+      "types": "normal",
+      "ability": "disguise",
+      "moves": "signal-beam; outrage; mud-bomb; crabhammer",
+      "stats": "58 / 124 / 107 / 14 / 96 / 7"
+     }
+    ]
+   },
+   "mark": {
+    "type": "line",
+    "interpolate": "step-after",
+    "strokeWidth": 2,
+    "color": "#2370cd",
+    "point": {
+     "size": 60,
+     "filled": true
+    }
+   },
+   "encoding": {
+    "x": {
+     "field": "candidate",
+     "type": "quantitative",
+     "title": "Candidates tried"
+    },
+    "y": {
+     "field": "win_rate",
+     "type": "quantitative",
+     "title": "Champion's win rate",
+     "axis": {
+      "format": ".0%"
+     },
+     "scale": {
+      "zero": false
+     }
+    },
+    "tooltip": [
+     {
+      "field": "champion"
+     },
+     {
+      "field": "candidate"
+     },
+     {
+      "field": "types"
+     },
+     {
+      "field": "ability"
+     },
+     {
+      "field": "stats",
+      "title": "base HP/Atk/Def/SpA/SpD/Spe"
+     },
+     {
+      "field": "moves"
+     },
+     {
+      "field": "win_rate",
+      "format": ".1%"
+     }
+    ]
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "best": 0.9545
+     }
+    ]
+   },
+   "mark": {
+    "type": "rule",
+    "strokeDash": [
+     4,
+     4
+    ],
+    "color": "#666666"
+   },
+   "encoding": {
+    "y": {
+     "field": "best",
+     "type": "quantitative"
+    }
+   }
+  }
+ ],
+ "config": {
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "titleColor": "#666666",
+   "gridColor": "#e7e7e7",
+   "domainColor": "#c2c2c2"
+  }
+ }
+}

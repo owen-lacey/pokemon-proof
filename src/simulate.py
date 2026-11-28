@@ -123,43 +123,51 @@ def load(con, rule=RULE):
     rows_of = {}
     for i, p in enumerate(E["pokemon_id"]):
         rows_of.setdefault(int(p), []).append(i)
-    flag_cols = list(MOVE_FLAG_COLUMNS.items())
     moves = con.execute(
-        f"""SELECT ms.pokemon_id, ms.slot, mi.power, mi.accuracy, mi.priority,
-                   mi.damage_class, mi.type_id, mi.kind, mi.costs_half_hp,
-                   mi.min_hits, mi.max_hits, mi.hit_mult, mi.escalating_hits,
-                   mi.drain, mi.crit_stage, mi.always_crit,
-                   {', '.join(f'mi.{c}' for _, c in flag_cols)}
+        f"""SELECT ms.pokemon_id, ms.slot, {MOVE_COLUMNS}
             FROM moveset ms JOIN move_info mi USING (move_id)
             WHERE ms.rule = ?""",
         [rule],
     ).fetchall()
-    for row in moves:
-        (p, slot, power, acc, prio, dclass, mtype, kind, half_hp,
-         mn, mx, hm, esc, drain, crit_stage, always_crit) = row[:16]
-        # Moves that cost the user half its HP are never chosen: spamming
-        # them would knock the user out in two turns.
-        kc = 0 if half_hp else KIND[kind]
-        k = slot - 1
+    for p, slot, *move in moves:
         for i in rows_of.get(int(p), []):
-            E["mv_kind"][i, k] = kc
-            if kc == 0:
-                continue
-            E["mv_power"][i, k], E["mv_acc"][i, k], E["mv_prio"][i, k] = power, acc, prio
-            E["mv_phys"][i, k] = dclass == "physical"
-            E["mv_type"][i, k] = tpos[mtype]
-            E["mv_min_hits"][i, k], E["mv_max_hits"][i, k] = mn, mx
-            E["mv_hit_mult"][i, k], E["mv_esc"][i, k] = hm, esc
-            E["mv_drain"][i, k], E["mv_crit_stage"][i, k] = drain, crit_stage
-            E["mv_always_crit"][i, k] = always_crit
-            for (flag, _), val in zip(flag_cols, row[16:]):
-                E["mv_flag"][i, k, FLAG[flag]] = bool(val)
-            E["mv_flag"][i, k, FLAG["recoil"]] = drain < 0
+            set_move(E, i, slot - 1, move, tpos)
 
     E.update(AB.ability_arrays(E["ability"], tname, none + 1))
     consts = {"chart": chart, "NORMAL": tname["normal"], "FIGHTING": tname["fighting"],
-              "FLYING": tname["flying"], "GHOST": tname["ghost"], "WATER": tname["water"]}
+              "FLYING": tname["flying"], "GHOST": tname["ghost"], "WATER": tname["water"],
+              "tpos": tpos, "tname": tname, "n_types": none + 1}
     return E, consts
+
+
+# move_info columns that set_move() reads, in order
+MOVE_COLUMNS = ", ".join(
+    ["mi.power", "mi.accuracy", "mi.priority", "mi.damage_class", "mi.type_id", "mi.kind",
+     "mi.costs_half_hp", "mi.min_hits", "mi.max_hits", "mi.hit_mult", "mi.escalating_hits",
+     "mi.drain", "mi.crit_stage", "mi.always_crit"]
+    + [f"mi.{c}" for c in MOVE_FLAG_COLUMNS.values()])
+
+
+def set_move(E, i, k, move, tpos):
+    """Fill move slot k of entrant row i from a move_info row (MOVE_COLUMNS order)."""
+    (power, acc, prio, dclass, mtype, kind, half_hp,
+     mn, mx, hm, esc, drain, crit_stage, always_crit) = move[:14]
+    # Moves that cost the user half its HP are never chosen: spamming
+    # them would knock the user out in two turns.
+    kc = 0 if half_hp else KIND[kind]
+    E["mv_kind"][i, k] = kc
+    if kc == 0:
+        return
+    E["mv_power"][i, k], E["mv_acc"][i, k], E["mv_prio"][i, k] = power, acc, prio
+    E["mv_phys"][i, k] = dclass == "physical"
+    E["mv_type"][i, k] = tpos[mtype]
+    E["mv_min_hits"][i, k], E["mv_max_hits"][i, k] = mn, mx
+    E["mv_hit_mult"][i, k], E["mv_esc"][i, k] = hm, esc
+    E["mv_drain"][i, k], E["mv_crit_stage"][i, k] = drain, crit_stage
+    E["mv_always_crit"][i, k] = always_crit
+    for flag, val in zip(MOVE_FLAG_COLUMNS, move[14:]):
+        E["mv_flag"][i, k, FLAG[flag]] = bool(val)
+    E["mv_flag"][i, k, FLAG["recoil"]] = drain < 0
 
 
 # ----------------------------------------------------------------------

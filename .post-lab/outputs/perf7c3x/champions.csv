@@ -1,0 +1,9 @@
+champion,candidate,crowned,types,ability,hp,atk,def,spa,spd,spe,stat_total,moves,field_win_rate,opponents_beaten,real_leaderboard_rank,previous_champion,vs_previous_w_l_d
+9,2159,2026-11-28 22:43:45,normal,disguise,58,124,107,14,96,7,406,signal-beam; outrage; mud-bomb; crabhammer,0.8369,1907,46,984,100-0-0
+8,984,2026-11-28 22:31:07,ghost,teravolt,102,8,72,84,60,80,406,fire-pledge; throat-chop; astral-barrage; hyperspace-hole,0.7854,1772,102,222,98-2-0
+6,222,2026-11-28 22:22:35,flying/ground,fur-coat,106,8,13,200,35,44,406,bubble-beam; dynamax-cannon; energy-ball; triple-kick,0.6445,1438,319,98,92-8-0
+5,98,2026-11-28 22:21:16,bug,huge-power,17,59,84,14,100,132,406,rock-slide; flame-wheel; zing-zap; bubble,0.6202,1407,350,62,53-47-0
+4,62,2026-11-28 22:20:55,psychic,quick-draw,33,43,52,161,93,24,406,acid-spray; luster-purge; boomburst; fusion-bolt,0.5881,1221,398,31,100-0-0
+3,31,2026-11-28 22:20:36,psychic,thick-fat,62,25,102,130,80,7,406,origin-pulse; poison-sting; flamethrower; fly,0.5717,1362,419,2,59-41-0
+2,2,2026-11-28 22:20:17,water,hustle,107,51,123,49,44,32,406,stone-edge; luster-purge; feint; hydro-cannon,0.5261,1207,469,1,92-8-0
+1,1,2026-11-28 22:20:16,grass,iron-fist,77,52,8,63,7,199,406,glaciate; brick-break; eruption; shadow-ball,0.2432,536,765,,
