@@ -1,0 +1,2137 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "width": 700,
+ "height": 500,
+ "params": [
+  {
+   "name": "typeFilter",
+   "value": "all",
+   "bind": {
+    "input": "select",
+    "options": [
+     "all",
+     "bug",
+     "dark",
+     "dragon",
+     "electric",
+     "fairy",
+     "fighting",
+     "fire",
+     "flying",
+     "ghost",
+     "grass",
+     "ground",
+     "ice",
+     "normal",
+     "poison",
+     "psychic",
+     "rock",
+     "steel",
+     "water"
+    ],
+    "name": "Type: "
+   }
+  },
+  {
+   "name": "minCount",
+   "value": 1,
+   "bind": {
+    "input": "range",
+    "min": 1,
+    "max": 10,
+    "step": 1,
+    "name": "Min Pokémon with this type: "
+   }
+  }
+ ],
+ "data": {
+  "values": [
+   {
+    "type": "bug/ground",
+    "type win %": 58.5,
+    "type percentile": 85,
+    "best pokémon": "nincada",
+    "ability": "compound-eyes",
+    "best win %": 6.3,
+    "pokémon percentile": 0,
+    "gap": -85,
+    "pokémon count": 1,
+    "extreme": true
+   },
+   {
+    "type": "ground/ice",
+    "type win %": 61.2,
+    "type percentile": 91,
+    "best pokémon": "mamoswine",
+    "ability": "thick-fat",
+    "best win %": 64,
+    "pokémon percentile": 13,
+    "gap": -78,
+    "pokémon count": 3,
+    "extreme": true
+   },
+   {
+    "type": "fairy/rock",
+    "type win %": 57.4,
+    "type percentile": 81,
+    "best pokémon": "carbink",
+    "ability": "sturdy",
+    "best win %": 51.6,
+    "pokémon percentile": 4,
+    "gap": -77,
+    "pokémon count": 1,
+    "extreme": true
+   },
+   {
+    "type": "electric/fairy",
+    "type win %": 58.8,
+    "type percentile": 86,
+    "best pokémon": "dedenne",
+    "ability": "pickup",
+    "best win %": 62.1,
+    "pokémon percentile": 10,
+    "gap": -76,
+    "pokémon count": 1,
+    "extreme": true
+   },
+   {
+    "type": "ground/water",
+    "type win %": 66.8,
+    "type percentile": 98,
+    "best pokémon": "swampert",
+    "ability": "torrent",
+    "best win %": 71.6,
+    "pokémon percentile": 29,
+    "gap": -69,
+    "pokémon count": 9,
+    "extreme": true
+   },
+   {
+    "type": "flying/ground",
+    "type win %": 67.9,
+    "type percentile": 99,
+    "best pokémon": "gliscor",
+    "ability": "hyper-cutter",
+    "best win %": 73.8,
+    "pokémon percentile": 35,
+    "gap": -64,
+    "pokémon count": 2,
+    "extreme": true
+   },
+   {
+    "type": "electric/water",
+    "type win %": 57.4,
+    "type percentile": 81,
+    "best pokémon": "lanturn",
+    "ability": "volt-absorb",
+    "best win %": 66,
+    "pokémon percentile": 17,
+    "gap": -64,
+    "pokémon count": 2,
+    "extreme": true
+   },
+   {
+    "type": "electric/ground",
+    "type win %": 56.8,
+    "type percentile": 76,
+    "best pokémon": "stunfisk",
+    "ability": "limber",
+    "best win %": 64,
+    "pokémon percentile": 14,
+    "gap": -62,
+    "pokémon count": 1,
+    "extreme": true
+   },
+   {
+    "type": "fire/rock",
+    "type win %": 54.1,
+    "type percentile": 68,
+    "best pokémon": "magcargo",
+    "ability": "weak-armor",
+    "best win %": 59.4,
+    "pokémon percentile": 7,
+    "gap": -61,
+    "pokémon count": 3,
+    "extreme": true
+   },
+   {
+    "type": "fire/ground",
+    "type win %": 67.9,
+    "type percentile": 99,
+    "best pokémon": "camerupt",
+    "ability": "solid-rock",
+    "best win %": 76,
+    "pokémon percentile": 39,
+    "gap": -60,
+    "pokémon count": 2,
+    "extreme": true
+   },
+   {
+    "type": "steel/water",
+    "type win %": 63.5,
+    "type percentile": 94,
+    "best pokémon": "empoleon",
+    "ability": "torrent",
+    "best win %": 74.2,
+    "pokémon percentile": 36,
+    "gap": -58,
+    "pokémon count": 1,
+    "extreme": true
+   },
+   {
+    "type": "grass/rock",
+    "type win %": 57.1,
+    "type percentile": 79,
+    "best pokémon": "cradily",
+    "ability": "storm-drain",
+    "best win %": 69.8,
+    "pokémon percentile": 24,
+    "gap": -55,
+    "pokémon count": 2,
+    "extreme": true
+   },
+   {
+    "type": "electric/ghost",
+    "type win %": 56.8,
+    "type percentile": 76,
+    "best pokémon": "rotom",
+    "ability": "levitate",
+    "best win %": 68.4,
+    "pokémon percentile": 22,
+    "gap": -54,
+    "pokémon count": 1,
+    "extreme": false
+   },
+   {
+    "type": "fairy/normal",
+    "type win %": 52.3,
+    "type percentile": 59,
+    "best pokémon": "wigglytuff",
+    "ability": "competitive",
+    "best win %": 55.8,
+    "pokémon percentile": 5,
+    "gap": -54,
+    "pokémon count": 4,
+    "extreme": false
+   },
+   {
+    "type": "ghost/ice",
+    "type win %": 52.1,
+    "type percentile": 58,
+    "best pokémon": "froslass",
+    "ability": "cursed-body",
+    "best win %": 57.9,
+    "pokémon percentile": 6,
+    "gap": -52,
+    "pokémon count": 1,
+    "extreme": false
+   },
+   {
+    "type": "flying/ice",
+    "type win %": 51.2,
+    "type percentile": 53,
+    "best pokémon": "delibird",
+    "ability": "hustle",
+    "best win %": 31.8,
+    "pokémon percentile": 1,
+    "gap": -52,
+    "pokémon count": 1,
+    "extreme": false
+   },
+   {
+    "type": "rock/steel",
+    "type win %": 56.2,
+    "type percentile": 75,
+    "best pokémon": "probopass",
+    "ability": "sturdy",
+    "best win %": 71.4,
+    "pokémon percentile": 28,
+    "gap": -47,
+    "pokémon count": 6,
+    "extreme": false
+   },
+   {
+    "type": "normal/water",
+    "type win %": 49.4,
+    "type percentile": 47,
+    "best pokémon": "bibarel",
+    "ability": "moody",
+    "best win %": 43.2,
+    "pokémon percentile": 2,
+    "gap": -45,
+    "pokémon count": 1,
+    "extreme": false
+   },
+   {
+    "type": "electric/ice",
+    "type win %": 51.5,
+    "type percentile": 55,
+    "best pokémon": "arctozolt",
+    "ability": "volt-absorb",
+    "best win %": 63.3,
+    "pokémon percentile": 13,
+    "gap": -42,
+    "pokémon count": 1,
+    "extreme": false
+   },
+   {
+    "type": "fire/poison",
+    "type win %": 49.7,
+    "type percentile": 48,
+    "best pokémon": "salazzle",
+    "ability": "corrosion",
+    "best win %": 60.9,
+    "pokémon percentile": 8,
+    "gap": -40,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "ghost/ground",
+    "type win %": 54.1,
+    "type percentile": 68,
+    "best pokémon": "golurk",
+    "ability": "iron-fist",
+    "best win %": 71.7,
+    "pokémon percentile": 29,
+    "gap": -39,
+    "pokémon count": 5,
+    "extreme": false
+   },
+   {
+    "type": "poison/water",
+    "type win %": 60,
+    "type percentile": 88,
+    "best pokémon": "tentacruel",
+    "ability": "clear-body",
+    "best win %": 77.9,
+    "pokémon percentile": 50,
+    "gap": -38,
+    "pokémon count": 6,
+    "extreme": false
+   },
+   {
+    "type": "electric/flying",
+    "type win %": 57.1,
+    "type percentile": 79,
+    "best pokémon": "kilowattrel",
+    "ability": "volt-absorb",
+    "best win %": 76.6,
+    "pokémon percentile": 41,
+    "gap": -38,
+    "pokémon count": 3,
+    "extreme": false
+   },
+   {
+    "type": "dark/fairy",
+    "type win %": 55.3,
+    "type percentile": 71,
+    "best pokémon": "grimmsnarl",
+    "ability": "pickpocket",
+    "best win %": 73.6,
+    "pokémon percentile": 34,
+    "gap": -37,
+    "pokémon count": 3,
+    "extreme": false
+   },
+   {
+    "type": "dark/ghost",
+    "type win %": 51.8,
+    "type percentile": 57,
+    "best pokémon": "spiritomb",
+    "ability": "infiltrator",
+    "best win %": 68.1,
+    "pokémon percentile": 20,
+    "gap": -37,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "fairy/ghost",
+    "type win %": 60.6,
+    "type percentile": 90,
+    "best pokémon": "mimikyu-disguised",
+    "ability": "disguise",
+    "best win %": 78.1,
+    "pokémon percentile": 54,
+    "gap": -36,
+    "pokémon count": 1,
+    "extreme": false
+   },
+   {
+    "type": "rock/water",
+    "type win %": 54.1,
+    "type percentile": 68,
+    "best pokémon": "drednaw",
+    "ability": "strong-jaw",
+    "best win %": 73.3,
+    "pokémon percentile": 33,
+    "gap": -35,
+    "pokémon count": 11,
+    "extreme": false
+   },
+   {
+    "type": "dark/electric",
+    "type win %": 47.6,
+    "type percentile": 40,
+    "best pokémon": "morpeko-full-belly",
+    "ability": "hunger-switch",
+    "best win %": 58.4,
+    "pokémon percentile": 6,
+    "gap": -34,
+    "pokémon count": 1,
+    "extreme": false
+   },
+   {
+    "type": "bug/ghost",
+    "type win %": 46.8,
+    "type percentile": 35,
+    "best pokémon": "shedinja",
+    "ability": "wonder-guard",
+    "best win %": 35.8,
+    "pokémon percentile": 1,
+    "gap": -34,
+    "pokémon count": 1,
+    "extreme": false
+   },
+   {
+    "type": "flying/steel",
+    "type win %": 67.9,
+    "type percentile": 99,
+    "best pokémon": "corviknight",
+    "ability": "mirror-armor",
+    "best win %": 81.3,
+    "pokémon percentile": 66,
+    "gap": -33,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "ground/steel",
+    "type win %": 64.1,
+    "type percentile": 95,
+    "best pokémon": "excadrill",
+    "ability": "mold-breaker",
+    "best win %": 80.4,
+    "pokémon percentile": 64,
+    "gap": -31,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "flying/ghost",
+    "type win %": 47.9,
+    "type percentile": 42,
+    "best pokémon": "drifblim",
+    "ability": "unburden",
+    "best win %": 62.5,
+    "pokémon percentile": 11,
+    "gap": -31,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "ice/rock",
+    "type win %": 50.3,
+    "type percentile": 50,
+    "best pokémon": "aurorus",
+    "ability": "refrigerate",
+    "best win %": 68.9,
+    "pokémon percentile": 22,
+    "gap": -28,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "fighting/steel",
+    "type win %": 58.2,
+    "type percentile": 84,
+    "best pokémon": "lucario",
+    "ability": "steadfast",
+    "best win %": 78.9,
+    "pokémon percentile": 57,
+    "gap": -27,
+    "pokémon count": 1,
+    "extreme": false
+   },
+   {
+    "type": "grass/water",
+    "type win %": 45,
+    "type percentile": 30,
+    "best pokémon": "ludicolo",
+    "ability": "own-tempo",
+    "best win %": 46.7,
+    "pokémon percentile": 3,
+    "gap": -27,
+    "pokémon count": 3,
+    "extreme": false
+   },
+   {
+    "type": "dragon/fire",
+    "type win %": 55.6,
+    "type percentile": 73,
+    "best pokémon": "turtonator",
+    "ability": "shell-armor",
+    "best win %": 77.5,
+    "pokémon percentile": 48,
+    "gap": -25,
+    "pokémon count": 1,
+    "extreme": false
+   },
+   {
+    "type": "dragon/electric",
+    "type win %": 46.8,
+    "type percentile": 35,
+    "best pokémon": "dracozolt",
+    "ability": "hustle",
+    "best win %": 62,
+    "pokémon percentile": 10,
+    "gap": -25,
+    "pokémon count": 1,
+    "extreme": false
+   },
+   {
+    "type": "fire/grass",
+    "type win %": 54.7,
+    "type percentile": 69,
+    "best pokémon": "scovillain",
+    "ability": "moody",
+    "best win %": 76.9,
+    "pokémon percentile": 45,
+    "gap": -24,
+    "pokémon count": 1,
+    "extreme": false
+   },
+   {
+    "type": "dark/steel",
+    "type win %": 61.5,
+    "type percentile": 92,
+    "best pokémon": "kingambit",
+    "ability": "defiant",
+    "best win %": 82.7,
+    "pokémon percentile": 70,
+    "gap": -22,
+    "pokémon count": 3,
+    "extreme": false
+   },
+   {
+    "type": "bug/steel",
+    "type win %": 63.8,
+    "type percentile": 94,
+    "best pokémon": "scizor",
+    "ability": "technician",
+    "best win %": 83.3,
+    "pokémon percentile": 73,
+    "gap": -21,
+    "pokémon count": 4,
+    "extreme": false
+   },
+   {
+    "type": "fire/flying",
+    "type win %": 57.1,
+    "type percentile": 79,
+    "best pokémon": "charizard",
+    "ability": "blaze",
+    "best win %": 79,
+    "pokémon percentile": 58,
+    "gap": -21,
+    "pokémon count": 4,
+    "extreme": false
+   },
+   {
+    "type": "flying/rock",
+    "type win %": 53.2,
+    "type percentile": 64,
+    "best pokémon": "aerodactyl",
+    "ability": "pressure",
+    "best win %": 76.6,
+    "pokémon percentile": 43,
+    "gap": -21,
+    "pokémon count": 4,
+    "extreme": false
+   },
+   {
+    "type": "ghost/poison",
+    "type win %": 49.7,
+    "type percentile": 48,
+    "best pokémon": "gengar",
+    "ability": "cursed-body",
+    "best win %": 70.9,
+    "pokémon percentile": 27,
+    "gap": -21,
+    "pokémon count": 3,
+    "extreme": false
+   },
+   {
+    "type": "ground/psychic",
+    "type win %": 45.9,
+    "type percentile": 32,
+    "best pokémon": "claydol",
+    "ability": "levitate",
+    "best win %": 63.3,
+    "pokémon percentile": 12,
+    "gap": -20,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "flying",
+    "type win %": 44.1,
+    "type percentile": 23,
+    "best pokémon": "corvisquire",
+    "ability": "keen-eye",
+    "best win %": 45.3,
+    "pokémon percentile": 3,
+    "gap": -20,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "fairy/water",
+    "type win %": 60.6,
+    "type percentile": 90,
+    "best pokémon": "primarina",
+    "ability": "torrent",
+    "best win %": 83.3,
+    "pokémon percentile": 72,
+    "gap": -18,
+    "pokémon count": 3,
+    "extreme": false
+   },
+   {
+    "type": "dragon/water",
+    "type win %": 57.4,
+    "type percentile": 81,
+    "best pokémon": "kingdra",
+    "ability": "sniper",
+    "best win %": 80,
+    "pokémon percentile": 63,
+    "gap": -18,
+    "pokémon count": 3,
+    "extreme": false
+   },
+   {
+    "type": "dark/flying",
+    "type win %": 51.5,
+    "type percentile": 55,
+    "best pokémon": "mandibuzz",
+    "ability": "big-pecks",
+    "best win %": 74.2,
+    "pokémon percentile": 37,
+    "gap": -18,
+    "pokémon count": 5,
+    "extreme": false
+   },
+   {
+    "type": "electric/normal",
+    "type win %": 47.1,
+    "type percentile": 37,
+    "best pokémon": "heliolisk",
+    "ability": "solar-power",
+    "best win %": 67,
+    "pokémon percentile": 19,
+    "gap": -18,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "dark/fighting",
+    "type win %": 58.8,
+    "type percentile": 86,
+    "best pokémon": "scrafty",
+    "ability": "intimidate",
+    "best win %": 81.9,
+    "pokémon percentile": 69,
+    "gap": -17,
+    "pokémon count": 3,
+    "extreme": false
+   },
+   {
+    "type": "grass/ground",
+    "type win %": 51.5,
+    "type percentile": 55,
+    "best pokémon": "torterra",
+    "ability": "overgrow",
+    "best win %": 75.5,
+    "pokémon percentile": 38,
+    "gap": -17,
+    "pokémon count": 3,
+    "extreme": false
+   },
+   {
+    "type": "bug/ice",
+    "type win %": 47.6,
+    "type percentile": 40,
+    "best pokémon": "frosmoth",
+    "ability": "ice-scales",
+    "best win %": 70,
+    "pokémon percentile": 25,
+    "gap": -15,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "poison/steel",
+    "type win %": 57.1,
+    "type percentile": 79,
+    "best pokémon": "revavroom",
+    "ability": "filter",
+    "best win %": 80.7,
+    "pokémon percentile": 65,
+    "gap": -14,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "grass/steel",
+    "type win %": 62.3,
+    "type percentile": 92,
+    "best pokémon": "ferrothorn",
+    "ability": "iron-barbs",
+    "best win %": 84.8,
+    "pokémon percentile": 80,
+    "gap": -12,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "electric/poison",
+    "type win %": 57.6,
+    "type percentile": 83,
+    "best pokémon": "toxtricity-amped",
+    "ability": "punk-rock",
+    "best win %": 83.2,
+    "pokémon percentile": 71,
+    "gap": -12,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "fighting/poison",
+    "type win %": 52.9,
+    "type percentile": 62,
+    "best pokémon": "sneasler",
+    "ability": "pressure",
+    "best win %": 78,
+    "pokémon percentile": 50,
+    "gap": -12,
+    "pokémon count": 3,
+    "extreme": false
+   },
+   {
+    "type": "bug/fairy",
+    "type win %": 44.7,
+    "type percentile": 28,
+    "best pokémon": "ribombee",
+    "ability": "honey-gather",
+    "best win %": 65.5,
+    "pokémon percentile": 16,
+    "gap": -12,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "fairy/grass",
+    "type win %": 47.3,
+    "type percentile": 38,
+    "best pokémon": "whimsicott",
+    "ability": "infiltrator",
+    "best win %": 70.5,
+    "pokémon percentile": 27,
+    "gap": -11,
+    "pokémon count": 4,
+    "extreme": false
+   },
+   {
+    "type": "dark/ice",
+    "type win %": 43.2,
+    "type percentile": 19,
+    "best pokémon": "weavile",
+    "ability": "pressure",
+    "best win %": 60,
+    "pokémon percentile": 8,
+    "gap": -11,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "fairy/steel",
+    "type win %": 64.1,
+    "type percentile": 95,
+    "best pokémon": "tinkaton",
+    "ability": "mold-breaker",
+    "best win %": 85.9,
+    "pokémon percentile": 85,
+    "gap": -10,
+    "pokémon count": 5,
+    "extreme": false
+   },
+   {
+    "type": "electric/steel",
+    "type win %": 62.4,
+    "type percentile": 93,
+    "best pokémon": "magnezone",
+    "ability": "analytic",
+    "best win %": 85.8,
+    "pokémon percentile": 84,
+    "gap": -9,
+    "pokémon count": 4,
+    "extreme": false
+   },
+   {
+    "type": "psychic/rock",
+    "type win %": 44.4,
+    "type percentile": 26,
+    "best pokémon": "lunatone",
+    "ability": "levitate",
+    "best win %": 66.4,
+    "pokémon percentile": 18,
+    "gap": -8,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "fighting/flying",
+    "type win %": 52.6,
+    "type percentile": 61,
+    "best pokémon": "hawlucha",
+    "ability": "mold-breaker",
+    "best win %": 78.2,
+    "pokémon percentile": 55,
+    "gap": -6,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "ground/rock",
+    "type win %": 52.1,
+    "type percentile": 58,
+    "best pokémon": "rhyperior",
+    "ability": "solid-rock",
+    "best win %": 78.1,
+    "pokémon percentile": 52,
+    "gap": -6,
+    "pokémon count": 9,
+    "extreme": false
+   },
+   {
+    "type": "flying/poison",
+    "type win %": 44.4,
+    "type percentile": 26,
+    "best pokémon": "crobat",
+    "ability": "inner-focus",
+    "best win %": 67.5,
+    "pokémon percentile": 20,
+    "gap": -6,
+    "pokémon count": 3,
+    "extreme": false
+   },
+   {
+    "type": "flying/water",
+    "type win %": 64.4,
+    "type percentile": 97,
+    "best pokémon": "gyarados",
+    "ability": "intimidate",
+    "best win %": 90,
+    "pokémon percentile": 94,
+    "gap": -3,
+    "pokémon count": 8,
+    "extreme": false
+   },
+   {
+    "type": "dark/psychic",
+    "type win %": 51.2,
+    "type percentile": 53,
+    "best pokémon": "malamar",
+    "ability": "contrary",
+    "best win %": 78,
+    "pokémon percentile": 51,
+    "gap": -2,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "dark/poison",
+    "type win %": 60,
+    "type percentile": 88,
+    "best pokémon": "overqwil",
+    "ability": "intimidate",
+    "best win %": 86.7,
+    "pokémon percentile": 87,
+    "gap": -1,
+    "pokémon count": 4,
+    "extreme": false
+   },
+   {
+    "type": "ghost/steel",
+    "type win %": 60.6,
+    "type percentile": 90,
+    "best pokémon": "gholdengo",
+    "ability": "good-as-gold",
+    "best win %": 87.2,
+    "pokémon percentile": 90,
+    "gap": 0,
+    "pokémon count": 4,
+    "extreme": false
+   },
+   {
+    "type": "grass/ice",
+    "type win %": 42.1,
+    "type percentile": 16,
+    "best pokémon": "abomasnow",
+    "ability": "soundproof",
+    "best win %": 65.7,
+    "pokémon percentile": 17,
+    "gap": 1,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "normal/poison",
+    "type win %": 37.9,
+    "type percentile": 8,
+    "best pokémon": "grafaiai",
+    "ability": "poison-touch",
+    "best win %": 61.6,
+    "pokémon percentile": 9,
+    "gap": 1,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "dragon/steel",
+    "type win %": 65.9,
+    "type percentile": 97,
+    "best pokémon": "archaludon",
+    "ability": "stamina",
+    "best win %": 92.8,
+    "pokémon percentile": 99,
+    "gap": 2,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "ice/water",
+    "type win %": 53.2,
+    "type percentile": 64,
+    "best pokémon": "walrein",
+    "ability": "thick-fat",
+    "best win %": 81.2,
+    "pokémon percentile": 66,
+    "gap": 2,
+    "pokémon count": 7,
+    "extreme": false
+   },
+   {
+    "type": "dark/water",
+    "type win %": 48.8,
+    "type percentile": 45,
+    "best pokémon": "greninja",
+    "ability": "protean",
+    "best win %": 77.4,
+    "pokémon percentile": 47,
+    "gap": 2,
+    "pokémon count": 4,
+    "extreme": false
+   },
+   {
+    "type": "electric/fighting",
+    "type win %": 55.3,
+    "type percentile": 71,
+    "best pokémon": "pawmot",
+    "ability": "natural-cure",
+    "best win %": 83.6,
+    "pokémon percentile": 76,
+    "gap": 5,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "fighting/fire",
+    "type win %": 53.8,
+    "type percentile": 66,
+    "best pokémon": "infernape",
+    "ability": "blaze",
+    "best win %": 83,
+    "pokémon percentile": 71,
+    "gap": 5,
+    "pokémon count": 6,
+    "extreme": false
+   },
+   {
+    "type": "poison/rock",
+    "type win %": 51.8,
+    "type percentile": 57,
+    "best pokémon": "glimmora",
+    "ability": "corrosion",
+    "best win %": 79.8,
+    "pokémon percentile": 62,
+    "gap": 5,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "bug/dark",
+    "type win %": 38.8,
+    "type percentile": 10,
+    "best pokémon": "lokix",
+    "ability": "tinted-lens",
+    "best win %": 64.3,
+    "pokémon percentile": 15,
+    "gap": 5,
+    "pokémon count": 1,
+    "extreme": false
+   },
+   {
+    "type": "fire/normal",
+    "type win %": 47.6,
+    "type percentile": 40,
+    "best pokémon": "pyroar-male",
+    "ability": "moxie",
+    "best win %": 77.1,
+    "pokémon percentile": 46,
+    "gap": 6,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "bug/water",
+    "type win %": 55.9,
+    "type percentile": 74,
+    "best pokémon": "golisopod",
+    "ability": "emergency-exit",
+    "best win %": 85,
+    "pokémon percentile": 81,
+    "gap": 7,
+    "pokémon count": 5,
+    "extreme": false
+   },
+   {
+    "type": "flying/grass",
+    "type win %": 43.2,
+    "type percentile": 19,
+    "best pokémon": "tropius",
+    "ability": "solar-power",
+    "best win %": 70.3,
+    "pokémon percentile": 26,
+    "gap": 7,
+    "pokémon count": 6,
+    "extreme": false
+   },
+   {
+    "type": "bug/poison",
+    "type win %": 37.7,
+    "type percentile": 8,
+    "best pokémon": "venomoth",
+    "ability": "tinted-lens",
+    "best win %": 64.6,
+    "pokémon percentile": 15,
+    "gap": 7,
+    "pokémon count": 12,
+    "extreme": false
+   },
+   {
+    "type": "ghost/water",
+    "type win %": 58.5,
+    "type percentile": 85,
+    "best pokémon": "basculegion-male",
+    "ability": "adaptability",
+    "best win %": 90,
+    "pokémon percentile": 95,
+    "gap": 10,
+    "pokémon count": 3,
+    "extreme": false
+   },
+   {
+    "type": "dark/normal",
+    "type win %": 43.8,
+    "type percentile": 21,
+    "best pokémon": "obstagoon",
+    "ability": "reckless",
+    "best win %": 72.7,
+    "pokémon percentile": 32,
+    "gap": 11,
+    "pokémon count": 1,
+    "extreme": false
+   },
+   {
+    "type": "ground/poison",
+    "type win %": 56.8,
+    "type percentile": 76,
+    "best pokémon": "nidoqueen",
+    "ability": "sheer-force",
+    "best win %": 87.2,
+    "pokémon percentile": 89,
+    "gap": 13,
+    "pokémon count": 3,
+    "extreme": false
+   },
+   {
+    "type": "bug/rock",
+    "type win %": 55.6,
+    "type percentile": 73,
+    "best pokémon": "kleavor",
+    "ability": "sharpness",
+    "best win %": 86.6,
+    "pokémon percentile": 86,
+    "gap": 13,
+    "pokémon count": 6,
+    "extreme": false
+   },
+   {
+    "type": "dark/fire",
+    "type win %": 52.7,
+    "type percentile": 62,
+    "best pokémon": "incineroar",
+    "ability": "intimidate",
+    "best win %": 83.5,
+    "pokémon percentile": 75,
+    "gap": 13,
+    "pokémon count": 3,
+    "extreme": false
+   },
+   {
+    "type": "fighting/ice",
+    "type win %": 51.2,
+    "type percentile": 53,
+    "best pokémon": "crabominable",
+    "ability": "iron-fist",
+    "best win %": 81.7,
+    "pokémon percentile": 67,
+    "gap": 14,
+    "pokémon count": 1,
+    "extreme": false
+   },
+   {
+    "type": "fighting/grass",
+    "type win %": 42.1,
+    "type percentile": 16,
+    "best pokémon": "chesnaught",
+    "ability": "overgrow",
+    "best win %": 72.6,
+    "pokémon percentile": 31,
+    "gap": 15,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "fighting/ghost",
+    "type win %": 57.6,
+    "type percentile": 83,
+    "best pokémon": "annihilape",
+    "ability": "defiant",
+    "best win %": 93,
+    "pokémon percentile": 99,
+    "gap": 16,
+    "pokémon count": 1,
+    "extreme": false
+   },
+   {
+    "type": "bug/grass",
+    "type win %": 37.4,
+    "type percentile": 7,
+    "best pokémon": "leavanny",
+    "ability": "swarm",
+    "best win %": 69.1,
+    "pokémon percentile": 23,
+    "gap": 16,
+    "pokémon count": 6,
+    "extreme": false
+   },
+   {
+    "type": "bug/electric",
+    "type win %": 53.5,
+    "type percentile": 66,
+    "best pokémon": "vikavolt",
+    "ability": "levitate",
+    "best win %": 85.7,
+    "pokémon percentile": 83,
+    "gap": 17,
+    "pokémon count": 4,
+    "extreme": false
+   },
+   {
+    "type": "dragon/poison",
+    "type win %": 44.7,
+    "type percentile": 28,
+    "best pokémon": "dragalge",
+    "ability": "adaptability",
+    "best win %": 76.9,
+    "pokémon percentile": 45,
+    "gap": 17,
+    "pokémon count": 1,
+    "extreme": false
+   },
+   {
+    "type": "fire/ghost",
+    "type win %": 53.2,
+    "type percentile": 64,
+    "best pokémon": "chandelure",
+    "ability": "infiltrator",
+    "best win %": 85.3,
+    "pokémon percentile": 82,
+    "gap": 18,
+    "pokémon count": 5,
+    "extreme": false
+   },
+   {
+    "type": "steel",
+    "type win %": 48.2,
+    "type percentile": 43,
+    "best pokémon": "copperajah",
+    "ability": "sheer-force",
+    "best win %": 79.4,
+    "pokémon percentile": 61,
+    "gap": 18,
+    "pokémon count": 7,
+    "extreme": false
+   },
+   {
+    "type": "normal/psychic",
+    "type win %": 44.4,
+    "type percentile": 26,
+    "best pokémon": "farigiraf",
+    "ability": "sap-sipper",
+    "best win %": 76.9,
+    "pokémon percentile": 44,
+    "gap": 18,
+    "pokémon count": 5,
+    "extreme": false
+   },
+   {
+    "type": "fighting/water",
+    "type win %": 48.8,
+    "type percentile": 45,
+    "best pokémon": "quaquaval",
+    "ability": "torrent",
+    "best win %": 80.4,
+    "pokémon percentile": 64,
+    "gap": 19,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "ice/psychic",
+    "type win %": 43.8,
+    "type percentile": 21,
+    "best pokémon": "mr-rime",
+    "ability": "tangled-feet",
+    "best win %": 76.3,
+    "pokémon percentile": 40,
+    "gap": 19,
+    "pokémon count": 3,
+    "extreme": false
+   },
+   {
+    "type": "bug",
+    "type win %": 30.3,
+    "type percentile": 1,
+    "best pokémon": "pinsir",
+    "ability": "hyper-cutter",
+    "best win %": 68.1,
+    "pokémon percentile": 21,
+    "gap": 20,
+    "pokémon count": 23,
+    "extreme": false
+   },
+   {
+    "type": "ground",
+    "type win %": 47.1,
+    "type percentile": 37,
+    "best pokémon": "mudsdale",
+    "ability": "stamina",
+    "best win %": 79.4,
+    "pokémon percentile": 60,
+    "gap": 23,
+    "pokémon count": 16,
+    "extreme": false
+   },
+   {
+    "type": "grass/normal",
+    "type win %": 30.6,
+    "type percentile": 1,
+    "best pokémon": "sawsbuck",
+    "ability": "sap-sipper",
+    "best win %": 69.3,
+    "pokémon percentile": 24,
+    "gap": 23,
+    "pokémon count": 5,
+    "extreme": false
+   },
+   {
+    "type": "dragon/ground",
+    "type win %": 55.6,
+    "type percentile": 73,
+    "best pokémon": "garchomp",
+    "ability": "rough-skin",
+    "best win %": 92.4,
+    "pokémon percentile": 97,
+    "gap": 24,
+    "pokémon count": 5,
+    "extreme": false
+   },
+   {
+    "type": "psychic/steel",
+    "type win %": 53.2,
+    "type percentile": 64,
+    "best pokémon": "metagross",
+    "ability": "clear-body",
+    "best win %": 87.1,
+    "pokémon percentile": 88,
+    "gap": 24,
+    "pokémon count": 5,
+    "extreme": false
+   },
+   {
+    "type": "ghost",
+    "type win %": 46.8,
+    "type percentile": 35,
+    "best pokémon": "polteageist",
+    "ability": "weak-armor",
+    "best win %": 79.2,
+    "pokémon percentile": 59,
+    "gap": 24,
+    "pokémon count": 15,
+    "extreme": false
+   },
+   {
+    "type": "rock",
+    "type win %": 43.2,
+    "type percentile": 19,
+    "best pokémon": "klawf",
+    "ability": "anger-shell",
+    "best win %": 76.7,
+    "pokémon percentile": 43,
+    "gap": 24,
+    "pokémon count": 16,
+    "extreme": false
+   },
+   {
+    "type": "dark/grass",
+    "type win %": 36.2,
+    "type percentile": 6,
+    "best pokémon": "meowscarada",
+    "ability": "protean",
+    "best win %": 72.3,
+    "pokémon percentile": 30,
+    "gap": 24,
+    "pokémon count": 4,
+    "extreme": false
+   },
+   {
+    "type": "bug/fire",
+    "type win %": 51.2,
+    "type percentile": 53,
+    "best pokémon": "volcarona",
+    "ability": "swarm",
+    "best win %": 84.4,
+    "pokémon percentile": 78,
+    "gap": 25,
+    "pokémon count": 4,
+    "extreme": false
+   },
+   {
+    "type": "dragon/rock",
+    "type win %": 44.7,
+    "type percentile": 28,
+    "best pokémon": "tyrantrum",
+    "ability": "strong-jaw",
+    "best win %": 78.1,
+    "pokémon percentile": 53,
+    "gap": 25,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "fighting/psychic",
+    "type win %": 55,
+    "type percentile": 70,
+    "best pokémon": "gallade",
+    "ability": "sharpness",
+    "best win %": 90.5,
+    "pokémon percentile": 96,
+    "gap": 26,
+    "pokémon count": 3,
+    "extreme": false
+   },
+   {
+    "type": "bug/psychic",
+    "type win %": 38.8,
+    "type percentile": 10,
+    "best pokémon": "orbeetle",
+    "ability": "swarm",
+    "best win %": 74.1,
+    "pokémon percentile": 36,
+    "gap": 26,
+    "pokémon count": 3,
+    "extreme": false
+   },
+   {
+    "type": "grass/psychic",
+    "type win %": 35.3,
+    "type percentile": 4,
+    "best pokémon": "exeggutor",
+    "ability": "chlorophyll",
+    "best win %": 72.7,
+    "pokémon percentile": 31,
+    "gap": 27,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "dragon/fighting",
+    "type win %": 50.6,
+    "type percentile": 51,
+    "best pokémon": "kommo-o",
+    "ability": "bulletproof",
+    "best win %": 84.9,
+    "pokémon percentile": 80,
+    "gap": 29,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "ghost/grass",
+    "type win %": 45,
+    "type percentile": 30,
+    "best pokémon": "sinistcha",
+    "ability": "heatproof",
+    "best win %": 79.4,
+    "pokémon percentile": 59,
+    "gap": 29,
+    "pokémon count": 10,
+    "extreme": false
+   },
+   {
+    "type": "dark",
+    "type win %": 40.6,
+    "type percentile": 12,
+    "best pokémon": "mabosstiff",
+    "ability": "intimidate",
+    "best win %": 76.4,
+    "pokémon percentile": 41,
+    "gap": 29,
+    "pokémon count": 12,
+    "extreme": false
+   },
+   {
+    "type": "fairy/psychic",
+    "type win %": 52.4,
+    "type percentile": 60,
+    "best pokémon": "gardevoir",
+    "ability": "trace",
+    "best win %": 87.4,
+    "pokémon percentile": 90,
+    "gap": 30,
+    "pokémon count": 6,
+    "extreme": false
+   },
+   {
+    "type": "fairy",
+    "type win %": 48.5,
+    "type percentile": 44,
+    "best pokémon": "florges",
+    "ability": "symbiosis",
+    "best win %": 83.4,
+    "pokémon percentile": 74,
+    "gap": 30,
+    "pokémon count": 19,
+    "extreme": false
+   },
+   {
+    "type": "bug/fighting",
+    "type win %": 47.3,
+    "type percentile": 38,
+    "best pokémon": "heracross",
+    "ability": "swarm",
+    "best win %": 81.7,
+    "pokémon percentile": 68,
+    "gap": 30,
+    "pokémon count": 1,
+    "extreme": false
+   },
+   {
+    "type": "dark/rock",
+    "type win %": 44.4,
+    "type percentile": 26,
+    "best pokémon": "tyranitar",
+    "ability": "sand-stream",
+    "best win %": 78.6,
+    "pokémon percentile": 56,
+    "gap": 30,
+    "pokémon count": 1,
+    "extreme": false
+   },
+   {
+    "type": "psychic/water",
+    "type win %": 48.2,
+    "type percentile": 43,
+    "best pokémon": "bruxish",
+    "ability": "strong-jaw",
+    "best win %": 83.4,
+    "pokémon percentile": 74,
+    "gap": 31,
+    "pokémon count": 6,
+    "extreme": false
+   },
+   {
+    "type": "poison",
+    "type win %": 34.1,
+    "type percentile": 3,
+    "best pokémon": "muk",
+    "ability": "sticky-hold",
+    "best win %": 73.5,
+    "pokémon percentile": 34,
+    "gap": 31,
+    "pokémon count": 15,
+    "extreme": false
+   },
+   {
+    "type": "fire/psychic",
+    "type win %": 50.3,
+    "type percentile": 50,
+    "best pokémon": "armarouge",
+    "ability": "weak-armor",
+    "best win %": 85.8,
+    "pokémon percentile": 83,
+    "gap": 33,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "bug/flying",
+    "type win %": 41.5,
+    "type percentile": 15,
+    "best pokémon": "yanmega",
+    "ability": "speed-boost",
+    "best win %": 77.6,
+    "pokémon percentile": 48,
+    "gap": 33,
+    "pokémon count": 13,
+    "extreme": false
+   },
+   {
+    "type": "flying/psychic",
+    "type win %": 41.2,
+    "type percentile": 13,
+    "best pokémon": "sigilyph",
+    "ability": "tinted-lens",
+    "best win %": 77.7,
+    "pokémon percentile": 49,
+    "gap": 36,
+    "pokémon count": 5,
+    "extreme": false
+   },
+   {
+    "type": "dark/ground",
+    "type win %": 47.9,
+    "type percentile": 42,
+    "best pokémon": "krookodile",
+    "ability": "intimidate",
+    "best win %": 84.8,
+    "pokémon percentile": 79,
+    "gap": 37,
+    "pokémon count": 3,
+    "extreme": false
+   },
+   {
+    "type": "grass",
+    "type win %": 28.8,
+    "type percentile": 0,
+    "best pokémon": "rillaboom",
+    "ability": "overgrow",
+    "best win %": 74.9,
+    "pokémon percentile": 38,
+    "gap": 38,
+    "pokémon count": 45,
+    "extreme": false
+   },
+   {
+    "type": "grass/poison",
+    "type win %": 41.2,
+    "type percentile": 13,
+    "best pokémon": "venusaur",
+    "ability": "overgrow",
+    "best win %": 78.1,
+    "pokémon percentile": 52,
+    "gap": 39,
+    "pokémon count": 14,
+    "extreme": false
+   },
+   {
+    "type": "dragon/grass",
+    "type win %": 33.8,
+    "type percentile": 3,
+    "best pokémon": "hydrapple",
+    "ability": "regenerator",
+    "best win %": 76.6,
+    "pokémon percentile": 42,
+    "gap": 39,
+    "pokémon count": 5,
+    "extreme": false
+   },
+   {
+    "type": "dragon/ghost",
+    "type win %": 50.3,
+    "type percentile": 50,
+    "best pokémon": "dragapult",
+    "ability": "clear-body",
+    "best win %": 88.3,
+    "pokémon percentile": 91,
+    "gap": 41,
+    "pokémon count": 3,
+    "extreme": false
+   },
+   {
+    "type": "water",
+    "type win %": 46.8,
+    "type percentile": 35,
+    "best pokémon": "clawitzer",
+    "ability": "mega-launcher",
+    "best win %": 83.8,
+    "pokémon percentile": 76,
+    "gap": 41,
+    "pokémon count": 70,
+    "extreme": false
+   },
+   {
+    "type": "ice",
+    "type win %": 40,
+    "type percentile": 11,
+    "best pokémon": "cetitan",
+    "ability": "thick-fat",
+    "best win %": 78.8,
+    "pokémon percentile": 57,
+    "gap": 46,
+    "pokémon count": 14,
+    "extreme": false
+   },
+   {
+    "type": "ground/normal",
+    "type win %": 48.8,
+    "type percentile": 45,
+    "best pokémon": "ursaluna",
+    "ability": "bulletproof",
+    "best win %": 88.4,
+    "pokémon percentile": 92,
+    "gap": 47,
+    "pokémon count": 2,
+    "extreme": false
+   },
+   {
+    "type": "electric",
+    "type win %": 41.5,
+    "type percentile": 15,
+    "best pokémon": "ampharos",
+    "ability": "static",
+    "best win %": 79.6,
+    "pokémon percentile": 62,
+    "gap": 47,
+    "pokémon count": 31,
+    "extreme": false
+   },
+   {
+    "type": "psychic",
+    "type win %": 36.8,
+    "type percentile": 6,
+    "best pokémon": "musharna",
+    "ability": "synchronize",
+    "best win %": 78.6,
+    "pokémon percentile": 55,
+    "gap": 49,
+    "pokémon count": 29,
+    "extreme": true
+   },
+   {
+    "type": "fairy/flying",
+    "type win %": 46.5,
+    "type percentile": 33,
+    "best pokémon": "togekiss",
+    "ability": "super-luck",
+    "best win %": 86.3,
+    "pokémon percentile": 85,
+    "gap": 52,
+    "pokémon count": 2,
+    "extreme": true
+   },
+   {
+    "type": "fire",
+    "type win %": 45.6,
+    "type percentile": 31,
+    "best pokémon": "typhlosion",
+    "ability": "blaze",
+    "best win %": 86.6,
+    "pokémon percentile": 87,
+    "gap": 56,
+    "pokémon count": 35,
+    "extreme": true
+   },
+   {
+    "type": "fighting",
+    "type win %": 41.2,
+    "type percentile": 13,
+    "best pokémon": "passimian",
+    "ability": "defiant",
+    "best win %": 81.9,
+    "pokémon percentile": 69,
+    "gap": 56,
+    "pokémon count": 26,
+    "extreme": true
+   },
+   {
+    "type": "dark/dragon",
+    "type win %": 43.8,
+    "type percentile": 21,
+    "best pokémon": "hydreigon",
+    "ability": "levitate",
+    "best win %": 84.4,
+    "pokémon percentile": 78,
+    "gap": 57,
+    "pokémon count": 3,
+    "extreme": true
+   },
+   {
+    "type": "flying/normal",
+    "type win %": 44.7,
+    "type percentile": 28,
+    "best pokémon": "staraptor",
+    "ability": "intimidate",
+    "best win %": 89.8,
+    "pokémon percentile": 94,
+    "gap": 66,
+    "pokémon count": 27,
+    "extreme": true
+   },
+   {
+    "type": "dragon/normal",
+    "type win %": 35.6,
+    "type percentile": 5,
+    "best pokémon": "drampa",
+    "ability": "berserk",
+    "best win %": 83.9,
+    "pokémon percentile": 77,
+    "gap": 72,
+    "pokémon count": 2,
+    "extreme": true
+   },
+   {
+    "type": "dragon/ice",
+    "type win %": 44.1,
+    "type percentile": 23,
+    "best pokémon": "baxcalibur",
+    "ability": "thermal-exchange",
+    "best win %": 92.3,
+    "pokémon percentile": 97,
+    "gap": 74,
+    "pokémon count": 3,
+    "extreme": true
+   },
+   {
+    "type": "fighting/normal",
+    "type win %": 42.3,
+    "type percentile": 17,
+    "best pokémon": "bewear",
+    "ability": "fluffy",
+    "best win %": 88.4,
+    "pokémon percentile": 92,
+    "gap": 75,
+    "pokémon count": 2,
+    "extreme": true
+   },
+   {
+    "type": "dragon/flying",
+    "type win %": 44.1,
+    "type percentile": 23,
+    "best pokémon": "dragonite",
+    "ability": "multiscale",
+    "best win %": 95.5,
+    "pokémon percentile": 100,
+    "gap": 77,
+    "pokémon count": 5,
+    "extreme": true
+   },
+   {
+    "type": "dragon",
+    "type win %": 38.2,
+    "type percentile": 9,
+    "best pokémon": "haxorus",
+    "ability": "mold-breaker",
+    "best win %": 92.4,
+    "pokémon percentile": 98,
+    "gap": 89,
+    "pokémon count": 12,
+    "extreme": true
+   },
+   {
+    "type": "normal",
+    "type win %": 30.9,
+    "type percentile": 2,
+    "best pokémon": "porygon-z",
+    "ability": "download",
+    "best win %": 89.7,
+    "pokémon percentile": 93,
+    "gap": 91,
+    "pokémon count": 70,
+    "extreme": true
+   }
+  ]
+ },
+ "transform": [
+  {
+   "calculate": "(typeFilter == 'all' || indexof(split(datum.type, '/'), typeFilter) >= 0) && datum['pokémon count'] >= minCount",
+   "as": "shown"
+  }
+ ],
+ "encoding": {
+  "x": {
+   "field": "type percentile",
+   "type": "quantitative",
+   "title": "Type-only strength (percentile)",
+   "scale": {
+    "domain": [
+     0,
+     100
+    ]
+   }
+  },
+  "y": {
+   "field": "pokémon percentile",
+   "type": "quantitative",
+   "title": "Best real Pokémon (percentile)",
+   "scale": {
+    "domain": [
+     0,
+     100
+    ]
+   }
+  }
+ },
+ "layer": [
+  {
+   "data": {
+    "values": [
+     {
+      "name": "Buffed",
+      "x0": 0,
+      "x1": 50,
+      "y0": 50,
+      "y1": 100,
+      "fill": "#2166ac",
+      "lx": 25,
+      "ly": 75
+     },
+     {
+      "name": "Strong all round",
+      "x0": 50,
+      "x1": 100,
+      "y0": 50,
+      "y1": 100,
+      "fill": "#888888",
+      "lx": 75,
+      "ly": 75
+     },
+     {
+      "name": "Weak all round",
+      "x0": 0,
+      "x1": 50,
+      "y0": 0,
+      "y1": 50,
+      "fill": "#888888",
+      "lx": 25,
+      "ly": 25
+     },
+     {
+      "name": "Nerfed",
+      "x0": 50,
+      "x1": 100,
+      "y0": 0,
+      "y1": 50,
+      "fill": "#b2182b",
+      "lx": 75,
+      "ly": 25
+     }
+    ]
+   },
+   "mark": {
+    "type": "rect",
+    "opacity": 0.08
+   },
+   "encoding": {
+    "x": {
+     "field": "x0",
+     "type": "quantitative"
+    },
+    "x2": {
+     "field": "x1"
+    },
+    "y": {
+     "field": "y0",
+     "type": "quantitative"
+    },
+    "y2": {
+     "field": "y1"
+    },
+    "color": {
+     "field": "fill",
+     "type": "nominal",
+     "scale": null
+    }
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "name": "Buffed",
+      "x0": 0,
+      "x1": 50,
+      "y0": 50,
+      "y1": 100,
+      "fill": "#2166ac",
+      "lx": 25,
+      "ly": 75
+     },
+     {
+      "name": "Strong all round",
+      "x0": 50,
+      "x1": 100,
+      "y0": 50,
+      "y1": 100,
+      "fill": "#888888",
+      "lx": 75,
+      "ly": 75
+     },
+     {
+      "name": "Weak all round",
+      "x0": 0,
+      "x1": 50,
+      "y0": 0,
+      "y1": 50,
+      "fill": "#888888",
+      "lx": 25,
+      "ly": 25
+     },
+     {
+      "name": "Nerfed",
+      "x0": 50,
+      "x1": 100,
+      "y0": 0,
+      "y1": 50,
+      "fill": "#b2182b",
+      "lx": 75,
+      "ly": 25
+     }
+    ]
+   },
+   "mark": {
+    "type": "text",
+    "fontSize": 30,
+    "fontWeight": "bold",
+    "opacity": 0.18
+   },
+   "encoding": {
+    "x": {
+     "field": "lx",
+     "type": "quantitative"
+    },
+    "y": {
+     "field": "ly",
+     "type": "quantitative"
+    },
+    "text": {
+     "field": "name"
+    },
+    "color": {
+     "field": "fill",
+     "type": "nominal",
+     "scale": null
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "rule",
+    "color": "#888",
+    "opacity": 0.5
+   },
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "encoding": {
+    "x": {
+     "datum": 50
+    },
+    "y": {
+     "datum": 0
+    },
+    "y2": {
+     "datum": 100
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "rule",
+    "color": "#888",
+    "opacity": 0.5
+   },
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "encoding": {
+    "y": {
+     "datum": 50
+    },
+    "x": {
+     "datum": 0
+    },
+    "x2": {
+     "datum": 100
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "rule",
+    "strokeDash": [
+     4,
+     4
+    ],
+    "color": "#888"
+   },
+   "data": {
+    "values": [
+     {}
+    ]
+   },
+   "encoding": {
+    "x": {
+     "datum": 0
+    },
+    "y": {
+     "datum": 0
+    },
+    "x2": {
+     "datum": 100
+    },
+    "y2": {
+     "datum": 100
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "circle",
+    "stroke": "#fff",
+    "strokeWidth": 0.5
+   },
+   "encoding": {
+    "size": {
+     "field": "pokémon count",
+     "type": "quantitative",
+     "scale": {
+      "range": [
+       40,
+       900
+      ],
+      "zero": false
+     },
+     "title": "Pokémon"
+    },
+    "color": {
+     "field": "gap",
+     "type": "quantitative",
+     "scale": {
+      "scheme": "redblue",
+      "domainMid": 0
+     },
+     "title": "gap"
+    },
+    "opacity": {
+     "condition": {
+      "test": "datum.shown",
+      "value": 0.9
+     },
+     "value": 0.08
+    },
+    "tooltip": [
+     {
+      "field": "type"
+     },
+     {
+      "field": "type win %"
+     },
+     {
+      "field": "type percentile"
+     },
+     {
+      "field": "best pokémon"
+     },
+     {
+      "field": "ability"
+     },
+     {
+      "field": "best win %"
+     },
+     {
+      "field": "pokémon percentile"
+     },
+     {
+      "field": "gap"
+     },
+     {
+      "field": "pokémon count"
+     }
+    ]
+   }
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum.shown && (datum.extreme || typeFilter != 'all') && datum['type percentile'] < 50"
+    },
+    {
+     "calculate": "datum.type + ' (' + datum['best pokémon'] + ')'",
+     "as": "label"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "dx": 6,
+    "fontSize": 9
+   },
+   "encoding": {
+    "text": {
+     "field": "label"
+    }
+   }
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum.shown && (datum.extreme || typeFilter != 'all') && datum['type percentile'] >= 50"
+    },
+    {
+     "calculate": "datum.type + ' (' + datum['best pokémon'] + ')'",
+     "as": "label"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "right",
+    "dx": -6,
+    "fontSize": 9
+   },
+   "encoding": {
+    "text": {
+     "field": "label"
+    }
+   }
+  }
+ ]
+}

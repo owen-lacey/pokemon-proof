@@ -1,0 +1,29 @@
+144 type combinations that real Pokémon have.
+
+Strong on paper, weak in practice:
+  bug/ground        type  85 → pokémon   0  (best: nincada with compound-eyes, 6.3%, 1 Pokémon)
+  ground/ice        type  91 → pokémon  13  (best: mamoswine with thick-fat, 64%, 3 Pokémon)
+  fairy/rock        type  81 → pokémon   4  (best: carbink with sturdy, 51.6%, 1 Pokémon)
+  electric/fairy    type  86 → pokémon  10  (best: dedenne with pickup, 62.1%, 1 Pokémon)
+  ground/water      type  98 → pokémon  29  (best: swampert with torrent, 71.6%, 9 Pokémon)
+  flying/ground     type  99 → pokémon  35  (best: gliscor with hyper-cutter, 73.8%, 2 Pokémon)
+  electric/water    type  81 → pokémon  17  (best: lanturn with volt-absorb, 66%, 2 Pokémon)
+  electric/ground   type  76 → pokémon  14  (best: stunfisk with limber, 64%, 1 Pokémon)
+  fire/rock         type  68 → pokémon   7  (best: magcargo with weak-armor, 59.4%, 3 Pokémon)
+  fire/ground       type  99 → pokémon  39  (best: camerupt with solid-rock, 76%, 2 Pokémon)
+  steel/water       type  94 → pokémon  36  (best: empoleon with torrent, 74.2%, 1 Pokémon)
+  grass/rock        type  79 → pokémon  24  (best: cradily with storm-drain, 69.8%, 2 Pokémon)
+
+Weak on paper, strong in practice:
+  normal            type   2 → pokémon  93  (best: porygon-z with download, 89.7%, 70 Pokémon)
+  dragon            type   9 → pokémon  98  (best: haxorus with mold-breaker, 92.4%, 12 Pokémon)
+  dragon/flying     type  23 → pokémon 100  (best: dragonite with multiscale, 95.5%, 5 Pokémon)
+  fighting/normal   type  17 → pokémon  92  (best: bewear with fluffy, 88.4%, 2 Pokémon)
+  dragon/ice        type  23 → pokémon  97  (best: baxcalibur with thermal-exchange, 92.3%, 3 Pokémon)
+  dragon/normal     type   5 → pokémon  77  (best: drampa with berserk, 83.9%, 2 Pokémon)
+  flying/normal     type  28 → pokémon  94  (best: staraptor with intimidate, 89.8%, 27 Pokémon)
+  dark/dragon       type  21 → pokémon  78  (best: hydreigon with levitate, 84.4%, 3 Pokémon)
+  fighting          type  13 → pokémon  69  (best: passimian with defiant, 81.9%, 26 Pokémon)
+  fire              type  31 → pokémon  87  (best: typhlosion with blaze, 86.6%, 35 Pokémon)
+  fairy/flying      type  33 → pokémon  85  (best: togekiss with super-luck, 86.3%, 2 Pokémon)
+  psychic           type   6 → pokémon  55  (best: musharna with synchronize, 78.6%, 29 Pokémon)
