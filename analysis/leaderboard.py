@@ -59,8 +59,8 @@ def main():
         "title": {"text": "Best Pokémon at level 50: top 20 by battle win rate",
                   "subtitle": "Best ability per Pokémon, best-4 movesets. Bar colour: first type."},
         "data": {"values": top[:20]},
-        "width": 480, "height": {"step": 22},
-        "mark": {"type": "bar", "cornerRadiusEnd": 4},
+        "width": 380, "height": {"step": 15},
+        "mark": {"type": "bar", "cornerRadiusEnd": 3},
         "encoding": {
             "y": {"field": "pokemon", "type": "nominal", "sort": None, "title": None},
             "x": {"field": "win_rate", "type": "quantitative", "title": "Win rate",
