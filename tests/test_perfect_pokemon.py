@@ -1,29 +1,14 @@
 """Tests for the random-Pokémon generator in src/perfect_pokemon.py.
 
-Builds its own database from data/raw in a temporary folder (about 10 s).
+Uses the shared database fixture in tests/conftest.py.
 
     .venv/bin/python -m pytest tests/test_perfect_pokemon.py
 """
-import sys
-from pathlib import Path
-
-import duckdb
 import numpy as np
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
-import build_roster  # noqa: E402
-import load_raw  # noqa: E402
-import perfect_pokemon as pp  # noqa: E402
-import simulate as sim  # noqa: E402
-
-
-@pytest.fixture(scope="module")
-def con(tmp_path_factory):
-    c = duckdb.connect(str(tmp_path_factory.mktemp("db") / "test.duckdb"))
-    load_raw.load_all(c)
-    build_roster.build(c)
-    return c
+import perfect_pokemon as pp  # src/ is on the path via conftest.py
+import simulate as sim
 
 
 @pytest.fixture(scope="module")
@@ -54,8 +39,8 @@ def test_level50_stats_and_wonder_guard():
 def test_move_pool_is_usable_damaging_moves(search):
     assert len(search.moves) > 300
     for m in search.moves.values():
-        kind = sim.KIND[m["row"][5]]
-        assert kind > 0 and m["row"][0] is not None   # damaging, has a power
+        kind = sim.KIND[m["row"]["kind"]]
+        assert kind > 0 and m["row"]["power"] > 0     # damaging, has a power
 
 
 def test_candidate_is_random_but_reproducible(search):

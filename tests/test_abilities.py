@@ -1,76 +1,13 @@
 """Tests for the battle simulator's ability rules, using real Pokémon.
 
-Builds a fresh database from data/raw in a temporary folder (about 10 s),
-so it never touches data/pokemon.duckdb.
-
     .venv/bin/python -m pytest tests
 """
-import sys
-from pathlib import Path
-
-import duckdb
 import numpy as np
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
-import build_roster  # noqa: E402
-import load_raw  # noqa: E402
-import simulate as sim  # noqa: E402
-from abilities import ATK, SPA, SPE  # noqa: E402
-
-
-@pytest.fixture(scope="session")
-def con(tmp_path_factory):
-    c = duckdb.connect(str(tmp_path_factory.mktemp("db") / "test.duckdb"))
-    load_raw.load_all(c)
-    build_roster.build(c)
-    return c
-
-
-@pytest.fixture(scope="session")
-def best4(con):
-    return sim.load(con)
-
-
-def setup(data, a, b, n=1, seed=0, enter=True):
-    """Battles between (name, ability) a on side 0 and b on side 1."""
-    E, C = data
-    ia, ib = sim.entrant_index(E, *a), sim.entrant_index(E, *b)
-    battles = sim.Battles(E, C, np.full(n, ia), np.full(n, ib), np.random.default_rng(seed))
-    if enter:
-        battles.enter()
-    battles.choose_moves()
-    return battles
-
-
-def terms(battles, side, slot):
-    one = lambda v: np.array([v])
-    return battles.terms(one(side), one(1 - side), one(0), one(slot))
-
-
-def find_slot(data, name, ability, pred):
-    """First move slot of an entrant whose properties satisfy pred(E, i, k)."""
-    E, C = data
-    i = sim.entrant_index(E, name, ability)
-    for k in range(4):
-        if E["mv_kind"][i, k] > 0 and pred(E, C, i, k):
-            return k
-    raise AssertionError(f"{name} has no move matching the test's condition")
-
-
-def of_type(type_name):
-    def pred(E, C, i, k):
-        return E["mv_type"][i, k] == _TYPES[type_name]
-    return pred
-
-
-_TYPES = {}  # type name -> type-chart column, filled by the fixture below
-
-
-@pytest.fixture(scope="session", autouse=True)
-def _type_names(con):
-    _TYPES.update({n: i for i, (n,) in enumerate(
-        con.execute("SELECT identifier FROM types ORDER BY id").fetchall())})
+import simulate as sim
+from abilities import ATK, SPA, SPE
+from conftest import _TYPES, find_slot, of_type, same_move, setup, terms
 
 
 # ----------------------------------------------------------------------
@@ -85,30 +22,34 @@ def test_stage_multipliers():
 # Attacking abilities
 # ----------------------------------------------------------------------
 def test_huge_power_doubles_attack(best4):
-    k = find_slot(best4, "azumarill", "huge-power", lambda E, C, i, k: E["mv_phys"][i, k])
+    k, kf = same_move(best4, "azumarill", "huge-power", "thick-fat", lambda E, C, i, k: E["mv_phys"][i, k])
     huge = terms(setup(best4, ("azumarill", "huge-power"), ("snorlax", "immunity")), 0, k)
-    fat = terms(setup(best4, ("azumarill", "thick-fat"), ("snorlax", "immunity")), 0, k)
+    fat = terms(setup(best4, ("azumarill", "thick-fat"), ("snorlax", "immunity")), 0, kf)
     assert huge["A"][0] == pytest.approx(2 * fat["A"][0])
 
 
 def test_technician_boosts_weak_moves(best4):
-    k = find_slot(best4, "scizor", "technician", lambda E, C, i, k: E["mv_power"][i, k] <= 60)
-    tech = terms(setup(best4, ("scizor", "technician"), ("snorlax", "immunity")), 0, k)
-    plain = terms(setup(best4, ("scizor", "light-metal"), ("snorlax", "immunity")), 0, k)
-    assert tech["power"][0] == np.floor(plain["power"][0] * 1.5)
+    # Steadfast Scyther knows no move of 60 power or less, so compare with the listed power.
+    E, _ = best4
+    i = sim.entrant_index(E, "scyther", "technician")
+    weak = find_slot(best4, "scyther", "technician", lambda E, C, i, k: E["mv_power"][i, k] <= 60)
+    strong = find_slot(best4, "scyther", "technician", lambda E, C, i, k: E["mv_power"][i, k] > 60)
+    b = setup(best4, ("scyther", "technician"), ("snorlax", "immunity"))
+    assert terms(b, 0, weak)["power"][0] == np.floor(E["mv_power"][i, weak] * 1.5)
+    assert terms(b, 0, strong)["power"][0] == E["mv_power"][i, strong]
 
 
 def test_adaptability_same_type_bonus(best4):
-    k = find_slot(best4, "porygon-z", "adaptability", of_type("normal"))
+    k, kd = same_move(best4, "porygon-z", "adaptability", "download", of_type("normal"))
     ada = terms(setup(best4, ("porygon-z", "adaptability"), ("snorlax", "immunity")), 0, k)
-    dl = terms(setup(best4, ("porygon-z", "download"), ("snorlax", "immunity")), 0, k)
+    dl = terms(setup(best4, ("porygon-z", "download"), ("snorlax", "immunity")), 0, kd)
     assert ada["stab"][0] == 2.0 and dl["stab"][0] == 1.5
 
 
 def test_scrappy_hits_ghosts(best4):
-    k = find_slot(best4, "kangaskhan", "scrappy", of_type("normal"))
+    k, kp = same_move(best4, "kangaskhan", "scrappy", "early-bird", of_type("normal"))
     scrappy = terms(setup(best4, ("kangaskhan", "scrappy"), ("gengar", None)), 0, k)
-    plain = terms(setup(best4, ("kangaskhan", "early-bird"), ("gengar", None)), 0, k)
+    plain = terms(setup(best4, ("kangaskhan", "early-bird"), ("gengar", None)), 0, kp)
     assert scrappy["eff"][0] == 1.0 and plain["eff"][0] == 0.0
 
 
@@ -123,16 +64,16 @@ def test_pixilate_turns_normal_moves_fairy(best4):
 
 
 def test_no_guard_never_misses(best4):
-    k = find_slot(best4, "machamp", "no-guard", lambda E, C, i, k: E["mv_acc"][i, k] < 100)
+    k, kg = same_move(best4, "machamp", "no-guard", "guts", lambda E, C, i, k: E["mv_acc"][i, k] < 100)
     ng = terms(setup(best4, ("machamp", "no-guard"), ("snorlax", "immunity")), 0, k)
-    guts = terms(setup(best4, ("machamp", "guts"), ("snorlax", "immunity")), 0, k)
+    guts = terms(setup(best4, ("machamp", "guts"), ("snorlax", "immunity")), 0, kg)
     assert ng["p_hit"][0] == 1.0 and guts["p_hit"][0] < 1.0
 
 
 def test_mold_breaker_ignores_levitate(best4):
-    k = find_slot(best4, "excadrill", "mold-breaker", of_type("ground"))
+    k, kp = same_move(best4, "excadrill", "mold-breaker", "sand-rush", of_type("ground"))
     mb = terms(setup(best4, ("excadrill", "mold-breaker"), ("bronzong", "levitate")), 0, k)
-    plain = terms(setup(best4, ("excadrill", "sand-rush"), ("bronzong", "levitate")), 0, k)
+    plain = terms(setup(best4, ("excadrill", "sand-rush"), ("bronzong", "levitate")), 0, kp)
     assert mb["eff"][0] > 0 and plain["eff"][0] == 0
 
 
@@ -171,11 +112,11 @@ def test_multiscale_only_at_full_hp(best4):
 
 def test_sturdy_survives_a_knockout_hit(best4):
     n = 3000
-    sturdy = setup(best4, ("blastoise", "torrent"), ("sudowoodo", "sturdy"), n=n, seed=1)
-    head = setup(best4, ("blastoise", "torrent"), ("sudowoodo", "rock-head"), n=n, seed=1)
+    sturdy = setup(best4, ("vaporeon", "water-absorb"), ("sudowoodo", "sturdy"), n=n, seed=1)
+    head = setup(best4, ("vaporeon", "water-absorb"), ("sudowoodo", "rock-head"), n=n, seed=1)
     for b in (sturdy, head):
         b.act(np.zeros(n, dtype=int), np.ones(n, dtype=int), np.arange(n), np.zeros(n, dtype=bool))
-    assert (head.S["hp"][1] == 0).sum() > n * 0.3     # Hydro Pump usually knocks it out
+    assert (head.S["hp"][1] == 0).sum() > n * 0.3     # Surf usually knocks it out
     assert (sturdy.S["hp"][1] >= 1).all()             # ...but never through Sturdy
 
 
@@ -261,7 +202,7 @@ def test_imposter_copies_everything_but_hp(best4):
 
 def test_stance_change_uses_blade_forme(best4):
     b = setup(best4, ("aegislash-shield", "stance-change"), ("snorlax", "immunity"))
-    assert b.stat(np.array([0]), np.array([0]), "atk")[0] == 160
+    assert b.stat(np.array([0]), np.array([0]), ATK)[0] == 160
 
 
 def test_schooling_depends_on_hp(best4):
@@ -269,9 +210,9 @@ def test_schooling_depends_on_hp(best4):
     b = setup(best4, ("wishiwashi-solo", "schooling"), ("snorlax", "immunity"))
     i = sim.entrant_index(E, "wishiwashi-solo", "schooling")
     side, col = np.array([0]), np.array([0])
-    assert b.stat(side, col, "atk")[0] == E["alt_atk"][i] > E["atk"][i]
+    assert b.stat(side, col, ATK)[0] == E["alt_atk"][i] > E["atk"][i]
     b.S["hp"][0, 0] = b.S["maxhp"][0, 0] // 4
-    assert b.stat(side, col, "atk")[0] == E["atk"][i]
+    assert b.stat(side, col, ATK)[0] == E["atk"][i]
 
 
 # ----------------------------------------------------------------------

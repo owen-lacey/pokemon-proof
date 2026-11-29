@@ -44,7 +44,14 @@ def type_moves(E, none):
         "mv_min_hits": np.ones(shape, dtype=np.int64), "mv_max_hits": np.ones(shape, dtype=np.int64),
         "mv_hit_mult": np.ones(shape), "mv_esc": np.zeros(shape, dtype=bool),
         "mv_drain": np.zeros(shape, dtype=np.int64), "mv_crit_stage": np.zeros(shape, dtype=np.int64),
-        "mv_always_crit": np.zeros(shape, dtype=bool),
+        "mv_always_crit": np.zeros(shape, dtype=bool), "mv_turn_share": np.ones(shape),
+        "mv_ailment": np.zeros(shape, dtype=np.int64), "mv_ailment_p": np.zeros(shape),
+        "mv_rampage": np.zeros(shape, dtype=bool),
+        "mv_stat_delta": np.zeros(shape + (5,), dtype=np.int64),
+        "mv_stat_foe": np.zeros(shape, dtype=bool), "mv_stat_p": np.zeros(shape),
+        "mv_atk_stat": np.tile([sim.ATK, sim.SPA, sim.ATK, sim.SPA], (len(t1), 1)),
+        "mv_atk_foe": np.zeros(shape, dtype=bool),
+        "mv_def_stat": np.tile([sim.DEF, sim.SPD, sim.DEF, sim.SPD], (len(t1), 1)),
         "mv_flag": np.zeros_like(E["mv_flag"]),
     })
 

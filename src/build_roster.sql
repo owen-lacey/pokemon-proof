@@ -4,9 +4,11 @@
 -- Assumptions (see README / write-up):
 --   * Non-legendary, non-mythical species, default form only. Ultra Beasts
 --     and Paradox Pokémon (data/excluded-species.csv) are excluded too.
---   * Each Pokémon uses the level-up moveset from the most recent
---     main-series game it appears in (spin-offs with different battle
+--   * Each Pokémon's moves come from the most recent main-series game
+--     it learns level-up moves in (spin-offs with different battle
 --     systems are skipped). If it only appears in a spin-off, that is used.
+--     It can use any move it learns in that game: level-up at any level,
+--     egg, tutor or TM.
 --   * Level 50, IVs 31, EVs 0, neutral nature.
 
 ------------------------------------------------------------------------
@@ -40,19 +42,22 @@ SELECT
          ELSE coalesce(mm.max_hits, 1) END                     AS hit_mult,
     coalesce(mm.min_hits, 1)     AS min_hits,
     coalesce(mm.max_hits, 1)     AS max_hits,
-    m.effect_id = 105            AS escalating_hits,
+    coalesce(m.effect_id = 105, false) AS escalating_hits,
     coalesce(mm.drain, 0)        AS drain,                     -- +% heal, -% recoil
     coalesce(mm.crit_rate, 0)    AS crit_stage,
-    m.effect_id = 486            AS always_crit,
+    coalesce(m.effect_id = 486, false) AS always_crit,
     CASE
         WHEN m.power IS NULL OR dc.identifier = 'status' THEN 'no_damage'
         -- fixed/variable-damage moves have no listed power; not modelled
+        -- (Ruination, Comeuppance and Hard Press carry a placeholder power of 0 or 1)
+        WHEN m.power <= 1 THEN 'unusable'
         WHEN m.effect_id IN (
             8,    -- user faints (Explosion, Self-Destruct)
             9,    -- target must be asleep (Dream Eater)
             93,   -- user must be asleep (Snore)
             149,  -- hits two turns later (Future Sight, Doom Desire)
             159,  -- first turn only (Fake Out)
+            171,  -- fails if the user is hit first, and it always moves last (Focus Punch)
             247,  -- needs all other moves used first (Last Resort)
             293,  -- target must share a type (Synchronoise)
             339,  -- needs a berry (Belch)
@@ -67,7 +72,7 @@ SELECT
         WHEN m.effect_id = 81 THEN 'recharge'                   -- hit, then lose a turn
         ELSE 'normal'
     END                          AS kind,
-    m.effect_id = 420            AS costs_half_hp,             -- Mind Blown, Steel Beam
+    coalesce(m.effect_id = 420, false) AS costs_half_hp,       -- Mind Blown, Steel Beam
     -- Move flags that abilities react to (from PokéAPI's move_flag_map)
     coalesce(f.contact, false)    AS is_contact,               -- Tough Claws, Rough Skin, Fluffy...
     coalesce(f.punch, false)      AS is_punch,                 -- Iron Fist
@@ -86,12 +91,77 @@ SELECT
         'fairy-wind', 'gust', 'heat-wave', 'hurricane', 'icy-wind', 'petal-blizzard',
         'sandsear-storm', 'springtide-storm', 'twister', 'wildbolt-storm')
                                                          AS is_wind,      -- Wind Rider
-    -- Has a chance of a side effect on the target: Sheer Force boosts these.
-    coalesce(mm.ailment_chance > 0 OR mm.flinch_chance > 0
-             OR (mm.stat_chance > 0 AND mm.stat_chance < 100), false) AS has_secondary
+    coalesce(f.defrost, false)    AS is_defrost,               -- thaws a frozen user
+    -- Stat changes after a hit lands: Attack, Defence, Sp. Atk, Sp. Def,
+    -- Speed stages (accuracy and evasion ignored), who gets them, and the %
+    -- chance. Draco Meteor: [0, 0, -2, 0, 0] on the user, 100%.
+    CASE mm.meta_category_id WHEN 6 THEN 'foe' WHEN 7 THEN 'user'
+         ELSE st9.target END     AS stat_target,
+    CASE WHEN stat_target IS NOT NULL THEN sc.deltas END AS stat_changes,
+    CASE WHEN stat_target IS NOT NULL THEN coalesce(nullif(mm.stat_chance, 0), 100)
+         ELSE 0 END              AS stat_chance,
+    -- Has a secondary effect: Sheer Force boosts these and removes the
+    -- effect. Stat drops on the foe and raises for the user count; drops
+    -- the user takes (Draco Meteor, Close Combat) don't.
+    coalesce(mm.ailment_chance > 0 OR mm.flinch_chance > 0 OR g9.chance > 0
+             OR stat_target = 'foe' OR list_max(stat_changes) > 0, false) AS has_secondary,
+    -- Statuses the move may inflict on the target, one picked at random when
+    -- there are several, and its % chance (100 = always, e.g. Nuzzle).
+    -- Poison Fang (effect 203) badly poisons; Tri Attack (effect 37) burns,
+    -- paralyses or freezes.
+    coalesce(g9.ailments,
+             CASE WHEN m.effect_id = 203 THEN ['bad-poison']
+                  WHEN m.effect_id = 37 THEN ['burn', 'paralysis', 'freeze']
+                  WHEN ma.identifier IN ('paralysis', 'sleep', 'freeze', 'burn',
+                                         'poison', 'confusion') THEN [ma.identifier]
+             END, [])            AS ailments,
+    coalesce(g9.chance, mm.ailment_chance, 0) AS ailment_chance,
+    -- Thrash, Petal Dance, Outrage: 2-3 turns, then the user is confused.
+    -- Raging Fury has no effect_id in PokéAPI.
+    coalesce(m.effect_id = 28, m.identifier = 'raging-fury') AS rampage,
+    -- The stats a hit is worked out from, when not the usual Attack vs
+    -- Defence (physical) or Sp. Atk vs Sp. Def (special): Foul Play
+    -- (effect 298) uses the target's Attack, Body Press (466) the user's
+    -- Defence; Psyshock, Psystrike, Secret Sword (283) hit Defence.
+    CASE WHEN m.effect_id = 466 THEN 'def'
+         WHEN dc.identifier = 'physical' THEN 'atk' ELSE 'spa' END AS attack_stat,
+    coalesce(m.effect_id = 298, false) AS attack_stat_of_target,
+    CASE WHEN m.effect_id = 283 OR dc.identifier = 'physical' THEN 'def'
+         ELSE 'spd' END          AS defense_stat,
+    -- Share of turns the move attacks on, used to choose moves. Rampage:
+    -- 2.5 turns, then 2.5 confused turns at risk, 1/3 lost: 1 - (2.5/3)/5 = 5/6.
+    CASE WHEN rampage THEN 5.0 / 6
+         WHEN kind IN ('charge', 'recharge') THEN 0.5
+         ELSE 1.0 END            AS turn_share
 FROM moves m
 JOIN move_damage_classes dc ON dc.id = m.damage_class_id
 LEFT JOIN move_meta mm ON mm.move_id = m.id
+LEFT JOIN move_meta_ailments ma ON ma.id = mm.meta_ailment_id
+-- Gen 8-9 moves with no move_meta row in PokéAPI: their status effects
+LEFT JOIN (VALUES
+    ('axe-kick', ['confusion'], 30), ('barb-barrage', ['poison'], 50),
+    ('dire-claw', ['poison', 'paralysis', 'sleep'], 50),
+    ('infernal-parade', ['burn'], 30), ('malignant-chain', ['bad-poison'], 50),
+    ('matcha-gotcha', ['burn'], 20), ('mortal-spin', ['poison'], 100),
+    ('sandsear-storm', ['burn'], 20), ('wildbolt-storm', ['paralysis'], 20)
+) g9(move, ailments, chance) ON g9.move = m.identifier
+-- ... and who their stat changes hit (always 100%). Syrup Bomb's Speed drop
+-- comes once here; in the games it repeats for 3 turns. Tera Blast's drop
+-- needs Terastallizing, so it is left out.
+LEFT JOIN (VALUES
+    ('aqua-step', 'user'), ('armor-cannon', 'user'), ('chilling-water', 'foe'),
+    ('electro-shot', 'user'), ('lumina-crash', 'foe'), ('make-it-rain', 'user'),
+    ('pounce', 'foe'), ('spin-out', 'user'), ('syrup-bomb', 'foe'),
+    ('torch-song', 'user'), ('trailblaze', 'user')
+) st9(move, target) ON st9.move = m.identifier
+LEFT JOIN (
+    SELECT move_id, [coalesce(sum(change) FILTER (WHERE stat_id = 2), 0),
+                     coalesce(sum(change) FILTER (WHERE stat_id = 3), 0),
+                     coalesce(sum(change) FILTER (WHERE stat_id = 4), 0),
+                     coalesce(sum(change) FILTER (WHERE stat_id = 5), 0),
+                     coalesce(sum(change) FILTER (WHERE stat_id = 6), 0)] AS deltas
+    FROM move_meta_stat_changes WHERE stat_id BETWEEN 2 AND 6 GROUP BY move_id
+) sc ON sc.move_id = m.id
 LEFT JOIN (
     SELECT fm.move_id,
            bool_or(fl.identifier = 'contact')    AS contact,
@@ -99,7 +169,8 @@ LEFT JOIN (
            bool_or(fl.identifier = 'bite')       AS bite,
            bool_or(fl.identifier = 'pulse')      AS pulse,
            bool_or(fl.identifier = 'sound')      AS sound,
-           bool_or(fl.identifier = 'ballistics') AS ballistics
+           bool_or(fl.identifier = 'ballistics') AS ballistics,
+           bool_or(fl.identifier = 'defrost')    AS defrost
     FROM move_flag_map fm JOIN move_flags fl ON fl.id = fm.move_flag_id
     GROUP BY fm.move_id
 ) f ON f.move_id = m.id;
@@ -172,60 +243,14 @@ LEFT JOIN types t2 ON t2.id = t.type2_id
 JOIN base b USING (pokemon_id);
 
 ------------------------------------------------------------------------
--- Level-up moves each Pokémon has learned by level 50 in its chosen game
--- (level 0 = learned on evolution, treated as learned before level 1)
+-- Every move each Pokémon can learn in its chosen game
 ------------------------------------------------------------------------
-CREATE OR REPLACE TABLE learnset_l50 AS
-SELECT pm.pokemon_id, pm.move_id,
-       max(pm.level)                          AS level,   -- most recent time learned
-       max(coalesce(pm."order", 0))           AS ord
+CREATE OR REPLACE TABLE learnset AS
+SELECT DISTINCT pm.pokemon_id, pm.move_id
 FROM pokemon_moves pm
 JOIN roster r ON r.pokemon_id = pm.pokemon_id
              AND r.version_group_id = pm.version_group_id
-WHERE pm.pokemon_move_method_id = 1 AND pm.level <= 50
-GROUP BY ALL;
-
-------------------------------------------------------------------------
--- Movesets
-------------------------------------------------------------------------
--- 'best4': the four strongest usable damaging moves it could have learned
---          by level 50, scored by expected damage per turn:
---          power x accuracy x hits x same-type bonus x attacking stat,
---          halved for moves that take two turns.
---          Type variety: each extra move of a type the Pokémon already
---          has scores half as much again (x1, x0.5, x0.25, ...). The
---          simulator always uses the strongest move against each foe, so
---          a second move of the same type is rarely used; a move of a new
---          type can be used whenever it hits harder. Ranking by
---          score x 0.5^(rank within its type - 1) picks the same four as
---          choosing one move at a time and penalising repeats.
---          (`rule` is kept as a column so result files stay named
---          leaderboard_best4*.csv.)
-CREATE OR REPLACE TABLE moveset AS
-WITH scored AS (
-    SELECT l.pokemon_id, l.move_id,
-           mi.power * least(mi.accuracy, 100) / 100.0 * mi.hit_mult
-             * CASE WHEN mi.type_id IN (r.type1_id, r.type2_id) THEN 1.5 ELSE 1 END
-             * CASE WHEN mi.damage_class = 'physical' THEN r.atk ELSE r.spa END
-             * CASE WHEN mi.kind IN ('charge', 'recharge') THEN 0.5 ELSE 1 END AS score
-    FROM learnset_l50 l
-    JOIN move_info mi USING (move_id)
-    JOIN roster r USING (pokemon_id)
-    WHERE mi.kind IN ('normal', 'charge', 'recharge')
-),
-best4 AS (
-    SELECT 'best4' AS rule, pokemon_id, move_id,
-           row_number() OVER (PARTITION BY pokemon_id
-                              ORDER BY score * pow(0.5, type_rank - 1) DESC,
-                                       move_id) AS slot
-    FROM (
-        SELECT s.*,
-               row_number() OVER (PARTITION BY s.pokemon_id, mi.type_id
-                                  ORDER BY s.score DESC, s.move_id) AS type_rank
-        FROM scored s JOIN move_info mi USING (move_id)
-    )
-)
-SELECT * FROM best4 WHERE slot <= 4;
+WHERE pm.pokemon_move_method_id IN (1, 2, 3, 4);  -- level-up, egg, tutor, machine (TM)
 
 ------------------------------------------------------------------------
 -- Entrants: one per Pokémon per ability it can have (hidden included)

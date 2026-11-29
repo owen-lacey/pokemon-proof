@@ -3,8 +3,9 @@
 An entrant is one Pokémon with one of its abilities, so Azumarill enters
 once with Huge Power, once with Thick Fat and once with Sap Sipper.
 
-Each Pokémon knows the 'best4' moveset: its four strongest damaging
-level-up moves by level 50 (see src/build_roster.sql).
+Each entrant knows its own 'best4' moveset: the four strongest damaging
+moves it can learn, by any method, scored with its ability (see
+write_movesets in src/build_roster.py).
 
 Reads the tables built by src/build_roster.py and writes
   * table battle_results      (rule, entrant_a, entrant_b, a_wins, b_wins, draws)
@@ -16,18 +17,48 @@ Reads the tables built by src/build_roster.py and writes
     .venv/bin/python src/simulate.py --battles 50
 
 Battle rules (1 vs 1, no switching):
-  * At the start, each side picks the move with the highest expected
-    damage against this opponent, taking both Pokémon's abilities into
-    account, and uses it every turn. Status moves are never used, so a
-    Pokémon with no damaging move just stands there.
+  * Each turn, each side picks the move with the highest expected damage
+    against this opponent right now, taking both Pokémon's abilities, stat
+    stages and statuses into account (so after Draco Meteor it may switch
+    to another move). A side that is charging, recharging or mid-rampage
+    keeps its move. Status moves are never used, so a Pokémon with no
+    damaging move just stands there.
   * Turn order: move priority, then Speed (with stat changes), ties random.
   * Damage: the main-series formula at level 50 with stat stages, critical
     hits, the random 85-100% roll, same-type bonus, type effectiveness and
     the abilities in src/abilities.py, recalculated every turn.
   * Move effects: accuracy, multiple hits, drain and recoil, two-turn moves
     (charge, then hit), Hyper Beam-style recharge, raised crit ratios.
-  * Not modelled: held items, status conditions, stat changes caused by
-    moves (only abilities change stats), weather/terrain, PP, flinching.
+  * Stat changes from damaging moves (docs/mechanics/moves/stat-changing-moves.md):
+    the user's once the hit lands (Draco Meteor, Close Combat, Flame Charge),
+    the foe's once it lands and the foe survives (Icy Wind, Crunch's 20%).
+    Serene Grace doubles the chance; Sheer Force removes the foe's drops and
+    the user's raises; Shield Dust blocks the foe's; Clear Body, Contrary,
+    Simple, Defiant, Competitive and Mirror Armor apply.
+  * Foul Play uses the target's Attack and its stages, Body Press the
+    user's Defence and its stages; Psyshock, Psystrike and Secret Sword hit
+    Defence.
+  * Status conditions (docs/mechanics/moves/status-conditions.md), from
+    damaging moves' secondary effects and rampage moves only:
+      - A secondary effect needs the hit to land and the target to survive.
+        A Pokémon with a status can't get another; confusion can come on top.
+      - Burn: physical damage halved, 1/16 max HP lost each turn.
+      - Paralysis: Speed halved, 25% chance to lose each turn.
+      - Poison: 1/8 max HP a turn. Bad poison: n/16, n rising by 1 a turn.
+      - Sleep: 1-3 turns lost, then it wakes and moves.
+      - Freeze: 20% chance to thaw each turn; a defrost move (Scald, Flare
+        Blitz...) thaws the user.
+      - Confusion: 2-5 turns, the last spent snapping out; each turn before
+        that, a 1/3 chance to hit itself (40 power, typeless, physical).
+      - Thrash, Petal Dance, Outrage, Raging Fury: 2-3 turns, then the user
+        is confused. A missed or lost turn ends the rampage early, without
+        confusion. They score 5/6 when choosing moves (move_info.turn_share).
+      - Tri Attack (burn, paralysis or freeze) and Dire Claw (poison,
+        paralysis or sleep) pick one of their statuses at random.
+      - Type and ability immunities are in src/abilities.py.
+  * Not modelled: held items, status moves, weather/terrain, PP, flinching,
+    accuracy and evasion changes, Mold Breaker ignoring Clear Body or
+    Contrary on a move's stat drop.
   * A battle still running after --max-turns turns is a draw, as is a
     double knock-out (e.g. from recoil).
 """
@@ -41,7 +72,7 @@ import duckdb
 import numpy as np
 
 import abilities as AB
-from abilities import ATK, DEF, SPA, SPD, SPE, FLAG
+from abilities import ATK, DEF, SPA, SPD, SPE, FLAG, NONE, PAR, SLP, FRZ, BRN, PSN, TOX, CONFUSION
 
 ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "data" / "pokemon.duckdb"
@@ -54,10 +85,14 @@ LEVEL_FACTOR = (2 * LEVEL) // 5 + 2  # 22
 KIND = {"no_damage": 0, "unusable": 0, "normal": 1, "charge": 2, "recharge": 3}
 CHARGE, RECHARGE = 2, 3
 CRIT_P = np.array([1 / 24, 1 / 8, 1 / 2, 1.0])
+AILMENT = {"paralysis": PAR, "sleep": SLP, "freeze": FRZ, "burn": BRN,
+           "poison": PSN, "bad-poison": TOX, "confusion": CONFUSION}
+STAT = {name: i for i, name in enumerate(AB.STATS)}  # 'atk' -> ATK ...
 MOVE_FLAG_COLUMNS = {  # FLAG name -> move_info column
     "contact": "is_contact", "punch": "is_punch", "bite": "is_bite",
     "pulse": "is_pulse", "sound": "is_sound", "slicing": "is_slicing",
     "wind": "is_wind", "ballistic": "is_ballistic", "secondary": "has_secondary",
+    "defrost": "is_defrost",
 }
 
 
@@ -74,7 +109,13 @@ def base_damage(power, attack, defense):
 # ----------------------------------------------------------------------
 # Loading: one row per entrant (Pokémon + ability)
 # ----------------------------------------------------------------------
-def load(con, rule=RULE):
+def load(con, moves=f"SELECT entrant_id, slot, move_id FROM moveset WHERE rule = '{RULE}'"):
+    """Entrant arrays for the simulator, plus constants (the type chart...).
+
+    `moves` is SQL giving (entrant_id, slot, move_id) rows: the battle
+    moveset by default. The moveset scorer in build_roster.py passes every
+    move each entrant could pick instead.
+    """
     ent = con.execute(
         """SELECT e.entrant_id, e.pokemon_id, e.name, e.ability,
                   r.type1_id, coalesce(r.type2_id, -1) AS type2_id,
@@ -108,66 +149,82 @@ def load(con, rule=RULE):
         E[s] = ent[s].astype(np.int64)
     for s in ("atk", "def", "spa", "spd", "spe"):
         E["alt_" + s] = ent["alt_" + s].astype(np.int64)
+    E["stats"] = np.stack([E[s] for s in AB.STATS], axis=1)            # (n, 5), ATK..SPE
+    E["alt_stats"] = np.stack([E["alt_" + s] for s in AB.STATS], axis=1)
 
-    shape = (n, 4)
-    E.update({
+    mv = con.execute(
+        f"""SELECT m.entrant_id, m.slot, {MOVE_COLUMNS}
+            FROM ({moves}) m JOIN move_info mi USING (move_id)"""
+    ).df()
+    i = np.searchsorted(E["entrant_id"], mv["entrant_id"].to_numpy())
+    k = mv["slot"].to_numpy() - 1
+    E.update(empty_moves(n, none, max(4, k.max() + 1)))  # the battle always has 4 slots
+    set_moves(E, i, k, mv, tpos)
+
+    E.update(AB.ability_arrays(E["ability"], tname, none + 1))
+    consts = {"chart": chart, "NORMAL": tname["normal"], "FIGHTING": tname["fighting"],
+              "FLYING": tname["flying"], "GHOST": tname["ghost"], "WATER": tname["water"],
+              "tpos": tpos, "tname": tname, "n_types": none + 1,
+              "type_status_immune": AB.type_status_immunity(tname, none + 1)}
+    return E, consts
+
+
+# move_info columns that set_moves() reads
+MOVE_COLUMNS = ", ".join(
+    ["mi.move_id", "mi.power", "mi.accuracy", "mi.priority", "mi.damage_class", "mi.type_id",
+     "mi.kind", "mi.min_hits", "mi.max_hits", "mi.hit_mult", "mi.escalating_hits", "mi.drain",
+     "mi.crit_stage", "mi.always_crit", "mi.turn_share", "mi.ailments", "mi.ailment_chance",
+     "mi.rampage", "mi.stat_target",
+     "coalesce(mi.stat_changes, [0, 0, 0, 0, 0]) AS stat_changes", "mi.stat_chance",
+     "mi.attack_stat", "mi.attack_stat_of_target", "mi.defense_stat"]
+    + [f"mi.{c}" for c in MOVE_FLAG_COLUMNS.values()])
+
+
+def empty_moves(n, none, width=4):
+    """Move arrays for n entrants with `width` empty slots (kind 0, never used)."""
+    shape = (n, width)
+    return {
+        "mv_id": np.zeros(shape, dtype=np.int64),
         "mv_power": np.zeros(shape, dtype=np.int64), "mv_acc": np.zeros(shape, dtype=np.int64),
         "mv_prio": np.zeros(shape, dtype=np.int64), "mv_phys": np.zeros(shape, dtype=bool),
         "mv_type": np.full(shape, none), "mv_kind": np.zeros(shape, dtype=np.int64),
         "mv_min_hits": np.ones(shape, dtype=np.int64), "mv_max_hits": np.ones(shape, dtype=np.int64),
         "mv_hit_mult": np.ones(shape), "mv_esc": np.zeros(shape, dtype=bool),
         "mv_drain": np.zeros(shape, dtype=np.int64), "mv_crit_stage": np.zeros(shape, dtype=np.int64),
-        "mv_always_crit": np.zeros(shape, dtype=bool),
+        "mv_always_crit": np.zeros(shape, dtype=bool), "mv_turn_share": np.zeros(shape),
+        "mv_ailment": np.zeros(shape, dtype=np.int64), "mv_ailment_p": np.zeros(shape),
+        "mv_rampage": np.zeros(shape, dtype=bool),
+        "mv_stat_delta": np.zeros(shape + (5,), dtype=np.int64),     # stages, ATK..SPE
+        "mv_stat_foe": np.zeros(shape, dtype=bool), "mv_stat_p": np.zeros(shape),
+        "mv_atk_stat": np.full(shape, ATK), "mv_atk_foe": np.zeros(shape, dtype=bool),
+        "mv_def_stat": np.full(shape, DEF),
         "mv_flag": np.zeros(shape + (len(AB.FLAGS),), dtype=bool),
-    })
-    rows_of = {}
-    for i, p in enumerate(E["pokemon_id"]):
-        rows_of.setdefault(int(p), []).append(i)
-    moves = con.execute(
-        f"""SELECT ms.pokemon_id, ms.slot, {MOVE_COLUMNS}
-            FROM moveset ms JOIN move_info mi USING (move_id)
-            WHERE ms.rule = ?""",
-        [rule],
-    ).fetchall()
-    for p, slot, *move in moves:
-        for i in rows_of.get(int(p), []):
-            set_move(E, i, slot - 1, move, tpos)
-
-    E.update(AB.ability_arrays(E["ability"], tname, none + 1))
-    consts = {"chart": chart, "NORMAL": tname["normal"], "FIGHTING": tname["fighting"],
-              "FLYING": tname["flying"], "GHOST": tname["ghost"], "WATER": tname["water"],
-              "tpos": tpos, "tname": tname, "n_types": none + 1}
-    return E, consts
+    }
 
 
-# move_info columns that set_move() reads, in order
-MOVE_COLUMNS = ", ".join(
-    ["mi.power", "mi.accuracy", "mi.priority", "mi.damage_class", "mi.type_id", "mi.kind",
-     "mi.costs_half_hp", "mi.min_hits", "mi.max_hits", "mi.hit_mult", "mi.escalating_hits",
-     "mi.drain", "mi.crit_stage", "mi.always_crit"]
-    + [f"mi.{c}" for c in MOVE_FLAG_COLUMNS.values()])
-
-
-def set_move(E, i, k, move, tpos):
-    """Fill move slot k of entrant row i from a move_info row (MOVE_COLUMNS order)."""
-    (power, acc, prio, dclass, mtype, kind, half_hp,
-     mn, mx, hm, esc, drain, crit_stage, always_crit) = move[:14]
-    # Moves that cost the user half its HP are never chosen: spamming
-    # them would knock the user out in two turns.
-    kc = 0 if half_hp else KIND[kind]
-    E["mv_kind"][i, k] = kc
-    if kc == 0:
-        return
-    E["mv_power"][i, k], E["mv_acc"][i, k], E["mv_prio"][i, k] = power, acc, prio
-    E["mv_phys"][i, k] = dclass == "physical"
-    E["mv_type"][i, k] = tpos[mtype]
-    E["mv_min_hits"][i, k], E["mv_max_hits"][i, k] = mn, mx
-    E["mv_hit_mult"][i, k], E["mv_esc"][i, k] = hm, esc
-    E["mv_drain"][i, k], E["mv_crit_stage"][i, k] = drain, crit_stage
-    E["mv_always_crit"][i, k] = always_crit
-    for flag, val in zip(MOVE_FLAG_COLUMNS, move[14:]):
-        E["mv_flag"][i, k, FLAG[flag]] = bool(val)
-    E["mv_flag"][i, k, FLAG["recoil"]] = drain < 0
+def set_moves(E, i, k, mv, tpos):
+    """Fill move slot k[j] of entrant row i[j] from row j of `mv` (MOVE_COLUMNS)."""
+    for key, col in [("mv_id", "move_id"), ("mv_power", "power"), ("mv_acc", "accuracy"),
+                     ("mv_prio", "priority"), ("mv_min_hits", "min_hits"),
+                     ("mv_max_hits", "max_hits"), ("mv_hit_mult", "hit_mult"),
+                     ("mv_esc", "escalating_hits"), ("mv_drain", "drain"),
+                     ("mv_crit_stage", "crit_stage"), ("mv_always_crit", "always_crit"),
+                     ("mv_turn_share", "turn_share"), ("mv_rampage", "rampage")]:
+        E[key][i, k] = mv[col].to_numpy()
+    E["mv_kind"][i, k] = mv["kind"].map(KIND).to_numpy()
+    E["mv_phys"][i, k] = (mv["damage_class"] == "physical").to_numpy()
+    E["mv_type"][i, k] = mv["type_id"].map(tpos).to_numpy()
+    E["mv_ailment"][i, k] = mv["ailments"].map(lambda xs: AB.status_bits(AILMENT[x] for x in xs))
+    E["mv_stat_delta"][i, k] = np.stack(mv["stat_changes"].to_list()).reshape(-1, 5)
+    E["mv_stat_foe"][i, k] = (mv["stat_target"] == "foe").to_numpy()
+    E["mv_stat_p"][i, k] = mv["stat_chance"].to_numpy() / 100
+    E["mv_atk_stat"][i, k] = mv["attack_stat"].map(STAT).to_numpy()
+    E["mv_atk_foe"][i, k] = mv["attack_stat_of_target"].to_numpy()
+    E["mv_def_stat"][i, k] = mv["defense_stat"].map(STAT).to_numpy()
+    E["mv_ailment_p"][i, k] = mv["ailment_chance"].to_numpy() / 100
+    for flag, col in MOVE_FLAG_COLUMNS.items():
+        E["mv_flag"][i, k, FLAG[flag]] = mv[col].to_numpy()
+    E["mv_flag"][i, k, FLAG["recoil"]] = (mv["drain"] < 0).to_numpy()
 
 
 # ----------------------------------------------------------------------
@@ -178,6 +235,69 @@ def roll_hits(rng, mn, mx):
     u = rng.random(len(mn))
     two_to_five = np.select([u < 0.35, u < 0.70, u < 0.85], [2, 3, 4], 5)
     return np.where((mn == 2) & (mx == 5), two_to_five, mx)
+
+
+def pick_status(rng, statuses):
+    """One status code per bitmask, uniformly among the codes it holds."""
+    bits = (statuses[:, None] >> np.arange(CONFUSION + 1)) & 1
+    r = rng.integers(0, np.maximum(bits.sum(axis=1), 1))
+    return (np.cumsum(bits, axis=1) > r[:, None]).argmax(axis=1)
+
+
+def move_type(E, C, p, slot):
+    """The type a move hits as after the user's ability, and whether it gets the x1.2 for it."""
+    mtype = E["mv_type"][p, slot]
+    to_ate = (E["ate_type"][p] >= 0) & (mtype == C["NORMAL"])
+    mtype = np.where(to_ate, E["ate_type"][p], mtype)
+    mtype = np.where(E["normalize"][p], C["NORMAL"], mtype)
+    sound = E["mv_flag"][p, slot, FLAG["sound"]]
+    mtype = np.where(E["liquid_voice"][p] & sound, C["WATER"], mtype)
+    return mtype, to_ate | E["normalize"][p]
+
+
+def attack_terms(E, C, pa, slot):
+    """What the attacker's own ability does to move `slot`, before the foe,
+    HP or turn order come in. Battles.terms builds on it, and build_roster
+    scores moves with it, so movesets are picked by the battle's own rules."""
+    phys = E["mv_phys"][pa, slot]
+    flags = E["mv_flag"][pa, slot].copy()  # (m, n_flags)
+    flags[:, FLAG["contact"]] &= ~E["long_reach"][pa]
+    has_flag = lambda code: flags[np.arange(len(pa)), code]
+    mtype, ate_boost = move_type(E, C, pa, slot)
+
+    listed = E["mv_power"][pa, slot]
+    power = listed * np.where(ate_boost, 1.2, 1.0)
+    power *= np.where(E["technician"][pa] & (listed <= 60), 1.5, 1.0)
+    power *= np.where(E["type_power_type"][pa] == mtype, E["type_power_mult"][pa], 1.0)
+    power *= np.where(has_flag(E["flag_power_flag"][pa]), E["flag_power_mult"][pa], 1.0)
+
+    own_type = (mtype == E["t1"][pa]) | (mtype == E["t2"][pa]) | E["stab_all"][pa]
+
+    acc = E["mv_acc"][pa, slot]
+    p_hit = acc / 100 * E["acc_mult"][pa] * np.where(phys, E["phys_acc_mult"][pa], 1.0)
+    p_hit = np.where((acc > 100) | E["no_guard"][pa], 1.0, np.minimum(p_hit, 1.0))
+
+    cstage = np.minimum(E["mv_crit_stage"][pa, slot] + E["super_luck"][pa], 3)
+    cstage = np.where(E["mv_always_crit"][pa, slot], 3, cstage)
+
+    mn, mx = E["mv_min_hits"][pa, slot], E["mv_max_hits"][pa, slot]
+    link = E["skill_link"][pa] & (mx == 5)
+    kind = E["mv_kind"][pa, slot]
+    # Truant loafs on the recharge turn anyway, so recharge moves cost it nothing.
+    turn_share = np.where(E["truant"][pa] & (kind == RECHARGE), 1.0, E["mv_turn_share"][pa, slot])
+    return {
+        "phys": phys, "flags": flags, "mtype": mtype, "power": power,
+        "stab": np.where(own_type, E["stab_mult"][pa], 1.0),
+        "p_hit": p_hit, "crit_p": CRIT_P[cstage],
+        "crit_mult": np.where(E["sniper"][pa], 2.25, 1.5),
+        "min_hits": np.where(link, 5, mn), "max_hits": mx,
+        "hit_mean": np.where(link, 5.0, E["mv_hit_mult"][pa, slot]),
+        "kind": kind, "turn_share": turn_share,
+        # Foul Play: the target's Attack; Body Press: the user's Defence;
+        # Psyshock: hits Defence.
+        "atk_stat": E["mv_atk_stat"][pa, slot], "atk_foe": E["mv_atk_foe"][pa, slot],
+        "def_stat": E["mv_def_stat"][pa, slot],
+    }
 
 
 class Battles:
@@ -201,6 +321,15 @@ class Battles:
             "loaf": np.zeros((2, n), dtype=bool),
             "disguise": E["disguise"][prof].copy(),
             "ice_face": E["ice_face"][prof].copy(),
+            "status": np.full((2, n), NONE, dtype=np.int64),   # NONE, PAR, ... TOX
+            "sleep": np.zeros((2, n), dtype=np.int64),         # sleep counter
+            "toxic": np.zeros((2, n), dtype=np.int64),         # bad poison: n in n/16
+            "confused": np.zeros((2, n), dtype=np.int64),      # confusion counter
+            "rampage": np.zeros((2, n), dtype=np.int64),       # rampage turns left
+            # Move choice: redone when stages or statuses differ from the last look.
+            "stale": np.ones((2, n), dtype=bool),
+            "st_seen": np.zeros((5, 2, n), dtype=np.int64),
+            "status_seen": np.full((2, n), NONE, dtype=np.int64),
         }
 
     # -- helpers -------------------------------------------------------
@@ -208,33 +337,28 @@ class Battles:
         self.S = {k: v[..., mask] for k, v in self.S.items()}
 
     def stat(self, s, cols, which):
+        """Level-50 stat `which` (ATK..SPE, scalar or per battle), before stages."""
         E, S = self.E, self.S
         p = S["prof"][s, cols]
         use_alt = E["stance_change"][p] | (
             E["schooling"][p] & (S["hp"][s, cols] * 4 > S["maxhp"][s, cols]))
-        return np.where(use_alt, E["alt_" + which][p], E[which][p])
-
-    def move_type(self, p, slot):
-        E, C = self.E, self.C
-        mtype = E["mv_type"][p, slot]
-        to_ate = (E["ate_type"][p] >= 0) & (mtype == C["NORMAL"])
-        mtype = np.where(to_ate, E["ate_type"][p], mtype)
-        mtype = np.where(E["normalize"][p], C["NORMAL"], mtype)
-        sound = E["mv_flag"][p, slot, FLAG["sound"]]
-        mtype = np.where(E["liquid_voice"][p] & sound, C["WATER"], mtype)
-        return mtype, to_ate | E["normalize"][p]
+        return np.where(use_alt, E["alt_stats"][p, which], E["stats"][p, which])
 
     def priority(self, s, cols):
         E, S = self.E, self.S
         p, slot = S["prof"][s, cols], S["slot"][s, cols]
-        mtype, _ = self.move_type(p, slot)
+        mtype, _ = move_type(E, self.C, p, slot)
         prio = E["mv_prio"][p, slot].copy()
         prio += E["gale_wings"][p] & (mtype == self.C["FLYING"]) & (S["hp"][s, cols] == S["maxhp"][s, cols])
         prio += 3 * (E["triage"][p] & (E["mv_drain"][p, slot] > 0))
         return np.where(S["has"][s, cols], prio, 0)
 
     def speed(self, s, cols):
-        return self.stat(s, cols, "spe") * stage_mult(self.S["st"][SPE, s, cols])
+        E, S = self.E, self.S
+        status = S["status"][s, cols]
+        quick_feet = (E["status_boost"][S["prof"][s, cols]] == SPE) & (status != NONE)
+        mult = np.where(quick_feet, 1.5, np.where(status == PAR, 0.5, 1.0))
+        return self.stat(s, cols, SPE) * stage_mult(S["st"][SPE, s, cols]) * mult
 
     def change_stage(self, side, cols, stat, delta, by_foe):
         """Change one stat stage for (side, battle) pairs, applying abilities."""
@@ -266,35 +390,33 @@ class Battles:
         m = len(cols)
         pa, pd = S["prof"][s, cols], S["prof"][o, cols]
         dab = ~E["mold_breaker"][pa]          # defender's ability applies
-        phys = E["mv_phys"][pa, slot]
-        flags = E["mv_flag"][pa, slot].copy()  # (m, n_flags)
-        flags[:, FLAG["contact"]] &= ~E["long_reach"][pa]
+        at = attack_terms(E, C, pa, slot)
+        phys, flags, mtype = at["phys"], at["flags"], at["mtype"]
         rows = np.arange(m)
         has_flag = lambda code: flags[rows, code]
-        mtype, ate_boost = self.move_type(pa, slot)
 
-        listed = E["mv_power"][pa, slot]
-        power = listed * np.where(ate_boost, 1.2, 1.0)
-        power *= np.where(E["technician"][pa] & (listed <= 60), 1.5, 1.0)
-        power *= np.where(E["type_power_type"][pa] == mtype, E["type_power_mult"][pa], 1.0)
         hp_a, max_a = S["hp"][s, cols], S["maxhp"][s, cols]
-        power *= np.where((E["pinch_type"][pa] == mtype) & (hp_a * 3 <= max_a), 1.5, 1.0)
-        power *= np.where(has_flag(E["flag_power_flag"][pa]), E["flag_power_mult"][pa], 1.0)
+        power = at["power"] * np.where((E["pinch_type"][pa] == mtype) & (hp_a * 3 <= max_a), 1.5, 1.0)
         if moving_second is not None:
             power *= np.where(E["analytic"][pa] & moving_second, 1.3, 1.0)
         power = np.floor(power)
 
-        a_raw = np.where(phys, self.stat(s, cols, "atk"), self.stat(s, cols, "spa")).astype(float)
-        d_raw = np.where(phys, self.stat(o, cols, "def"), self.stat(o, cols, "spd")).astype(float)
-        a_raw *= np.where(phys, E["atk_mult"][pa], 1.0)
-        a_raw *= np.where(E["defeatist"][pa] & (hp_a * 2 <= max_a), 0.5, 1.0)
-        a_stage = S["st"][np.where(phys, ATK, SPA), s, cols]
-        d_stage = S["st"][np.where(phys, DEF, SPD), o, cols]
-        a_stage = np.where(E["unaware"][pd] & dab, 0, a_stage)
+        a_stat, d_stat = at["atk_stat"], at["def_stat"]
+        a_side = np.where(at["atk_foe"], o, s)        # Foul Play: the target's Attack
+        a_raw = self.stat(a_side, cols, a_stat).astype(float)
+        d_raw = self.stat(o, cols, d_stat).astype(float)
+        # The user's Attack boosts and cuts apply to whichever Attack the move uses.
+        a_raw *= np.where(a_stat == ATK, E["atk_mult"][pa], 1.0)
+        a_raw *= np.where(E["defeatist"][pa] & (hp_a * 2 <= max_a) & (a_stat != DEF), 0.5, 1.0)
+        st_a, st_d = S["status"][s, cols], S["status"][o, cols]
+        boost_a, boost_d = E["status_boost"][pa], E["status_boost"][pd]
+        a_raw *= np.where((a_stat == ATK) & (st_a != NONE) & (boost_a == ATK), 1.5, 1.0)      # Guts
+        d_raw *= np.where(dab & (d_stat == DEF) & (st_d != NONE) & (boost_d == DEF), 1.5, 1.0)  # Marvel Scale
+        a_stage = S["st"][a_stat, a_side, cols]
+        d_stage = S["st"][d_stat, o, cols]
+        # Unaware ignores the other Pokémon's stages, never its own (Foul Play into Unaware).
+        a_stage = np.where(E["unaware"][pd] & dab & ~at["atk_foe"], 0, a_stage)
         d_stage = np.where(E["unaware"][pa], 0, d_stage)
-
-        own_type = (mtype == E["t1"][pa]) | (mtype == E["t2"][pa]) | E["stab_all"][pa]
-        stab = np.where(own_type, E["stab_mult"][pa], 1.0)
 
         dt1, dt2 = E["t1"][pd], E["t2"][pd]
         f1, f2 = C["chart"][mtype, dt1], C["chart"][mtype, dt2]
@@ -321,31 +443,19 @@ class Battles:
         taken *= np.where(E["filter"][pd] & (eff > 1), 0.75, 1.0)
         taken *= np.where(E["multiscale"][pd] & (S["hp"][o, cols] == S["maxhp"][o, cols]), 0.5, 1.0)
         mult *= np.where(dab, taken, 1.0)
+        mult *= np.where(phys & (st_a == BRN) & (boost_a != ATK), 0.5, 1.0)          # burn
 
-        acc = E["mv_acc"][pa, slot]
-        p_hit = acc / 100 * E["acc_mult"][pa] * np.where(phys, E["phys_acc_mult"][pa], 1.0)
-        never_miss = (acc > 100) | E["no_guard"][pa] | E["no_guard"][pd]
-        p_hit = np.where(never_miss, 1.0, np.minimum(p_hit, 1.0))
-
-        cstage = np.minimum(E["mv_crit_stage"][pa, slot] + E["super_luck"][pa], 3)
-        cstage = np.where(E["mv_always_crit"][pa, slot], 3, cstage)
-        crit_p = np.where(dab & E["crit_immune"][pd], 0.0, CRIT_P[cstage])
-
-        mn, mx = E["mv_min_hits"][pa, slot], E["mv_max_hits"][pa, slot]
-        link = E["skill_link"][pa] & (mx == 5)
         return {
-            "pa": pa, "pd": pd, "dab": dab, "phys": phys, "mtype": mtype,
+            **at,
+            "pa": pa, "pd": pd, "dab": dab,
             "contact": flags[:, FLAG["contact"]],
-            "power": power, "stab": stab, "eff": eff_total, "mult": mult,
+            "power": power, "eff": eff_total, "mult": mult,
             "A": a_raw * stage_mult(a_stage), "D": d_raw * stage_mult(d_stage),
             "A_crit": a_raw * stage_mult(np.maximum(a_stage, 0)),
             "D_crit": d_raw * stage_mult(np.minimum(d_stage, 0)),
-            "p_hit": p_hit, "crit_p": crit_p,
-            "crit_mult": np.where(E["sniper"][pa], 2.25, 1.5),
-            "min_hits": np.where(link, 5, mn), "max_hits": mx,
-            "hit_mean": np.where(link, 5.0, E["mv_hit_mult"][pa, slot]),
-            "kind": E["mv_kind"][pa, slot], "esc": E["mv_esc"][pa, slot],
-            "drain": E["mv_drain"][pa, slot],
+            "p_hit": np.where(E["no_guard"][pd], 1.0, at["p_hit"]),
+            "crit_p": np.where(dab & E["crit_immune"][pd], 0.0, at["crit_p"]),
+            "esc": E["mv_esc"][pa, slot], "drain": E["mv_drain"][pa, slot],
         }
 
     def expected(self, s, o, cols, slot):
@@ -354,17 +464,31 @@ class Battles:
         normal = base_damage(t["power"], t["A"], t["D"])
         crit = base_damage(t["power"], t["A_crit"], t["D_crit"]) * t["crit_mult"]
         per_hit = ((1 - t["crit_p"]) * normal + t["crit_p"] * crit) * 0.925 * t["stab"] * t["eff"] * t["mult"]
-        slow = np.where((t["kind"] == CHARGE) | (t["kind"] == RECHARGE), 0.5, 1.0)
-        return per_hit * t["hit_mean"] * t["p_hit"] * slow * (t["kind"] > 0)
+        return per_hit * t["hit_mean"] * t["p_hit"] * t["turn_share"] * (t["kind"] > 0)
 
     def choose_moves(self):
-        n = self.S["hp"].shape[1]
-        cols = np.arange(n)
+        """Each side picks its move with the highest expected damage now.
+
+        Runs every turn, so after Draco Meteor a Pokémon can switch to a
+        better move. Only battles whose stat stages or statuses changed
+        since the last choice are redone (the rest would pick the same
+        move). A side that is charging, recharging or mid-rampage keeps its
+        move until it is free.
+        """
+        S = self.S
+        changed = (S["st"] != S["st_seen"]).any(axis=(0, 1)) | (S["status"] != S["status_seen"]).any(axis=0)
+        S["stale"] |= changed
+        S["st_seen"][...] = S["st"]
+        S["status_seen"][...] = S["status"]
         for s in (0, 1):
-            side = np.full(n, s)
-            exp = np.stack([self.expected(side, 1 - side, cols, np.full(n, k)) for k in range(4)])
-            self.S["slot"][s] = exp.argmax(axis=0)
-            self.S["has"][s] = exp.max(axis=0) > 0
+            locked = S["charging"][s] | S["recharging"][s] | (S["rampage"][s] > 0)
+            cols = np.flatnonzero(S["stale"][s] & ~locked)
+            S["stale"][s, cols] = False
+            side = np.full(len(cols), s)
+            exp = np.stack([self.expected(side, 1 - side, cols, np.full(len(cols), k))
+                            for k in range(4)])
+            S["slot"][s, cols] = exp.argmax(axis=0)
+            S["has"][s, cols] = exp.max(axis=0) > 0
 
     def enter(self):
         """Abilities that act when the battle starts: Intimidate, Download."""
@@ -385,8 +509,8 @@ class Battles:
             o = 1 - s
             dl = E["download"][S["prof"][s]]
             side_o = np.full(n, o)
-            foe_def = self.stat(side_o, cols, "def") * stage_mult(S["st"][DEF, o])
-            foe_spd = self.stat(side_o, cols, "spd") * stage_mult(S["st"][SPD, o])
+            foe_def = self.stat(side_o, cols, DEF) * stage_mult(S["st"][DEF, o])
+            foe_spd = self.stat(side_o, cols, SPD) * stage_mult(S["st"][SPD, o])
             up_atk = dl & (foe_def < foe_spd)
             up_spa = dl & ~(foe_def < foe_spd)
             self.change_stage(np.full(up_atk.sum(), s), cols[up_atk], ATK, 1, False)
@@ -409,6 +533,11 @@ class Battles:
         loafing = truant & S["loaf"][s, cols]
         S["loaf"][s[truant], cols[truant]] = ~S["loaf"][s[truant], cols[truant]]
         can &= ~loafing
+
+        idx = np.flatnonzero(can)
+        can[idx] = self.can_move(s[idx], cols[idx], pa[idx], slot[idx])
+        lost = S["has"][s, cols] & ~can          # a lost turn ends a rampage
+        S["rampage"][s[lost], cols[lost]] = 0
 
         kind = E["mv_kind"][pa, slot]
         charging = S["charging"][s, cols]
@@ -480,6 +609,9 @@ class Battles:
             self.change_stage(o[sel], cols[sel], stat, delta[sel, stat], False)
             sel = half & (half_delta[:, stat] != 0)
             self.change_stage(o[sel], cols[sel], stat, half_delta[sel, stat], False)
+        self.apply_secondary(o, cols, t, slot, alive)
+        self.apply_stat_changes(s, o, cols, t, slot, landed, alive)
+        self.rampage_step(s, cols, E["mv_rampage"][t["pa"], slot], landed)
         anger = alive & crit & E["anger_point"][pd]
         S["st"][ATK, o[anger], cols[anger]] = 6
         slow = alive & (E["cotton_down"][pd] | (contact & E["gooey"][pd]))
@@ -488,11 +620,116 @@ class Battles:
         rest = landed & (t["kind"] == RECHARGE) & ~fainted
         S["recharging"][s[rest], cols[rest]] = True
 
+    # -- status conditions ---------------------------------------------
+    def can_move(self, s, cols, pa, slot):
+        """Sleep, freeze, confusion, then paralysis: which movers act this turn."""
+        E, S, rng = self.E, self.S, self.rng
+        m = len(cols)
+        status = S["status"][s, cols]
+        asleep = status == SLP
+        S["sleep"][s, cols] -= np.where(asleep, 1 + E["early_bird"][pa], 0)
+        woke = asleep & (S["sleep"][s, cols] <= 0)
+        frozen = status == FRZ
+        thaw = frozen & ((rng.random(m) < 0.2) | E["mv_flag"][pa, slot, FLAG["defrost"]])
+        S["status"][s[woke | thaw], cols[woke | thaw]] = NONE
+        can = ~(asleep & ~woke) & ~(frozen & ~thaw)
+
+        conf = can & (S["confused"][s, cols] > 0)
+        S["confused"][s[conf], cols[conf]] -= 1                 # at 0 it snaps out and moves
+        self_hit = conf & (S["confused"][s, cols] > 0) & (rng.random(m) < 1 / 3)
+        self.hurt_self(s[self_hit], cols[self_hit])
+        para = (status == PAR) & (rng.random(m) < 0.25)
+        return can & ~self_hit & ~para
+
+    def hurt_self(self, s, cols):
+        """Confusion: a 40-power typeless physical hit on itself."""
+        E, S = self.E, self.S
+        p = S["prof"][s, cols]
+        A = self.stat(s, cols, ATK) * E["atk_mult"][p] * stage_mult(S["st"][ATK, s, cols])
+        D = self.stat(s, cols, DEF) * stage_mult(S["st"][DEF, s, cols])
+        roll = self.rng.integers(85, 101, len(cols))
+        S["hp"][s, cols] -= np.floor(base_damage(40, A, D) * roll / 100).astype(np.int64)
+
+    def inflict(self, side, cols, code, dab):
+        """Give status `code` (or CONFUSION) where the Pokémon can get it.
+
+        `dab` is False where the attacker's Mold Breaker ignores immunity abilities.
+        """
+        E, S, C, rng = self.E, self.S, self.C, self.rng
+        p = S["prof"][side, cols]
+        immune = (C["type_status_immune"][E["t1"][p]] | C["type_status_immune"][E["t2"][p]]
+                  | np.where(dab, E["status_immune"][p], 0))
+        free = ((immune >> code) & 1) == 0
+        conf = free & (code == CONFUSION) & (S["confused"][side, cols] == 0)
+        S["confused"][side[conf], cols[conf]] = rng.integers(2, 6, conf.sum())
+        new = free & (code != CONFUSION) & (S["status"][side, cols] == NONE)
+        side, cols, code = side[new], cols[new], code[new]
+        S["status"][side, cols] = code
+        S["sleep"][side, cols] = rng.integers(2, 5, len(cols))  # 1-3 turns lost
+        S["toxic"][side, cols] = 0
+
+    def apply_secondary(self, o, cols, t, slot, hit):
+        """The attacker's move may give the target a status or confusion,
+        picked at random when the move has several (Tri Attack)."""
+        E = self.E
+        pa, pd, dab = t["pa"], t["pd"], t["dab"]
+        statuses = E["mv_ailment"][pa, slot]                 # bitmask of status codes
+        chance = E["mv_ailment_p"][pa, slot] * np.where(E["serene_grace"][pa], 2, 1)
+        blocked = E["sheer_force"][pa] | (dab & E["shield_dust"][pd])
+        go = hit & (statuses != 0) & ~blocked & (self.rng.random(len(cols)) < chance)
+        self.inflict(o[go], cols[go], pick_status(self.rng, statuses[go]), dab[go])
+
+    def apply_stat_changes(self, s, o, cols, t, slot, landed, alive):
+        """The move's stat changes: the user's once it lands (Draco Meteor),
+        the foe's once it lands and the foe survives (Icy Wind). Sheer Force
+        stops the foe's and the user's raises; Shield Dust stops the foe's."""
+        E = self.E
+        pa, pd, dab = t["pa"], t["pd"], t["dab"]
+        delta = E["mv_stat_delta"][pa, slot]                   # (m, 5)
+        on_foe = E["mv_stat_foe"][pa, slot]
+        secondary = on_foe | (delta > 0).any(axis=1)
+        blocked = (E["sheer_force"][pa] & secondary) | (on_foe & dab & E["shield_dust"][pd])
+        chance = E["mv_stat_p"][pa, slot] * np.where(E["serene_grace"][pa], 2, 1)
+        go = np.where(on_foe, alive, landed) & ~blocked & (self.rng.random(len(cols)) < chance)
+        for foe in (False, True):
+            target = o if foe else s
+            for stat in range(5):
+                sel = go & (on_foe == foe) & (delta[:, stat] != 0)
+                self.change_stage(target[sel], cols[sel], stat, delta[sel, stat], foe)
+
+    def rampage_step(self, s, cols, rampage, landed):
+        """Rampage moves: 2-3 turns, then confusion; a miss ends it without."""
+        S = self.S
+        start = rampage & (S["rampage"][s, cols] == 0)
+        S["rampage"][s[start], cols[start]] = self.rng.integers(2, 4, start.sum())
+        S["rampage"][s[rampage & ~landed], cols[rampage & ~landed]] = 0
+        hit = rampage & landed
+        S["rampage"][s[hit], cols[hit]] -= 1
+        done = hit & (S["rampage"][s, cols] == 0)
+        self.inflict(s[done], cols[done], np.full(done.sum(), CONFUSION), np.ones(done.sum(), dtype=bool))
+
+    def end_of_turn(self, cols):
+        """Shed Skin, then burn and poison damage (Poison Heal heals instead)."""
+        E, S = self.E, self.S
+        for s in (0, 1):
+            p = S["prof"][s, cols]
+            shed = E["shed_skin"][p] & (self.rng.random(len(cols)) < 0.3)
+            S["status"][s, cols] = np.where(shed, NONE, S["status"][s, cols])
+            status, maxhp = S["status"][s, cols], S["maxhp"][s, cols]
+            S["toxic"][s, cols] += status == TOX
+            sixteenth, eighth = np.maximum(1, maxhp // 16), np.maximum(1, maxhp // 8)
+            loss = np.select([status == BRN, status == PSN, status == TOX],
+                             [sixteenth, eighth, sixteenth * np.minimum(S["toxic"][s, cols], 15)], 0)
+            loss = np.where(E["magic_guard"][p], 0, loss)
+            loss = np.where(E["poison_heal"][p] & ((status == PSN) | (status == TOX)), -eighth, loss)
+            S["hp"][s, cols] = np.minimum(maxhp, S["hp"][s, cols] - loss)
+
     def turn(self):
         E, S, rng = self.E, self.S, self.rng
         n = S["hp"].shape[1]
         cols = np.arange(n)
         zero, one = np.zeros(n, dtype=np.int64), np.ones(n, dtype=np.int64)
+        self.choose_moves()
         pr0, pr1 = self.priority(zero, cols), self.priority(one, cols)
         sp0, sp1 = self.speed(zero, cols), self.speed(one, cols)
         p0, p1 = S["prof"]
@@ -509,6 +746,8 @@ class Battles:
         alive = (S["hp"][0] > 0) & (S["hp"][1] > 0)
         self.act((1 - first)[alive], first[alive], cols[alive], np.ones(alive.sum(), dtype=bool))
 
+        alive = (S["hp"][0] > 0) & (S["hp"][1] > 0)
+        self.end_of_turn(cols[alive])
         alive = (S["hp"][0] > 0) & (S["hp"][1] > 0)
         for s in (0, 1):
             boost = alive & E["speed_boost"][S["prof"][s]]

@@ -14,9 +14,15 @@ import numpy as np
 ATK, DEF, SPA, SPD, SPE = range(5)
 STATS = ["atk", "def", "spa", "spd", "spe"]
 
-# Move properties an ability can react to. Codes are used in arrays.
+# Status conditions. A Pokémon has at most one of NONE..TOX. CONFUSION is
+# separate (it can come on top of another status) and is used as a code
+# only for moves that confuse and for immunities.
+NONE, PAR, SLP, FRZ, BRN, PSN, TOX, CONFUSION = range(8)
+ALL_STATUS = {PAR, SLP, FRZ, BRN, PSN, TOX}
+
+# Move properties an ability (or freezing) reacts to. Codes are used in arrays.
 FLAGS = ["none", "contact", "punch", "bite", "pulse", "sound", "slicing",
-         "wind", "ballistic", "recoil", "secondary"]
+         "wind", "ballistic", "recoil", "secondary", "defrost"]
 FLAG = {name: i for i, name in enumerate(FLAGS)}
 
 # ----------------------------------------------------------------------
@@ -63,10 +69,35 @@ SCRAPPY = {"scrappy", "minds-eye"}  # Normal and Fighting moves hit Ghosts
 # Sturdy, Disguise...).
 MOLD_BREAKER = {"mold-breaker", "teravolt", "turboblaze"}
 NO_RECOIL = {"rock-head", "magic-guard"}
-MAGIC_GUARD = {"magic-guard"}    # also no Rough Skin / Aftermath damage
+MAGIC_GUARD = {"magic-guard"}    # also no Rough Skin / Aftermath / burn / poison damage
 LONG_REACH = {"long-reach"}      # its moves don't make contact
 ANALYTIC = {"analytic"}          # x1.3 when moving after the target
 DEFEATIST = {"defeatist"}        # Attack and Sp. Atk halved at half HP or less
+
+SHEER_FORCE = {"sheer-force"}    # its moves' secondary effects never happen (they get x1.3 above)
+SERENE_GRACE = {"serene-grace"}  # its moves' secondary effects twice as likely
+
+# ----------------------------------------------------------------------
+# Status conditions
+# ----------------------------------------------------------------------
+TYPE_STATUS_IMMUNITY = {         # Pokémon of this type can't get these
+    "electric": {PAR}, "fire": {BRN}, "ice": {FRZ},
+    "poison": {PSN, TOX}, "steel": {PSN, TOX},
+}
+STATUS_IMMUNITY = {              # Pokémon with this ability can't get these
+    "limber": {PAR}, "insomnia": {SLP}, "vital-spirit": {SLP}, "sweet-veil": {SLP},
+    "water-veil": {BRN}, "water-bubble": {BRN}, "thermal-exchange": {BRN},
+    "immunity": {PSN, TOX}, "pastel-veil": {PSN, TOX}, "magma-armor": {FRZ},
+    "own-tempo": {CONFUSION}, "oblivious": {CONFUSION},
+    "comatose": ALL_STATUS, "purifying-salt": ALL_STATUS,
+}
+# x1.5 to this stat while it has a status. Guts also ignores burn's halving
+# of physical damage; Quick Feet ignores paralysis halving Speed.
+STATUS_BOOST = {"guts": ATK, "marvel-scale": DEF, "quick-feet": SPE}
+SHIELD_DUST = {"shield-dust"}    # foe's secondary effects never happen to it
+EARLY_BIRD = {"early-bird"}      # sleep counter runs down twice as fast
+POISON_HEAL = {"poison-heal"}    # poisoned: heals 1/8 max HP a turn instead of losing HP
+SHED_SKIN = {"shed-skin"}        # 30% chance each turn to cure its status
 
 # ----------------------------------------------------------------------
 # Turn order
@@ -164,7 +195,8 @@ _GROUPS = [
     STAB_ON_ALL_MOVES, TECHNICIAN, TYPE_POWER, PINCH_TYPE, FLAG_POWER, ATE,
     NORMALIZE, LIQUID_VOICE, SKILL_LINK, SUPER_LUCK, SNIPER, TINTED_LENS,
     NEUROFORCE, SCRAPPY, MOLD_BREAKER, NO_RECOIL, MAGIC_GUARD, LONG_REACH,
-    ANALYTIC, DEFEATIST, TRUANT, SPEED_BOOST, QUICK_DRAW, STALL, GALE_WINGS,
+    ANALYTIC, DEFEATIST, SHEER_FORCE, SERENE_GRACE, STATUS_IMMUNITY, STATUS_BOOST,
+    SHIELD_DUST, EARLY_BIRD, POISON_HEAL, SHED_SKIN, TRUANT, SPEED_BOOST, QUICK_DRAW, STALL, GALE_WINGS,
     TRIAGE, TYPE_IMMUNITY, FLAG_IMMUNITY, WONDER_GUARD, PRIORITY_BLOCK,
     TYPE_TAKEN, FLAG_TAKEN, CLASS_TAKEN, FILTER, MULTISCALE, STURDY, DISGUISE,
     ICE_FACE, CRIT_IMMUNE, ON_HIT, ANGER_POINT, COTTON_DOWN, GOOEY, ROUGH_SKIN,
@@ -177,17 +209,23 @@ MODELLED = sorted(set().union(*_GROUPS) | {"rattled"})
 NOT_MODELLED = {
     "weather and terrain": "Drizzle, Drought, Sand Stream, Snow Warning, the Surge abilities, "
                            "Swift Swim, Chlorophyll, Sand Rush, Solar Power, Protosynthesis, Quark Drive...",
-    "status conditions": "Guts, Marvel Scale, Quick Feet, Poison Heal, Static, Flame Body, "
-                         "Poison Point, Effect Spore, Synchronize, Immunity, Insomnia...",
+    "status conditions": "Static, Flame Body, Poison Point, Effect Spore, Poison Touch, "
+                         "Toxic Chain, Synchronize, Toxic Boost, Flare Boost, Tangled Feet, "
+                         "Leaf Guard, Hydration, Flower Veil, Shields Down, Heatproof's burn halving...",
     "held items": "Unburden, Pickpocket, Harvest, Cheek Pouch, Klutz, Magician, Ripen...",
     "switching out": "Regenerator, Natural Cure, Shadow Tag, Arena Trap, Emergency Exit, Zero to Hero...",
-    "flinching and side effects": "Serene Grace, Steadfast, Shield Dust, Stench...",
+    "flinching and stat-change side effects": "Steadfast, Stench, Inner Focus' flinch immunity...",
     "copying or disabling moves": "Cursed Body, Mummy, Trace, Wandering Spirit...",
     "status moves (never used)": "Prankster, Magic Bounce, Good as Gold, Mycelium Might...",
     "double battles only": "Telepathy, Friend Guard, Plus, Minus, Healer, Costar...",
     "other form changes": "Zen Mode, Shields Down, Gulp Missile, Hunger Switch, Battle Bond...",
     "knock-out boosts (battle ends at the first knock-out)": "Moxie, Beast Boost, Chilling Neigh, Grim Neigh...",
 }
+
+
+def status_bits(codes):
+    """Set of status codes -> bitmask, so a set can live in an int array."""
+    return sum(1 << c for c in codes)
 
 
 def ability_arrays(abilities, type_index, n_types):
@@ -253,6 +291,14 @@ def ability_arrays(abilities, type_index, n_types):
         "mold_breaker": member(MOLD_BREAKER),
         "no_recoil": member(NO_RECOIL),
         "magic_guard": member(MAGIC_GUARD),
+        "sheer_force": member(SHEER_FORCE),
+        "serene_grace": member(SERENE_GRACE),
+        "status_immune": lookup(STATUS_IMMUNITY, 0, status_bits, np.int64),
+        "status_boost": lookup(STATUS_BOOST, -1, dtype=np.int64),
+        "shield_dust": member(SHIELD_DUST),
+        "early_bird": member(EARLY_BIRD),
+        "poison_heal": member(POISON_HEAL),
+        "shed_skin": member(SHED_SKIN),
         "long_reach": member(LONG_REACH),
         "analytic": member(ANALYTIC),
         "defeatist": member(DEFEATIST),
@@ -304,3 +350,11 @@ def ability_arrays(abilities, type_index, n_types):
         "stance_change": member(STANCE_CHANGE),
         "schooling": member(SCHOOLING),
     }
+
+
+def type_status_immunity(type_index, n_types):
+    """Bitmask (1 << status code) of the statuses each type-chart column is immune to."""
+    out = np.zeros(n_types, dtype=np.int64)
+    for type_name, codes in TYPE_STATUS_IMMUNITY.items():
+        out[type_index[type_name]] = status_bits(codes)
+    return out

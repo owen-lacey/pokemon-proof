@@ -45,6 +45,7 @@ from pathlib import Path
 
 import duckdb
 import numpy as np
+import pandas as pd
 
 import abilities as AB
 import simulate as sim
@@ -62,7 +63,7 @@ EXCLUDED_ABILITIES = {"imposter"}
 ABILITY_POOL = [a for a in AB.MODELLED if a not in EXCLUDED_ABILITIES]
 
 MOVE_POOL_SQL = f"""
-SELECT mi.move_id, mi.move, {sim.MOVE_COLUMNS}
+SELECT mi.move, {sim.MOVE_COLUMNS}
 FROM move_info mi
 WHERE mi.kind IN ('normal', 'charge', 'recharge')
   AND NOT mi.costs_half_hp
@@ -107,13 +108,8 @@ def candidate_rows(E, consts, cands, moves):
     """Entrant rows for generated Pokémon, in the simulator's format."""
     m = len(cands)
     none = consts["n_types"] - 1
-    rows = {}
-    for key, arr in E.items():
-        rows[key] = np.zeros((m,) + arr.shape[1:], dtype=arr.dtype)
-    rows["mv_type"][:] = none
-    rows["mv_min_hits"][:] = 1
-    rows["mv_max_hits"][:] = 1
-    rows["mv_hit_mult"][:] = 1.0
+    rows = {key: np.zeros((m,) + arr.shape[1:], dtype=arr.dtype) for key, arr in E.items()}
+    rows.update(sim.empty_moves(m, none))
     for i, c in enumerate(cands):
         rows["entrant_id"][i] = -c["number"]
         rows["pokemon_id"][i] = -c["number"]
@@ -125,8 +121,12 @@ def candidate_rows(E, consts, cands, moves):
             rows[s][i] = v
             if s != "hp":
                 rows["alt_" + s][i] = v      # no alternate forms
-        for k, move_id in enumerate(c["moves"]):
-            sim.set_move(rows, i, k, moves[move_id]["row"], consts["tpos"])
+    rows["stats"] = np.stack([rows[s] for s in AB.STATS], axis=1)
+    rows["alt_stats"] = np.stack([rows["alt_" + s] for s in AB.STATS], axis=1)
+    picks = [(i, k, moves[move_id]["row"]) for i, c in enumerate(cands)
+             for k, move_id in enumerate(c["moves"])]
+    i, k, mv = zip(*picks)
+    sim.set_moves(rows, np.array(i), np.array(k), pd.DataFrame(list(mv)), consts["tpos"])
     ab = AB.ability_arrays(rows["ability"], consts["tname"], consts["n_types"])
     for key, arr in ab.items():
         rows[key] = arr
@@ -167,8 +167,9 @@ class Search:
         self.n = len(self.E["entrant_id"])
         self.total = round(con.execute(
             "SELECT avg(b_hp + b_atk + b_def + b_spa + b_spd + b_spe) FROM roster").fetchone()[0])
-        self.moves = {mid: {"name": name, "row": row}
-                      for mid, name, *row in con.execute(MOVE_POOL_SQL).fetchall()}
+        pool = con.execute(MOVE_POOL_SQL).df()
+        self.moves = {int(row["move_id"]): {"name": row["move"], "row": row}
+                      for _, row in pool.iterrows()}
         self.move_ids = np.array(sorted(self.moves))
         self.real_rates = None
         if LEADERBOARD.exists():

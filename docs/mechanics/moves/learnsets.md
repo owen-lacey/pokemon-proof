@@ -15,10 +15,10 @@ A Pokémon learns moves by:
 
 | Method | PokéAPI `move_learn_method` | In scope |
 |---|---|---|
-| Level-up | `level-up` | Yes |
-| TM | `machine` | Optional |
-| Egg move | `egg` | Optional |
-| Tutor | `tutor` | Not mentioned in the brief |
+| Level-up | `level-up` | Yes, at any level |
+| TM | `machine` | Yes |
+| Egg move | `egg` | Yes |
+| Tutor | `tutor` | Yes |
 
 Learnsets are in the [pokemon endpoint](../pokeapi/pokemon-endpoint.md) under `moves[].version_group_details[]`. Filter to `version_group.name === "scarlet-violet"` for Gen 9.[^pokeapi-docs]
 
@@ -26,6 +26,6 @@ Pokémon not in Scarlet/Violet have no `scarlet-violet` entries, so a Gen 9-only
 
 # Why it matters for ranking
 
-A type's attacking value in phase 4 depends on its best STAB move and the [coverage](coverage.md) its members learn. Which learn methods count changes the answer, so pick them before running phase 4.
+A type's attacking value in phase 4 depends on its best STAB move and the [coverage](coverage.md) its members learn. Which learn methods count changes the answer. Decision (2026-11-28): all four count. The battle roster's `best4` moveset picks from every move a Pokémon learns in its chosen game by any of these methods, level-up moves above level 50 included (`learnset` in `src/build_roster.sql`).
 
 [^pokeapi-docs]: PokéAPI docs: Pokémon
