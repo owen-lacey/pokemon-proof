@@ -16,235 +16,235 @@
     "pokemon": "diggersby",
     "which": "worst ability",
     "ability": "cheek-pouch",
-    "win_rate": 0.5101
-   },
-   {
-    "pokemon": "meditite",
-    "which": "worst ability",
-    "ability": "telepathy",
-    "win_rate": 0.2793
+    "win_rate": 0.5261
    },
    {
     "pokemon": "durant",
     "which": "worst ability",
     "ability": "truant",
-    "win_rate": 0.5906
+    "win_rate": 0.5858
    },
    {
-    "pokemon": "cinccino",
+    "pokemon": "sudowoodo",
     "which": "worst ability",
-    "ability": "cute-charm",
-    "win_rate": 0.546
+    "ability": "rattled",
+    "win_rate": 0.3966
+   },
+   {
+    "pokemon": "meditite",
+    "which": "worst ability",
+    "ability": "telepathy",
+    "win_rate": 0.1966
    },
    {
     "pokemon": "medicham",
     "which": "worst ability",
     "ability": "telepathy",
-    "win_rate": 0.6326
+    "win_rate": 0.5379
    },
    {
-    "pokemon": "sudowoodo",
-    "which": "worst ability",
-    "ability": "sturdy",
-    "win_rate": 0.4845
-   },
-   {
-    "pokemon": "porygon",
-    "which": "worst ability",
-    "ability": "trace",
-    "win_rate": 0.3888
-   },
-   {
-    "pokemon": "ambipom",
+    "pokemon": "bunnelby",
     "which": "worst ability",
     "ability": "pickup",
-    "win_rate": 0.486
+    "win_rate": 0.0857
+   },
+   {
+    "pokemon": "marill",
+    "which": "worst ability",
+    "ability": "thick-fat",
+    "win_rate": 0.1556
+   },
+   {
+    "pokemon": "magneton",
+    "which": "worst ability",
+    "ability": "magnet-pull",
+    "win_rate": 0.6412
+   },
+   {
+    "pokemon": "magnemite",
+    "which": "worst ability",
+    "ability": "magnet-pull",
+    "win_rate": 0.3981
    },
    {
     "pokemon": "araquanid",
     "which": "worst ability",
     "ability": "water-absorb",
-    "win_rate": 0.6422
+    "win_rate": 0.6138
    },
    {
-    "pokemon": "marill",
+    "pokemon": "geodude",
     "which": "worst ability",
-    "ability": "thick-fat",
-    "win_rate": 0.208
-   },
-   {
-    "pokemon": "bunnelby",
-    "which": "worst ability",
-    "ability": "pickup",
-    "win_rate": 0.0886
-   },
-   {
-    "pokemon": "azumarill",
-    "which": "worst ability",
-    "ability": "thick-fat",
-    "win_rate": 0.6468
-   },
-   {
-    "pokemon": "klawf",
-    "which": "worst ability",
-    "ability": "regenerator",
-    "win_rate": 0.6332
-   },
-   {
-    "pokemon": "cloyster",
-    "which": "worst ability",
-    "ability": "overcoat",
-    "win_rate": 0.6478
-   },
-   {
-    "pokemon": "kecleon",
-    "which": "worst ability",
-    "ability": "color-change",
-    "win_rate": 0.4818
+    "ability": "rock-head",
+    "win_rate": 0.2504
    },
    {
     "pokemon": "minccino",
     "which": "worst ability",
     "ability": "cute-charm",
-    "win_rate": 0.1591
+    "win_rate": 0.2475
    },
    {
-    "pokemon": "crawdaunt",
+    "pokemon": "graveler",
     "which": "worst ability",
-    "ability": "hyper-cutter",
-    "win_rate": 0.5851
+    "ability": "rock-head",
+    "win_rate": 0.389
    },
    {
-    "pokemon": "raboot",
+    "pokemon": "klawf",
     "which": "worst ability",
-    "ability": "blaze",
-    "win_rate": 0.4603
+    "ability": "regenerator",
+    "win_rate": 0.594
    },
    {
-    "pokemon": "cursola",
+    "pokemon": "azumarill",
     "which": "worst ability",
-    "ability": "perish-body",
-    "win_rate": 0.5559
+    "ability": "thick-fat",
+    "win_rate": 0.6158
+   },
+   {
+    "pokemon": "aron",
+    "which": "worst ability",
+    "ability": "heavy-metal",
+    "win_rate": 0.2325
+   },
+   {
+    "pokemon": "golem",
+    "which": "worst ability",
+    "ability": "sand-veil",
+    "win_rate": 0.5656
+   },
+   {
+    "pokemon": "tyrantrum",
+    "which": "worst ability",
+    "ability": "strong-jaw",
+    "win_rate": 0.6813
+   },
+   {
+    "pokemon": "relicanth",
+    "which": "worst ability",
+    "ability": "swift-swim",
+    "win_rate": 0.5709
    },
    {
     "pokemon": "ditto",
     "which": "best ability",
     "ability": "imposter",
-    "win_rate": 0.3473
+    "win_rate": 0.3611
    },
    {
     "pokemon": "diggersby",
     "which": "best ability",
     "ability": "huge-power",
-    "win_rate": 0.7593
-   },
-   {
-    "pokemon": "meditite",
-    "which": "best ability",
-    "ability": "pure-power",
-    "win_rate": 0.5122
+    "win_rate": 0.7872
    },
    {
     "pokemon": "durant",
     "which": "best ability",
     "ability": "hustle",
-    "win_rate": 0.8167
-   },
-   {
-    "pokemon": "cinccino",
-    "which": "best ability",
-    "ability": "skill-link",
-    "win_rate": 0.7701
-   },
-   {
-    "pokemon": "medicham",
-    "which": "best ability",
-    "ability": "pure-power",
-    "win_rate": 0.8429
+    "win_rate": 0.8349
    },
    {
     "pokemon": "sudowoodo",
     "which": "best ability",
     "ability": "rock-head",
-    "win_rate": 0.6805
+    "win_rate": 0.6169
    },
    {
-    "pokemon": "porygon",
+    "pokemon": "meditite",
     "which": "best ability",
-    "ability": "download",
-    "win_rate": 0.5794
+    "ability": "pure-power",
+    "win_rate": 0.415
    },
    {
-    "pokemon": "ambipom",
+    "pokemon": "medicham",
     "which": "best ability",
-    "ability": "technician",
-    "win_rate": 0.6753
-   },
-   {
-    "pokemon": "araquanid",
-    "which": "best ability",
-    "ability": "water-bubble",
-    "win_rate": 0.8117
-   },
-   {
-    "pokemon": "marill",
-    "which": "best ability",
-    "ability": "huge-power",
-    "win_rate": 0.3744
+    "ability": "pure-power",
+    "win_rate": 0.747
    },
    {
     "pokemon": "bunnelby",
     "which": "best ability",
     "ability": "huge-power",
-    "win_rate": 0.252
+    "win_rate": 0.2228
    },
    {
-    "pokemon": "azumarill",
+    "pokemon": "marill",
     "which": "best ability",
     "ability": "huge-power",
-    "win_rate": 0.8036
+    "win_rate": 0.2915
+   },
+   {
+    "pokemon": "magneton",
+    "which": "best ability",
+    "ability": "sturdy",
+    "win_rate": 0.777
+   },
+   {
+    "pokemon": "magnemite",
+    "which": "best ability",
+    "ability": "sturdy",
+    "win_rate": 0.5338
+   },
+   {
+    "pokemon": "araquanid",
+    "which": "best ability",
+    "ability": "water-bubble",
+    "win_rate": 0.7481
+   },
+   {
+    "pokemon": "geodude",
+    "which": "best ability",
+    "ability": "sturdy",
+    "win_rate": 0.3846
+   },
+   {
+    "pokemon": "minccino",
+    "which": "best ability",
+    "ability": "technician",
+    "win_rate": 0.3801
+   },
+   {
+    "pokemon": "graveler",
+    "which": "best ability",
+    "ability": "sturdy",
+    "win_rate": 0.52
    },
    {
     "pokemon": "klawf",
     "which": "best ability",
     "ability": "anger-shell",
-    "win_rate": 0.7672
+    "win_rate": 0.7249
    },
    {
-    "pokemon": "cloyster",
+    "pokemon": "azumarill",
     "which": "best ability",
-    "ability": "skill-link",
-    "win_rate": 0.7672
+    "ability": "huge-power",
+    "win_rate": 0.7462
    },
    {
-    "pokemon": "kecleon",
+    "pokemon": "aron",
     "which": "best ability",
-    "ability": "protean",
-    "win_rate": 0.5984
+    "ability": "rock-head",
+    "win_rate": 0.3617
    },
    {
-    "pokemon": "minccino",
+    "pokemon": "golem",
     "which": "best ability",
-    "ability": "skill-link",
-    "win_rate": 0.2742
+    "ability": "sturdy",
+    "win_rate": 0.6927
    },
    {
-    "pokemon": "crawdaunt",
+    "pokemon": "tyrantrum",
     "which": "best ability",
-    "ability": "adaptability",
-    "win_rate": 0.6989
+    "ability": "rock-head",
+    "win_rate": 0.808
    },
    {
-    "pokemon": "raboot",
+    "pokemon": "relicanth",
     "which": "best ability",
-    "ability": "libero",
-    "win_rate": 0.5641
-   },
-   {
-    "pokemon": "cursola",
-    "which": "best ability",
-    "ability": "weak-armor",
-    "win_rate": 0.6595
+    "ability": "rock-head",
+    "win_rate": 0.688
    }
   ]
  },
@@ -259,24 +259,24 @@
    "sort": [
     "ditto",
     "diggersby",
-    "meditite",
     "durant",
-    "cinccino",
-    "medicham",
     "sudowoodo",
-    "porygon",
-    "ambipom",
-    "araquanid",
-    "marill",
+    "meditite",
+    "medicham",
     "bunnelby",
-    "azumarill",
-    "klawf",
-    "cloyster",
-    "kecleon",
+    "marill",
+    "magneton",
+    "magnemite",
+    "araquanid",
+    "geodude",
     "minccino",
-    "crawdaunt",
-    "raboot",
-    "cursola"
+    "graveler",
+    "klawf",
+    "azumarill",
+    "aron",
+    "golem",
+    "tyrantrum",
+    "relicanth"
    ],
    "title": null
   },

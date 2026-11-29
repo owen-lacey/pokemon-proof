@@ -9,111 +9,111 @@
    {
     "type": "steel",
     "pokemon": 50,
-    "mean_win_rate": 0.6546,
+    "mean_win_rate": 0.6225,
     "battle_rank": 1,
     "matrix_rank": 1,
     "monte_carlo_rank": 1
    },
    {
-    "type": "fighting",
-    "pokemon": 57,
-    "mean_win_rate": 0.636,
-    "battle_rank": 2,
-    "matrix_rank": 13,
-    "monte_carlo_rank": 8
-   },
-   {
     "type": "dragon",
     "pokemon": 50,
-    "mean_win_rate": 0.6203,
-    "battle_rank": 3,
+    "mean_win_rate": 0.6213,
+    "battle_rank": 2,
     "matrix_rank": 10,
     "monte_carlo_rank": 6
    },
    {
-    "type": "dark",
+    "type": "fighting",
     "pokemon": 57,
-    "mean_win_rate": 0.5667,
-    "battle_rank": 4,
-    "matrix_rank": 8,
-    "monte_carlo_rank": 14
-   },
-   {
-    "type": "fire",
-    "pokemon": 70,
-    "mean_win_rate": 0.558,
-    "battle_rank": 5,
-    "matrix_rank": 2,
-    "monte_carlo_rank": 5
-   },
-   {
-    "type": "ground",
-    "pokemon": 68,
-    "mean_win_rate": 0.5489,
-    "battle_rank": 6,
-    "matrix_rank": 5,
+    "mean_win_rate": 0.6135,
+    "battle_rank": 3,
+    "matrix_rank": 13,
     "monte_carlo_rank": 8
-   },
-   {
-    "type": "ghost",
-    "pokemon": 57,
-    "mean_win_rate": 0.5481,
-    "battle_rank": 7,
-    "matrix_rank": 2,
-    "monte_carlo_rank": 2
-   },
-   {
-    "type": "rock",
-    "pokemon": 67,
-    "mean_win_rate": 0.5398,
-    "battle_rank": 8,
-    "matrix_rank": 8,
-    "monte_carlo_rank": 4
    },
    {
     "type": "ice",
     "pokemon": 42,
-    "mean_win_rate": 0.5305,
-    "battle_rank": 9,
+    "mean_win_rate": 0.5722,
+    "battle_rank": 4,
     "matrix_rank": 14,
     "monte_carlo_rank": 12
    },
    {
-    "type": "flying",
-    "pokemon": 96,
-    "mean_win_rate": 0.5281,
-    "battle_rank": 10,
+    "type": "ghost",
+    "pokemon": 57,
+    "mean_win_rate": 0.5569,
+    "battle_rank": 5,
+    "matrix_rank": 2,
+    "monte_carlo_rank": 2
+   },
+   {
+    "type": "dark",
+    "pokemon": 57,
+    "mean_win_rate": 0.5451,
+    "battle_rank": 6,
+    "matrix_rank": 8,
+    "monte_carlo_rank": 14
+   },
+   {
+    "type": "ground",
+    "pokemon": 68,
+    "mean_win_rate": 0.5418,
+    "battle_rank": 7,
     "matrix_rank": 5,
-    "monte_carlo_rank": 10
+    "monte_carlo_rank": 8
+   },
+   {
+    "type": "psychic",
+    "pokemon": 75,
+    "mean_win_rate": 0.5313,
+    "battle_rank": 8,
+    "matrix_rank": 14,
+    "monte_carlo_rank": 15
+   },
+   {
+    "type": "water",
+    "pokemon": 144,
+    "mean_win_rate": 0.531,
+    "battle_rank": 9,
+    "matrix_rank": 5,
+    "monte_carlo_rank": 3
+   },
+   {
+    "type": "fire",
+    "pokemon": 70,
+    "mean_win_rate": 0.5266,
+    "battle_rank": 10,
+    "matrix_rank": 2,
+    "monte_carlo_rank": 5
    },
    {
     "type": "electric",
     "pokemon": 56,
-    "mean_win_rate": 0.5211,
+    "mean_win_rate": 0.5266,
     "battle_rank": 11,
     "matrix_rank": 10,
     "monte_carlo_rank": 11
    },
    {
-    "type": "water",
-    "pokemon": 144,
-    "mean_win_rate": 0.5198,
+    "type": "rock",
+    "pokemon": 67,
+    "mean_win_rate": 0.5194,
     "battle_rank": 12,
-    "matrix_rank": 5,
-    "monte_carlo_rank": 3
+    "matrix_rank": 8,
+    "monte_carlo_rank": 4
    },
    {
-    "type": "psychic",
-    "pokemon": 75,
-    "mean_win_rate": 0.5147,
+    "type": "flying",
+    "pokemon": 96,
+    "mean_win_rate": 0.5035,
     "battle_rank": 13,
-    "matrix_rank": 14,
-    "monte_carlo_rank": 15
+    "matrix_rank": 5,
+    "monte_carlo_rank": 10
    },
    {
     "type": "fairy",
     "pokemon": 51,
-    "mean_win_rate": 0.5082,
+    "mean_win_rate": 0.4916,
     "battle_rank": 14,
     "matrix_rank": 2,
     "monte_carlo_rank": 6
@@ -121,31 +121,31 @@
    {
     "type": "poison",
     "pokemon": 74,
-    "mean_win_rate": 0.4891,
+    "mean_win_rate": 0.4828,
     "battle_rank": 15,
     "matrix_rank": 10,
     "monte_carlo_rank": 12
    },
    {
-    "type": "grass",
-    "pokemon": 116,
-    "mean_win_rate": 0.4825,
-    "battle_rank": 16,
-    "matrix_rank": 18,
-    "monte_carlo_rank": 16
-   },
-   {
     "type": "normal",
     "pokemon": 125,
-    "mean_win_rate": 0.4747,
-    "battle_rank": 17,
+    "mean_win_rate": 0.4746,
+    "battle_rank": 16,
     "matrix_rank": 14,
     "monte_carlo_rank": 18
    },
    {
+    "type": "grass",
+    "pokemon": 116,
+    "mean_win_rate": 0.4464,
+    "battle_rank": 17,
+    "matrix_rank": 18,
+    "monte_carlo_rank": 16
+   },
+   {
     "type": "bug",
     "pokemon": 88,
-    "mean_win_rate": 0.4153,
+    "mean_win_rate": 0.4145,
     "battle_rank": 18,
     "matrix_rank": 17,
     "monte_carlo_rank": 16

@@ -1,20 +1,20 @@
-2,259 entrants, 2,550,411 pairings x 50 battles = 127,520,550 battles simulated in 192s
-all 900: best garchomp, archaludon, gyarados, dragonite, gholdengo
-233 entrants, 27,028 pairings x 50 battles = 1,351,400 battles simulated in 2s
+2,259 entrants, 2,550,411 pairings x 50 battles = 127,520,550 battles simulated in 264s
+all 900: best garchomp, gyarados, archaludon, dragonite, gholdengo
+233 entrants, 27,028 pairings x 50 battles = 1,351,400 battles simulated in 3s
 gen 1: 87 contenders vs a pool of 87 (233 with abilities), best dragonite (multiscale, 91.2%)
-386 entrants, 74,305 pairings x 50 battles = 3,715,250 battles simulated in 6s
+386 entrants, 74,305 pairings x 50 battles = 3,715,250 battles simulated in 9s
 gen 2: 61 contenders vs a pool of 144 (386 with abilities), best porygon2 (download, 86.5%)
-573 entrants, 163,878 pairings x 50 battles = 8,193,900 battles simulated in 14s
+573 entrants, 163,878 pairings x 50 battles = 8,193,900 battles simulated in 19s
 gen 3: 80 contenders vs a pool of 224 (573 with abilities), best salamence (intimidate, 89.7%)
-679 entrants, 230,181 pairings x 50 battles = 11,509,050 battles simulated in 19s
-gen 4: 62 contenders vs a pool of 269 (679 with abilities), best garchomp (sand-veil, 93.2%)
-874 entrants, 381,501 pairings x 50 battles = 19,075,050 battles simulated in 32s
-gen 5: 73 contenders vs a pool of 342 (874 with abilities), best haxorus (mold-breaker, 83.1%)
-970 entrants, 469,965 pairings x 50 battles = 23,498,250 battles simulated in 40s
-gen 6: 40 contenders vs a pool of 382 (970 with abilities), best noivern (telepathy, 76.6%)
-1,058 entrants, 559,153 pairings x 50 battles = 27,957,650 battles simulated in 46s
-gen 7: 40 contenders vs a pool of 422 (1058 with abilities), best mimikyu-disguised (disguise, 81.2%)
-1,198 entrants, 717,003 pairings x 50 battles = 35,850,150 battles simulated in 60s
+679 entrants, 230,181 pairings x 50 battles = 11,509,050 battles simulated in 27s
+gen 4: 62 contenders vs a pool of 269 (679 with abilities), best garchomp (sand-veil, 93.3%)
+874 entrants, 381,501 pairings x 50 battles = 19,075,050 battles simulated in 45s
+gen 5: 73 contenders vs a pool of 342 (874 with abilities), best haxorus (mold-breaker, 83.2%)
+970 entrants, 469,965 pairings x 50 battles = 23,498,250 battles simulated in 54s
+gen 6: 40 contenders vs a pool of 382 (970 with abilities), best noivern (telepathy, 76.7%)
+1,058 entrants, 559,153 pairings x 50 battles = 27,957,650 battles simulated in 65s
+gen 7: 40 contenders vs a pool of 422 (1058 with abilities), best mimikyu-disguised (disguise, 81.3%)
+1,198 entrants, 717,003 pairings x 50 battles = 35,850,150 battles simulated in 84s
 gen 8: 55 contenders vs a pool of 477 (1198 with abilities), best basculegion-male (adaptability, 87.0%)
-1,323 entrants, 874,503 pairings x 50 battles = 43,725,150 battles simulated in 72s
-gen 9: 57 contenders vs a pool of 530 (1323 with abilities), best archaludon (stamina, 88.9%)
+1,323 entrants, 874,503 pairings x 50 battles = 43,725,150 battles simulated in 105s
+gen 9: 57 contenders vs a pool of 530 (1323 with abilities), best archaludon (stamina, 88.1%)

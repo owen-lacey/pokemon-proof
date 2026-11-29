@@ -1,7 +1,7 @@
 900 Pokémon, each with every ability it can have (best-4 movesets)
 112,900 battles per entrant against 2,258 opponents
-  1. dragonite (multiscale): 95.5%, beat 2,162 opponents
-  2. annihilape (defiant): 93.0%, beat 2,099 opponents
-  3. archaludon (stamina): 92.8%, beat 2,100 opponents
-  4. haxorus (mold-breaker): 92.4%, beat 2,093 opponents
-  5. garchomp (rough-skin): 92.4%, beat 2,105 opponents
+  1. archaludon (stamina): 95.5%, beat 2,178 opponents
+  2. baxcalibur (thermal-exchange): 93.3%, beat 2,123 opponents
+  3. dragonite (multiscale): 92.8%, beat 2,111 opponents
+  4. garchomp (rough-skin): 92.8%, beat 2,107 opponents
+  5. slaking (truant): 90.2%, beat 2,119 opponents

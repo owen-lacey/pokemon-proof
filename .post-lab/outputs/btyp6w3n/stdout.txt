@@ -1,4 +1,4 @@
-900 Pokémon; best type in battle: steel (65.5% average win rate), worst: bug (41.5%)
-Top 5 by battles:     steel, fighting, dragon, dark, fire
+900 Pokémon; best type in battle: steel (62.3% average win rate), worst: bug (41.4%)
+Top 5 by battles:     steel, dragon, fighting, ice, ghost
 Top 5 by matrix:      steel, fairy, fire, ghost, flying
 Top 5 by Monte Carlo: steel, ghost, water, rock, fire
